@@ -1,0 +1,190 @@
+---
+import { Picture } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { GridViewIcon, ListViewIcon, Search01Icon, Cancel01Icon, FavouriteIcon } from "@hugeicons/core-free-icons"
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import MomentLinks from "@/components/site/MomentLinks.astro"
+import { t, type Locale } from "@/data/i18n"
+import { site, whatsappLink } from "@/data/site"
+import { images } from "@/data/gallery"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
+const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
+import { visibleSets, liveSeafood, formatIdr, type Counts } from "@/data/menu"
+const imgs = [images.platterA, images.setSpread, images.platterB, images.romantic, images.manyDishes, images.platterA]
+const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari", "crab"]
+---
+
+<PageHero title={c.pk.title} sub={c.pk.sub} />
+
+<section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36" id="pk" data-count-label={c.pk.tools.count}>
+  <!-- Toolbar: search, price filter, sort, saved, view. All client-side, nothing is sent anywhere. -->
+  <div class="mb-8 grid gap-4">
+    <div class="flex flex-col gap-3 md:flex-row md:items-center">
+      <label class="relative block flex-1">
+        <span class="sr-only">{c.pk.tools.search}</span>
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"><HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={1.7} /></span>
+        <input id="pk-q" type="search" autocomplete="off" placeholder={c.pk.tools.search} class="h-12 w-full rounded-full border bg-background pl-12 pr-12 text-base outline-none transition-colors focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/20 [&::-webkit-search-cancel-button]:hidden" />
+        <button type="button" id="pk-clear" hidden aria-label={c.pk.tools.clear} class="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} /></button>
+      </label>
+      <div class="flex items-center gap-3">
+        <label class="flex-1 md:flex-none">
+          <span class="sr-only">{c.pk.tools.sort}</span>
+          <select id="pk-sort" class="h-12 w-full rounded-full border bg-background px-5 text-sm outline-none focus-visible:border-foreground md:w-auto">
+            <option value="default">{c.pk.tools.sortDefault}</option>
+            <option value="low">{c.pk.tools.sortLow}</option>
+            <option value="high">{c.pk.tools.sortHigh}</option>
+          </select>
+        </label>
+        <div role="group" aria-label={c.pk.view.label} class="inline-flex rounded-full border p-1">
+          <button type="button" data-view="cards" aria-pressed="true" aria-label={c.pk.view.cards} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={GridViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.cards}</span></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label={c.pk.view.list} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={ListViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.list}</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5" role="group" aria-label={c.pk.tools.price}>
+      {[["all", c.pk.tools.any], ["lt15", `${c.pk.tools.under} Rp 1.500.000`], ["mid", "Rp 1.500.000 – 2.000.000"], ["gt20", `${c.pk.tools.over} Rp 2.000.000`]].map(([k, label]) => (
+        <button type="button" data-price={k} aria-pressed={k === "all" ? "true" : "false"} class="inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-sm transition-[background-color,color] duration-300 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background">{label}</button>
+      ))}
+      <button type="button" id="pk-saved" aria-pressed="false" class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-5 text-sm transition-[background-color,color] duration-300 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"><HugeiconsIcon icon={FavouriteIcon} size={16} strokeWidth={1.7} />{c.pk.tools.saved} <span id="pk-saved-n">0</span></button>
+    </div>
+    <p id="pk-count" class="text-sm text-muted-foreground" aria-live="polite"></p>
+  </div>
+
+  <!-- CARDS -->
+  <ul data-pane="cards" class="grid gap-4 md:grid-cols-2">
+    {visibleSets.map((s, i) => (
+      <li class:list={["reveal", bezel]} data-set={s.id} data-name={s.name} data-price={s.priceIdr}>
+        <article class={`${core} grid h-full overflow-hidden sm:grid-cols-5`}>
+          <div class="relative sm:col-span-2">
+            <button type="button" data-save={s.id} aria-pressed="false" aria-label={c.pk.tools.save + ": " + s.name} class="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-background text-foreground shadow-md transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-90 aria-pressed:bg-foreground aria-pressed:text-background [&[aria-pressed=true]_svg]:fill-current"><HugeiconsIcon icon={FavouriteIcon} size={20} strokeWidth={1.7} /></button>
+            <Picture src={imgs[i % imgs.length].src} alt={imgs[i % imgs.length].alt[locale]} formats={["avif", "webp"]} widths={[360, 640]} sizes="(min-width: 640px) 220px, 100vw" class="aspect-[4/3] size-full object-cover sm:aspect-auto" />
+          </div>
+          <div class="flex flex-col p-6 sm:col-span-3 sm:p-7">
+            <h2 class="text-2xl font-semibold tracking-tight">{s.name}</h2>
+            <p class="mt-3 text-4xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}</p>
+            <p class="text-sm text-muted-foreground">{c.packages.tax}</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+              {order.map((k) => <li class="rounded-full border px-3 py-1">{s.items[k]} {c.pk.items[k]}</li>)}
+            </ul>
+            <p class="mt-4 text-sm text-muted-foreground">{c.pk.includes}: {c.pk.includesText}</p>
+            <div class="mt-auto pt-6"><CtaButton href={whatsappLink(c.wa.set(s.name))} label={c.packages.order} variant="dark" cta="package" /></div>
+          </div>
+        </article>
+      </li>
+    ))}
+  </ul>
+
+  <!-- LIST: one row per package, price and action visible at a glance -->
+  <ul data-pane="list" hidden class="divide-y rounded-[2rem] border">
+    {visibleSets.map((s) => (
+      <li data-set={s.id} data-name={s.name} data-price={s.priceIdr}>
+        <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-7">
+          <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-semibold tracking-tight">{s.name}</h2>
+            <p class="mt-1 text-sm text-muted-foreground">{order.map((k) => `${s.items[k]} ${c.pk.items[k]}`).join(" · ")}</p>
+          </div>
+          <div class="flex items-center justify-between gap-4 sm:justify-end">
+            <button type="button" data-save={s.id} aria-pressed="false" aria-label={c.pk.tools.save + ": " + s.name} class="grid size-11 shrink-0 place-items-center rounded-full border transition-[background-color,color] duration-300 hover:bg-muted active:scale-90 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background [&[aria-pressed=true]_svg]:fill-current"><HugeiconsIcon icon={FavouriteIcon} size={20} strokeWidth={1.7} /></button>
+            <p class="sm:text-right"><span class="block text-2xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}</span><span class="block text-xs text-muted-foreground">{c.packages.tax}</span></p>
+            <a href={whatsappLink(c.wa.set(s.name))} data-cta="package-list" class="inline-flex h-12 shrink-0 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-foreground/90 active:scale-[0.97]">{c.packages.order}</a>
+          </div>
+        </div>
+      </li>
+    ))}
+    <li class="p-5 text-sm text-muted-foreground sm:px-7">{c.pk.includes}: {c.pk.includesText}</li>
+  </ul>
+  <div id="pk-empty" hidden class="rounded-[2rem] border p-10 text-center">
+    <p class="text-lg">{c.pk.tools.none}</p>
+    <button type="button" id="pk-reset" class="mt-4 inline-flex h-11 items-center rounded-full border px-6 text-sm hover:bg-muted">{c.pk.tools.reset}</button>
+  </div>
+</section>
+
+<!-- Shortlist bar: appears once something is saved; one WhatsApp message with all saved packages -->
+<div id="pk-bar" hidden class="fixed inset-x-3 bottom-[5.25rem] z-40 mx-auto flex max-w-xl items-center gap-3 rounded-full border bg-background p-2 pl-5 shadow-[0_20px_50px_-20px_rgb(0_0_0/.45)] md:bottom-6">
+  <p class="flex-1 text-sm font-medium"><span id="pk-bar-n">0</span> {c.pk.tools.picked}</p>
+  <button type="button" id="pk-bar-clear" class="inline-flex h-11 items-center rounded-full px-3 text-sm text-muted-foreground hover:text-foreground">{c.pk.tools.clearAll}</button>
+  <a id="pk-bar-send" href="#" data-cta="shortlist" class="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background">{c.pk.tools.send}</a>
+</div>
+
+<section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36">
+  <MomentLinks locale={locale} />
+</section>
+
+<section class="border-t bg-foreground text-background">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:items-end md:py-28">
+    <div>
+      <h2 class="text-balance text-4xl font-semibold tracking-tighter md:text-6xl">{c.pk.liveTitle}</h2>
+      <p class="mt-4 max-w-md text-lg opacity-70">{c.pk.liveSub}</p>
+      <div class="mt-8"><CtaButton href={whatsappLink(c.wa.general)} label={c.pk.liveCta} variant="photo" cta="live-seafood" /></div>
+    </div>
+    <ul class="flex flex-wrap gap-2 md:justify-end">
+      {liveSeafood.map((k) => <li class="rounded-full border border-background/25 px-5 py-2.5 text-sm">{c.pk.live[k]}</li>)}
+    </ul>
+  </div>
+</section>
+
+<script define:vars={{ wa: site.whatsappNumber, msgPrefix: c.wa.sets(["@@"]).split("@@")[0].replace(/- $/, ""), msgSuffix: c.wa.sets(["@@"]).split("@@")[1], total: visibleSets.length }}>
+  const $ = (id) => document.getElementById(id)
+  const root = $("pk")
+  const panes = [...root.querySelectorAll("[data-pane]")]
+  const items = [...root.querySelectorAll("li[data-set]")]
+  const lists = panes.map((p) => p)
+  const state = { q: "", price: "all", sort: "default", savedOnly: false, view: "cards" }
+  let saved = []
+  try { saved = JSON.parse(localStorage.getItem("ndc-pk-saved") || "[]") } catch { saved = [] }
+  let savedView = null
+  try { savedView = localStorage.getItem("ndc-pk-view") } catch {}
+  if (savedView === "list" || savedView === "cards") state.view = savedView
+  const orig = new Map(lists.map((u) => [u, [...u.querySelectorAll(":scope > li[data-set]")]]))
+  const inRange = (p, k) => k === "all" || (k === "lt15" && p < 1500000) || (k === "mid" && p >= 1500000 && p <= 2000000) || (k === "gt20" && p > 2000000)
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "")
+  const names = () => saved.filter((id) => items.some((i) => i.dataset.set === id)).map((id) => items.find((i) => i.dataset.set === id).dataset.name)
+  const save = () => { try { localStorage.setItem("ndc-pk-saved", JSON.stringify(saved)) } catch {} }
+  function render() {
+    let shown = 0
+    items.forEach((li) => {
+      const ok = inRange(+li.dataset.price, state.price) && (!state.q || norm(li.dataset.name).includes(norm(state.q))) && (!state.savedOnly || saved.includes(li.dataset.set))
+      li.hidden = !ok
+    })
+    lists.forEach((u) => {
+      const arr = [...orig.get(u)]
+      if (state.sort === "low") arr.sort((a, b) => a.dataset.price - b.dataset.price)
+      if (state.sort === "high") arr.sort((a, b) => b.dataset.price - a.dataset.price)
+      const foot = u.querySelector(":scope > li:not([data-set])")
+      arr.forEach((li) => u.insertBefore(li, foot))
+    })
+    shown = items.filter((li) => !li.hidden).length / 2
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== state.view })
+    $("pk-empty").hidden = shown > 0
+    panes.forEach((p) => { if (shown === 0) p.hidden = true })
+    $("pk-count").textContent = shown + " / " + total + " " + root.dataset.countLabel
+    $("pk-clear").hidden = !state.q
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)))
+    document.querySelectorAll("[data-price]").forEach((b) => { if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.dataset.price === state.price)) })
+    $("pk-saved").setAttribute("aria-pressed", String(state.savedOnly))
+    $("pk-saved-n").textContent = String(saved.length)
+    document.querySelectorAll("[data-save]").forEach((b) => b.setAttribute("aria-pressed", String(saved.includes(b.dataset.save))))
+    const n = names()
+    $("pk-bar").hidden = n.length === 0
+    $("pk-bar-n").textContent = String(n.length)
+    if (n.length) $("pk-bar-send").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(msgPrefix + n.map((x) => "- " + x).join("\n") + msgSuffix)
+  }
+  $("pk-q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render() })
+  $("pk-clear").addEventListener("click", () => { $("pk-q").value = ""; state.q = ""; render(); $("pk-q").focus() })
+  $("pk-sort").addEventListener("change", (e) => { state.sort = e.target.value; render() })
+  document.querySelectorAll("button[data-price]").forEach((b) => b.addEventListener("click", () => { state.price = b.dataset.price; render() }))
+  $("pk-saved").addEventListener("click", () => { state.savedOnly = !state.savedOnly; render() })
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; try { localStorage.setItem("ndc-pk-view", state.view) } catch {} render() }))
+  document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.save
+    saved = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id]
+    save(); render()
+  }))
+  $("pk-bar-clear").addEventListener("click", () => { saved = []; state.savedOnly = false; save(); render() })
+  $("pk-reset").addEventListener("click", () => { Object.assign(state, { q: "", price: "all", sort: "default", savedOnly: false }); $("pk-q").value = ""; $("pk-sort").value = "default"; render() })
+  render()
+</script>

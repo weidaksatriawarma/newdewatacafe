@@ -1,0 +1,110 @@
+import { useMemo, useState } from "react"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { cn } from "@/lib/utils"
+import { t, type Locale } from "@/data/i18n"
+import { buildMessage, makeRef, bookingLink } from "@/lib/whatsapp-message"
+
+type Props = { locale: Locale; sets: { id: string; label: string }[] }
+
+const chip =
+  "h-11 rounded-full border px-5 text-sm transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none"
+
+function Chips({ options, value, onChange, label }: { options: readonly string[]; value: string; onChange: (v: string) => void; label: string }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={o} type="button" role="radio" aria-checked={value === o} onClick={() => onChange(value === o ? "" : o)}
+          className={cn(chip, value === o ? "border-foreground bg-foreground text-background" : "hover:bg-muted")}>
+          {o}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export default function BookingForm({ locale, sets }: Props) {
+  const c = t[locale].rs
+  // Client-only island (client:only), so reading the URL and making the ref code during init is safe.
+  const query = useMemo(() => new URLSearchParams(window.location.search), [])
+  const [ref] = useState(() => makeRef())
+  const [type, setType] = useState(() => (query.get("type") === "group" ? c.types[c.types.length - 1] : ""))
+  const [date, setDate] = useState("")
+  const [time, setTime] = useState("")
+  const [guests, setGuests] = useState(2)
+  const [pack, setPack] = useState(() => sets.find((s) => s.id === query.get("set"))?.label ?? "")
+  const [name, setName] = useState("")
+  const [notes, setNotes] = useState("")
+  const [touched, setTouched] = useState(false)
+
+  const today = useMemo(() => new Date().toISOString().slice(0, 10), [])
+  const message = useMemo(() => buildMessage(locale, ref || "NDC-…", { type, date, time, guests, pack, name, notes }), [locale, ref, type, date, time, guests, pack, name, notes])
+  const valid = name.trim().length > 0 && date.length > 0
+
+  return (
+    <form
+      className="grid gap-9"
+      onSubmit={(e) => {
+        e.preventDefault()
+        setTouched(true)
+        if (!valid) return
+        // Only the booking type and guest count are reported, never the name, notes or message.
+        const go = () => { window.location.href = bookingLink(message) }
+        const w = window as unknown as { ndcTrack?: (e: string, p?: Record<string, string | number | boolean>) => void }
+        if (w.ndcTrack) {
+          w.ndcTrack("generate_lead", { method: "whatsapp_form", cta: "booking-form", booking_type: type || "none", guests, has_package: pack !== "" })
+          setTimeout(go, 250)
+        } else go()
+      }}
+    >
+      <fieldset className="grid gap-3"><Label asChild><legend>{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-12" required /></div>
+        <div className="grid gap-3">
+          <Label htmlFor="guests">{c.guests}</Label>
+          <div className="flex h-12 items-center justify-between rounded-full border px-2">
+            <button type="button" aria-label="−" onClick={() => setGuests((g) => Math.max(1, g - 1))} className="grid size-11 place-items-center rounded-full text-xl hover:bg-muted">−</button>
+            <input id="guests" inputMode="numeric" aria-live="polite" value={guests} onChange={(e) => setGuests(Math.max(1, Math.min(500, Number(e.target.value.replace(/\D/g, "")) || 1)))} className="h-11 w-16 bg-transparent text-center text-lg font-medium outline-none" />
+            <button type="button" aria-label="+" onClick={() => setGuests((g) => Math.min(500, g + 1))} className="grid size-11 place-items-center rounded-full text-xl hover:bg-muted">+</button>
+          </div>
+        </div>
+      </div>
+
+      <fieldset className="grid gap-3"><Label asChild><legend>{c.time}</legend></Label><Chips label={c.time} options={c.times} value={time} onChange={setTime} /></fieldset>
+
+      <div className="grid gap-3">
+        <Label htmlFor="pack">{c.pack}</Label>
+        <select id="pack" value={pack} onChange={(e) => setPack(e.target.value)} className="h-12 w-full rounded-full border bg-background px-5 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          <option value="">—</option>
+          {sets.map((s) => <option key={s.id} value={s.label}>{s.label}</option>)}
+          <option value={c.packOptions.help}>{c.packOptions.help}</option>
+          <option value={c.packOptions.live}>{c.packOptions.live}</option>
+        </select>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-3"><Label htmlFor="name">{c.name}</Label><Input id="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="h-12" aria-invalid={touched && !name.trim()} required /></div>
+      </div>
+      <div className="grid gap-3"><Label htmlFor="notes">{c.notes}</Label><Textarea id="notes" rows={3} maxLength={200} value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
+
+      <div className="rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10">
+        <div className="rounded-[calc(2rem-0.375rem)] bg-background p-6">
+          <p className="text-sm font-medium">{c.preview}</p>
+          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{message}</pre>
+        </div>
+      </div>
+
+      {touched && !valid && <p role="alert" className="text-sm text-destructive">{c.required}</p>}
+
+      <div className="grid gap-4">
+        <button type="submit" data-cta="booking-send" className="group inline-flex h-14 items-center justify-center gap-4 rounded-full bg-foreground pl-7 pr-2 text-base font-medium text-background transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-foreground/90 active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none sm:w-fit">
+          {c.send}
+          <span className="grid size-10 place-items-center rounded-full bg-background/15 transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-1">↗</span>
+        </button>
+        <p className="text-sm text-muted-foreground">{c.note}</p>
+      </div>
+    </form>
+  )
+}

@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/main.astro"
+import Page from "@/components/pages/EventsPage.astro"
+import { t } from "@/data/i18n"
+import { faqSchema } from "@/lib/seo"
+const c = t.id
+---
+
+<Layout locale="id" slug="events" schema={[faqSchema(c.ev.faqIx.map((i) => c.faqAll[i]))]}><Page locale="id" /></Layout>

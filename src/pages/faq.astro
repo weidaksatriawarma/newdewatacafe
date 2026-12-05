@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/main.astro"
+import Page from "@/components/pages/FaqPage.astro"
+import { t } from "@/data/i18n"
+import { faqSchema } from "@/lib/seo"
+const c = t.id
+---
+
+<Layout locale="id" slug="faq" schema={[faqSchema(c.faqAll)]}><Page locale="id" /></Layout>

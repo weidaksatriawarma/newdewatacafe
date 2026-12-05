@@ -3,11 +3,19 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 import react from "@astrojs/react"
+import sitemap from "@astrojs/sitemap"
 
 // https://astro.build/config
+// SITE_URL is the real public origin (set at deploy). TODO [TBD]: dewatacafe.com is not bought yet; never hardcode it here.
 export default defineConfig({
+  site: process.env.SITE_URL ?? "http://localhost:4321",
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react()],
+  integrations: [react(), sitemap({ i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US" } } })],
+  i18n: {
+    locales: ["id", "en"],
+    defaultLocale: "id",
+    routing: { prefixDefaultLocale: false },
+  },
 })

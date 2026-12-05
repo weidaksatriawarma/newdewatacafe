@@ -1,15 +1,125 @@
 ---
 import "@/styles/global.css"
+import "@/styles/motion.css"
+import Header from "@/components/site/Header.astro"
+import Footer from "@/components/site/Footer.astro"
+import StickyBar from "@/components/site/StickyBar.astro"
+import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { site } from "@/data/site"
+
+interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[] }
+const { locale, slug = "", title, description, schema: extraSchema = [] } = Astro.props
+const c = t[locale]
+const other: Locale = locale === "id" ? "en" : "id"
+const origin = Astro.site?.origin ?? ""
+// Previews and the dev server must not be indexed (the old site still owns the brand queries). Set PUBLIC_INDEXABLE=true only at launch.
+const indexable = import.meta.env.PUBLIC_INDEXABLE === "true"
+// Google Tag Manager loads only when PUBLIC_GTM_ID is set (not committed). Docs: docs/ANALYTICS.md
+const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined
+const eea = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
+const url = origin + pagePath(locale, slug)
+// Per-page title and description live in i18n `seo` (keyword research: docs/SEO_RESEARCH.md). 404 passes its own title.
+const seo = c.seo[slug]
+const pageTitle = title ?? seo.title
+const pageDesc = description ?? seo.description
+// Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
+const ogUrl = `${origin}/og/${locale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg")
+// Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": origin + "/#restaurant",
+  name: site.name,
+  description: c.description,
+  url: origin + pagePath(locale),
+  image: `${origin}/og/${locale}-home.jpg`,
+  telephone: "+62 819 9911 7551",
+  servesCuisine: "Seafood",
+  areaServed: "Jimbaran, Bali",
+  menu: origin + pagePath(locale, "packages"),
+  paymentAccepted: site.payments.join(", "),
+  hasMap: site.mapsUrl,
+  address: { "@type": "PostalAddress", streetAddress: "Jl. Pantai Kedonganan No.1100", addressLocality: "Kedonganan, Kuta", addressRegion: "Bali", postalCode: "80361", addressCountry: "ID" },
+  geo: { "@type": "GeoCoordinates", latitude: -8.761704, longitude: 115.16984 },
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: site.hours.open, closes: site.hours.close }],
+  sameAs: Object.values(site.social).filter(Boolean),
+}
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang={c.htmlLang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {gtmId && (
+      <script is:inline define:vars={{ gtmId, eea }}>
+        window.dataLayer = window.dataLayer || []
+        function gtag() { dataLayer.push(arguments) }
+        // Consent Mode v2: analytics on, ads off. Visitors in the EEA, UK and Switzerland start denied (cookieless pings only).
+        gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: eea })
+        gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" })
+        ;(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f) })(window, document, "script", "dataLayer", gtmId)
+      </script>
+    )}
+    <!-- Theme before first paint (Tailwind dark-mode docs): dark class from localStorage.theme or OS preference -->
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle("dark", localStorage.theme === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches))
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Astro App</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <meta name="robots" content={indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
+    <meta property="og:locale:alternate" content={locale === "id" ? "en_US" : "id_ID"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+    <link rel="alternate" hreflang={locale} href={origin + pagePath(locale, slug)} />
+    <link rel="alternate" hreflang={other} href={origin + pagePath(other, slug)} />
+    <link rel="alternate" hreflang="x-default" href={origin + pagePath("id", slug)} />
   </head>
-  <body>
-    <slot />
+  <body id="top" class="pb-20 md:pb-0" data-slug={slug || "home"}>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>}
+    <Header locale={locale} slug={slug} />
+    <main><slot /></main>
+    <Footer locale={locale} slug={slug} />
+    <StickyBar locale={locale} />
+    <script>
+      import "@/scripts/track"
+    </script>
+    <script>
+      const els = document.querySelectorAll(".reveal")
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }),
+          { threshold: 0.12 },
+        )
+        els.forEach((el) => io.observe(el))
+      } else els.forEach((el) => el.classList.add("in"))
+
+      // Open/closed status in Bali time (UTC+8), hours 10:00-23:00 (docs/reference/business-facts.md)
+      const status = document.getElementById("status")
+      if (status) {
+        const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Asia/Makassar" }).format(new Date()))
+        const open = h >= 10 && h < 23
+        status.textContent = open ? status.dataset.open ?? "" : status.dataset.closed ?? ""
+        status.dataset.state = open ? "open" : "closed"
+      }
+    </script>
   </body>
 </html>

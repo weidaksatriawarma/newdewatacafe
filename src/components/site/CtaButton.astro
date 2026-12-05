@@ -1,0 +1,21 @@
+---
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+interface Props { href: string; label: string; variant?: "dark" | "light" | "ghost" | "photo"; cta?: string; class?: string; external?: boolean }
+const { href, label, variant = "dark", cta, class: cls = "", external = false } = Astro.props
+const styles = {
+  dark: ["bg-foreground text-background hover:bg-foreground/90", "bg-background/15"],
+  light: ["bg-background text-foreground hover:bg-background/90", "bg-foreground/10"],
+  // always white, for buttons that sit on photos (stays readable in dark theme)
+  photo: ["bg-white text-black hover:bg-white/90", "bg-black/10"],
+  ghost: ["border border-white/35 text-white hover:bg-white/10", "bg-white/15"],
+}[variant]
+---
+
+<a href={href} data-cta={cta} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}
+  class={`group inline-flex h-14 items-center gap-4 rounded-full pl-7 pr-2 text-base font-medium whitespace-nowrap outline-none transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] ${styles[0]} ${cls}`}>
+  {label}
+  <span class={`grid size-10 place-items-center rounded-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-1 group-hover:scale-105 ${styles[1]}`}>
+    <HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.8} />
+  </span>
+</a>

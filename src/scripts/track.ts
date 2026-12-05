@@ -1,0 +1,82 @@
+// First-party click and source tracking. Pushes plain events to dataLayer; Google Tag Manager (if configured) forwards them to GA4.
+// Privacy: no names, phone numbers, notes or message text are ever sent. Only the place on the site, the page, and the traffic source.
+export {}
+
+type Row = Record<string, string | number | boolean | undefined>
+declare global {
+  interface Window { dataLayer: Row[]; ndcTrack: (event: string, params?: Row) => void }
+}
+
+const AI_HOSTS: Record<string, string> = {
+  "chatgpt.com": "chatgpt", "chat.openai.com": "chatgpt", "openai.com": "chatgpt",
+  "gemini.google.com": "gemini", "bard.google.com": "gemini",
+  "claude.ai": "claude", "perplexity.ai": "perplexity", "www.perplexity.ai": "perplexity",
+  "copilot.microsoft.com": "copilot", "edgeservices.bing.com": "copilot",
+  "grok.com": "grok", "meta.ai": "meta-ai", "chat.deepseek.com": "deepseek", "you.com": "you", "phind.com": "phind", "poe.com": "poe", "duck.ai": "duckduckgo-ai",
+}
+const AI_UTM = ["chatgpt", "openai", "gemini", "claude", "perplexity", "copilot", "grok", "deepseek"]
+const SEARCH = ["google", "bing", "duckduckgo", "yahoo", "ecosia", "baidu", "yandex", "brave"]
+const SOCIAL = ["instagram", "facebook", "tiktok", "youtube", "whatsapp", "t.co", "x.com", "twitter", "l.facebook", "lm.facebook", "linktr.ee"]
+
+const host = (u: string) => { try { return new URL(u).hostname.toLowerCase() } catch { return "" } }
+
+/** One short label such as ai:chatgpt, organic:google, maps, social:instagram, referral:example.com, campaign:name, direct. */
+function classify(): { entry: string; ai: string; refHost: string } {
+  const q = new URLSearchParams(location.search)
+  const utm = (q.get("utm_source") ?? "").toLowerCase()
+  const ref = document.referrer
+  const refHost = host(ref)
+  if (refHost === location.hostname) return { entry: "", ai: "", refHost: "" }
+  const aiFromHost = AI_HOSTS[refHost] ?? ""
+  const aiFromUtm = AI_UTM.find((a) => utm.includes(a)) ?? ""
+  const ai = aiFromHost || aiFromUtm
+  if (ai) return { entry: `ai:${ai}`, ai, refHost }
+  if (utm) return { entry: `campaign:${utm}`, ai: "", refHost }
+  if (refHost.includes("google") && ref.includes("/maps")) return { entry: "maps", ai: "", refHost }
+  const s = SEARCH.find((x) => refHost.includes(x))
+  if (s) return { entry: `organic:${s}`, ai: "", refHost }
+  const so = SOCIAL.find((x) => refHost.includes(x))
+  if (so) return { entry: `social:${so}`, ai: "", refHost }
+  if (refHost) return { entry: `referral:${refHost}`, ai: "", refHost }
+  return { entry: "direct", ai: "", refHost: "" }
+}
+
+const KEY = "ndc-entry"
+const stored = sessionStorage.getItem(KEY)
+const first = classify()
+// A landing with a real external signal (utm or outside referrer) sets the source; plain internal navigation keeps the earlier one.
+const fresh = first.entry !== "" && first.entry !== "direct"
+const entry = fresh ? first.entry : (stored ?? "direct")
+const announce = fresh || !stored
+sessionStorage.setItem(KEY, entry)
+
+const base = (): Row => ({
+  page_slug: document.body.dataset.slug || "home",
+  page_locale: document.documentElement.lang || "id",
+  entry_source: entry,
+})
+
+window.dataLayer = window.dataLayer || []
+window.ndcTrack = (event, params = {}) => { window.dataLayer.push({ event, ...base(), ...params }) }
+
+// Once per visit: tell GA which AI assistant (or other source) sent the visitor, as an event-scoped dimension.
+if (announce) window.ndcTrack("traffic_entry", { ai_assistant: first.ai || undefined, referrer_host: first.refHost || undefined })
+
+const social = (h: string) => ["instagram", "youtube", "tiktok", "facebook", "tripadvisor"].find((n) => h.includes(n))
+
+document.addEventListener("click", (e) => {
+  const el = e.target as HTMLElement
+  const yt = el.closest<HTMLElement>("[data-yt]")
+  if (yt) return window.ndcTrack("video_play", { video_title: yt.dataset.title })
+  const a = el.closest<HTMLAnchorElement>("a[href]")
+  if (!a) return
+  const href = a.getAttribute("href") ?? ""
+  const cta = a.dataset.cta ?? "link"
+  const h = host(a.href)
+  if (h === "wa.me" || h === "api.whatsapp.com") return window.ndcTrack("generate_lead", { method: "whatsapp_chat", cta })
+  if (href.startsWith("tel:")) return window.ndcTrack("call_click", { cta })
+  if (h.includes("maps.app.goo.gl") || (h.includes("google") && a.href.includes("/maps"))) return window.ndcTrack("directions_click", { cta })
+  if (a.hasAttribute("hreflang") && h === location.hostname) return window.ndcTrack("language_switch", { to: a.getAttribute("hreflang") ?? "" })
+  const s = social(h)
+  if (s) return window.ndcTrack("social_click", { network: s })
+})

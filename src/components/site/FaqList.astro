@@ -1,0 +1,17 @@
+---
+// Short, citable answers. Same markup as the Home FAQ. Items are [question, answer, ...].
+interface Props { items: readonly (readonly [string, string, ...unknown[]])[] }
+const { items } = Astro.props
+---
+
+<div>
+  {items.map(([q, a]) => (
+    <details class="group border-b py-6 first:border-t">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-xl font-medium tracking-tight [&::-webkit-details-marker]:hidden">
+        {q}
+        <span class="grid size-11 shrink-0 place-items-center rounded-full border text-lg transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="mt-4 max-w-xl text-muted-foreground">{a}</p>
+    </details>
+  ))}
+</div>

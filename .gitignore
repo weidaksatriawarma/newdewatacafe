@@ -1,22 +1,76 @@
 # build output
 dist/
-# generated types
+.output/
+# generated types and caches
 .astro/
+.cache/
+.wrangler/
+.dev.vars*
+.vercel/
+.netlify/
+*.tsbuildinfo
 
 # dependencies
 node_modules/
+.pnpm-store/
 
 # logs
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
+*.log
 
-# environment variables
-.env*
+# environment variables and secrets (Unsplash key, Cloudflare tokens, analytics IDs)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+
+# Claude Code local files (keep shared CLAUDE.md and docs/ tracked)
+.claude/settings.local.json
+.claude/*.local.*
+.claude/worktrees/
+
+# scratch, raw downloads and client-supplied originals not meant for the repo
+scratch/
+tmp/
+temp/
+_scratch/
+_inbox/
+raw-assets/
+old-site-download/
+unsplash-candidates/
+*.psd
+*.ai
+*.zip
+*.rar
+*.7z
+
+# test and coverage output
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+lighthouse-*.json
 
 # macOS-specific files
 .DS_Store
+._*
 
-# jetbrains setting folder
+# Windows-specific files
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# editor and IDE
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+*.swp
+*.swo

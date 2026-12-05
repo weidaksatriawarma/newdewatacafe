@@ -1,0 +1,899 @@
+suggestion,lang,intent,relevance
+any good restaurants nearby,en,local-near-me,candidate
+avis sur jimbaran bay seafood jbs,en,brand-competitor,candidate
+azure beach club & restaurant jimbaran,en,off-topic,exclude
+azure beach club & restaurant jimbaran foto,en,off-topic,exclude
+azure beach club & restaurant jimbaran karte,en,off-topic,exclude
+azure beach club & restaurant jimbaran menu,en,off-topic,exclude
+azure beach club & restaurant jimbaran photos,en,off-topic,exclude
+azure beach club & restaurant jimbaran reviews,en,off-topic,exclude
+b ocean resort restaurants,en,off-topic,exclude
+bali beach & restaurant foto,en,experience,candidate
+bali beach & restaurant photos,en,experience,candidate
+bali beach & restaurant recensioni,en,experience,candidate
+bali beach and restaurant,en,experience,candidate
+bali beach and restaurant savona,en,experience,candidate
+bali beach candle light dinner,en,occasion-romantic,candidate
+bali beach club & restaurant,en,off-topic,exclude
+bali beach club & restaurant barbados,en,off-topic,exclude
+bali beach club & restaurant bridgetown,en,off-topic,exclude
+bali beach club & restaurant by owner,en,off-topic,exclude
+bali beach club & restaurant menu,en,off-topic,exclude
+bali beach club & restaurant photos,en,off-topic,exclude
+bali beach club & restaurant reviews,en,off-topic,exclude
+bali beach club dinner,en,off-topic,exclude
+bali beach crete restaurants,en,experience,candidate
+bali beach dining,en,experience,candidate
+bali beach dinner,en,experience,candidate
+bali beach dinner seminyak,en,experience,candidate
+bali beach e restaurant,en,experience,candidate
+bali beach fish restaurant,en,experience,candidate
+bali beach glamping restaurant,en,off-topic,exclude
+bali beach glamping restaurant menu,en,off-topic,exclude
+bali beach hotel dinner,en,off-topic,exclude
+bali beach hotel restaurant,en,off-topic,exclude
+bali beach hotel restaurant menu,en,off-topic,exclude
+bali beach hotel.dining,en,off-topic,exclude
+bali beach restaurant,en,experience,candidate
+bali beach restaurant barbados,en,experience,candidate
+bali beach restaurant fire,en,experience,candidate
+bali beach restaurant luxembourg,en,experience,candidate
+bali beach restaurant menu,en,price,candidate
+bali beach restaurant seminyak,en,experience,candidate
+bali beach romantic dinner,en,occasion-romantic,candidate
+bali beach seafood restaurant,en,experience,candidate
+bali beach side dinner,en,experience,candidate
+bali beach side restaurant,en,experience,candidate
+bali beach sunset dinner,en,experience,candidate
+bali beach walk restaurant,en,experience,candidate
+bali bounty sunset dinner cruise,en,off-topic,exclude
+bali bowl recipe,en,off-topic,exclude
+bali corporate event,en,transactional-group,candidate
+bali dance and dinner,en,experience,candidate
+bali dinner by the beach,en,experience,candidate
+bali dinner on beach,en,experience,candidate
+bali dinner on the beach,en,experience,candidate
+bali dress code,en,navigational-generic,low
+bali family dinner,en,navigational-generic,low
+bali family friendly areas,en,navigational-generic,low
+bali fire dance and dinner,en,experience,candidate
+bali fire dance dinner,en,experience,candidate
+bali gala dinner,en,transactional-group,candidate
+bali group dinner,en,transactional-group,candidate
+bali hai dinner menu,en,price,candidate
+bali hai restaurant dress code,en,brand-competitor,candidate
+bali hai seafood restaurant penang,en,brand-competitor,candidate
+bali hai sunset dinner,en,experience,candidate
+bali hai sunset dinner cruise,en,off-topic,exclude
+bali hai sunset dinner cruise menu,en,off-topic,exclude
+bali hai sunset dinner cruise price,en,off-topic,exclude
+bali hai sunset dinner cruise reviews,en,off-topic,exclude
+bali jimbaran seafood gunung sahari ancol,en,other-location,exclude
+bali jimbaran sunset time,en,experience,candidate
+bali phinisi cruise sunset dinner with live music & buffet,en,off-topic,exclude
+bali phinisi sunset dinner cruise with entertainment,en,off-topic,exclude
+bali prawn recipe,en,off-topic,exclude
+bali private beach dinner,en,experience,candidate
+bali private sunset dinner,en,experience,candidate
+bali restaurant recommendations,en,evaluative,candidate
+bali romantic dinner on the beach,en,occasion-romantic,candidate
+bali satay recipe,en,off-topic,exclude
+bali seafood beach dinner,en,experience,candidate
+bali seafood dinner,en,navigational-generic,low
+bali seafood dinner on beach,en,experience,candidate
+bali seafood restaurant,en,navigational-generic,low
+bali seafood restaurant canggu,en,navigational-generic,low
+bali seafood restaurant jimbaran,en,navigational-generic,low
+bali seafood restaurant kuta,en,navigational-generic,low
+bali seafood restaurant near me,en,local-near-me,candidate
+bali seafood restaurant on beach,en,experience,candidate
+bali seafood restaurant on the beach,en,experience,candidate
+bali seafood restaurant penang,en,navigational-generic,low
+bali seafood restaurant seminyak,en,navigational-generic,low
+bali sunset beach dinner,en,experience,candidate
+bali sunset dining,en,experience,candidate
+bali sunset dinner,en,experience,candidate
+bali sunset dinner cruise,en,off-topic,exclude
+bali sunset dinner cruise kuta,en,off-topic,exclude
+bali sunset dinner seminyak,en,experience,candidate
+bali sunset restaurant,en,experience,candidate
+bali sunset seafood dinner,en,experience,candidate
+bali sunset time,en,experience,candidate
+bali sunset time today,en,experience,candidate
+bali sunset view restaurant,en,experience,candidate
+bali vegetarian dishes,en,experience,candidate
+bali wedding welcome dinner,en,transactional-group,candidate
+bali welcome dinner,en,transactional-group,candidate
+balinese dance and dinner,en,experience,candidate
+balinese dance and dinner ubud,en,experience,candidate
+balinese dance dinner,en,experience,candidate
+balinese dance restaurant,en,experience,candidate
+balinese seafood dinner,en,navigational-generic,low
+bawang merah beachfront restaurant jimbaran bay seafood fotos,en,experience,candidate
+bawang merah beachfront restaurant jimbaran bay seafood menu,en,price,candidate
+bawang merah beachfront restaurant jimbaran bay seafood photos,en,experience,candidate
+bawang merah beachfront restaurant jimbaran bay seafood reviews,en,experience,candidate
+bbq seafood dinner at jimbaran beach,en,experience,candidate
+beach bowl bali menu,en,price,candidate
+beach dinner at bali,en,experience,candidate
+beach dinner in bali,en,experience,candidate
+beach front dinner bali,en,experience,candidate
+beach restaurants ballito,en,experience,candidate
+beach side dinner in bali,en,experience,candidate
+beach view restaurants long beach,en,experience,candidate
+bela seafood jimbaran menu,en,price,candidate
+best bali sunset dinner,en,experience,candidate
+best beach dinner bali,en,experience,candidate
+best beach dinner in bali,en,experience,candidate
+best beach restaurant jimbaran bay,en,experience,candidate
+best cafe in jimbaran,en,evaluative,candidate
+best cafe in jimbaran bali,en,evaluative,candidate
+best cafe jimbaran,en,evaluative,candidate
+best cafe jimbaran bali,en,evaluative,candidate
+best cafe near jimbaran,en,local-near-me,candidate
+best cheap seafood jimbaran,en,evaluative,candidate
+best chinese restaurant jimbaran,en,evaluative,candidate
+best dinner in jimbaran,en,evaluative,candidate
+best dinner jimbaran,en,evaluative,candidate
+best dinner jimbaran bay,en,evaluative,candidate
+best family dinner bali,en,evaluative,candidate
+best fish restaurant jimbaran,en,evaluative,candidate
+best fish restaurant jimbaran beach,en,experience,candidate
+best japanese restaurant jimbaran,en,evaluative,candidate
+best jimbaran bay restaurant,en,evaluative,candidate
+best jimbaran beach seafood restaurant,en,experience,candidate
+best jimbaran seafood dinner,en,evaluative,candidate
+best jimbaran seafood restaurant,en,evaluative,candidate
+best jimbaran seafood restaurant on the beach,en,experience,candidate
+best restaurant at jimbaran,en,evaluative,candidate
+best restaurant at jimbaran bay,en,evaluative,candidate
+best restaurant at jimbaran beach,en,experience,candidate
+best restaurant di jimbaran,en,evaluative,candidate
+best restaurant in jimbaran,en,evaluative,candidate
+best restaurant in jimbaran bali,en,evaluative,candidate
+best restaurant in jimbaran bay,en,evaluative,candidate
+best restaurant in jimbaran beach,en,experience,candidate
+best restaurant jimbaran,en,evaluative,candidate
+best restaurant jimbaran bali,en,evaluative,candidate
+best restaurant jimbaran bay,en,evaluative,candidate
+best restaurant jimbaran bay beach,en,experience,candidate
+best restaurant jimbaran beach,en,experience,candidate
+best restaurant jimbaran seafood,en,evaluative,candidate
+best restaurant near jimbaran,en,local-near-me,candidate
+best restaurant on jimbaran beach,en,experience,candidate
+best restaurants around jimbaran,en,evaluative,candidate
+best restaurants in jimbaran beach with a view,en,experience,candidate
+best restaurants in jimbaran south kuta badung regency bali,en,evaluative,candidate
+best restaurants jimbaran bay bali,en,evaluative,candidate
+best restaurants jimbaran beach bali,en,experience,candidate
+best restaurants near jimbaran badung regency bali,en,local-near-me,candidate
+best restaurants near jimbaran bali,en,local-near-me,candidate
+best restaurants near jimbaran beach,en,local-near-me,candidate
+best restaurants near movenpick jimbaran,en,local-near-me,candidate
+best seafood at jimbaran,en,evaluative,candidate
+best seafood at jimbaran bay,en,evaluative,candidate
+best seafood at jimbaran beach,en,experience,candidate
+best seafood bbq jimbaran,en,evaluative,candidate
+best seafood cafe jimbaran,en,evaluative,candidate
+best seafood di jimbaran,en,evaluative,candidate
+best seafood dinner bali,en,evaluative,candidate
+best seafood dinner in bali,en,evaluative,candidate
+best seafood dinner jimbaran,en,evaluative,candidate
+best seafood in jimbaran,en,evaluative,candidate
+best seafood in jimbaran bali,en,evaluative,candidate
+best seafood in jimbaran bay,en,evaluative,candidate
+best seafood in jimbaran beach,en,experience,candidate
+best seafood jimbaran,en,evaluative,candidate
+best seafood jimbaran bali,en,evaluative,candidate
+best seafood jimbaran bay,en,evaluative,candidate
+best seafood jimbaran bay bali,en,evaluative,candidate
+best seafood jimbaran beach,en,experience,candidate
+best seafood jimbaran reddit,en,evaluative,candidate
+best seafood on jimbaran beach,en,experience,candidate
+best seafood on the beach jimbaran,en,experience,candidate
+best seafood place jimbaran,en,evaluative,candidate
+best seafood restaurant at jimbaran,en,evaluative,candidate
+best seafood restaurant at jimbaran bay,en,evaluative,candidate
+best seafood restaurant at jimbaran beach,en,experience,candidate
+best seafood restaurant in jimbaran,en,evaluative,candidate
+best seafood restaurant in jimbaran bali,en,evaluative,candidate
+best seafood restaurant in jimbaran bay,en,evaluative,candidate
+best seafood restaurant jimbaran,en,evaluative,candidate
+best seafood restaurant jimbaran bali,en,evaluative,candidate
+best seafood restaurant jimbaran bay,en,evaluative,candidate
+best seafood restaurant jimbaran beach,en,experience,candidate
+best seafood restaurant jimbaran beach with a view,en,experience,candidate
+best seafood restaurant jimbaran reviews,en,experience,candidate
+best seafood restaurant on jimbaran beach,en,experience,candidate
+best sunset dinner bali seminyak,en,experience,candidate
+best sunset dinner in bali,en,experience,candidate
+best sunset dinner spots bali,en,experience,candidate
+best sunset restaurant jimbaran,en,experience,candidate
+best thai restaurant jimbaran,en,evaluative,candidate
+best vegetarian restaurant jimbaran,en,experience,candidate
+best.restaurants.near.jimbaran bay,en,local-near-me,candidate
+blue ocean seafood jimbaran menu,en,price,candidate
+brother seafood kedonganan & live music,en,brand-competitor,candidate
+can you eat seafood in bali,en,navigational-generic,low
+candle light beach dinner in bali,en,occasion-romantic,candidate
+candle light dinner at bali sea beach house,en,occasion-romantic,candidate
+candle light dinner at jimbaran,en,occasion-romantic,candidate
+candle light dinner at jimbaran bay,en,occasion-romantic,candidate
+candle light dinner at jimbaran beach,en,occasion-romantic,candidate
+candle light dinner at jimbaran beach bali,en,occasion-romantic,candidate
+candle light dinner at jimbaran beach cost,en,price,candidate
+candle light dinner bali beach,en,occasion-romantic,candidate
+candle light dinner in jimbaran,en,occasion-romantic,candidate
+candle light dinner in jimbaran beach,en,occasion-romantic,candidate
+candle light dinner jimbaran,en,occasion-romantic,candidate
+candle light dinner jimbaran bali,en,occasion-romantic,candidate
+candle light dinner jimbaran beach,en,occasion-romantic,candidate
+candle light dinner on jimbaran beach,en,occasion-romantic,candidate
+cheap jimbaran seafood,en,evaluative,candidate
+closest seafood restaurant to me now,en,navigational-generic,low
+coffee shop in jimbaran,en,navigational-generic,low
+conrad bali beach dinner,en,experience,candidate
+cuca restaurant jimbaran bay,en,navigational-generic,low
+dewata bali cafe kochi,en,brand-competitor,candidate
+dewata bali cafe menu,en,price,candidate
+dewata bali cafe photos,en,experience,candidate
+dewata bali cafe reviews,en,experience,candidate
+dewata bali cafe レビュー,en,brand-competitor,candidate
+dewata bali cafe 写真,en,brand-competitor,candidate
+dewata cafe bali,en,brand-competitor,candidate
+dewata cafe jimbaran,en,brand-competitor,candidate
+dewata seafood jimbaran,en,brand-competitor,candidate
+dine in restaurants near me seafood,en,local-near-me,candidate
+dinner at jimbaran,en,navigational-generic,low
+dinner at jimbaran bay,en,navigational-generic,low
+dinner at jimbaran bay bali,en,navigational-generic,low
+dinner at jimbaran beach,en,experience,candidate
+dinner at jimbaran seafood,en,navigational-generic,low
+dinner di jimbaran,en,navigational-generic,low
+dinner di jimbaran bali,en,navigational-generic,low
+dinner di jimbaran beach,en,experience,candidate
+dinner di jimbaran harga,en,price,candidate
+dinner in jimbaran,en,navigational-generic,low
+dinner in jimbaran bay,en,navigational-generic,low
+dinner in jimbaran beach,en,experience,candidate
+dinner jimbaran bay,en,navigational-generic,low
+dinner near jimbaran,en,local-near-me,candidate
+dinner seafood di bali,en,navigational-generic,low
+dinner with balinese dance,en,experience,candidate
+dinner with sunset bali,en,experience,candidate
+does bali have vegetarian food,en,experience,candidate
+elephant sunset dinner bali,en,off-topic,exclude
+family dinner di bali,en,navigational-generic,low
+family dinner in bali,en,navigational-generic,low
+find a good restaurant,en,navigational-generic,low
+foto di jimbaran bay seafood,en,experience,candidate
+four seasons jimbaran bay restaurant,en,navigational-generic,low
+four seasons jimbaran bay restaurants,en,navigational-generic,low
+french restaurant jimbaran bay,en,navigational-generic,low
+gala dinner at bali,en,transactional-group,candidate
+gala dinner di bali,en,transactional-group,candidate
+gala dinner g20 bali,en,off-topic,exclude
+gala dinner in bali,en,transactional-group,candidate
+gala dinner jimbaran bali,en,transactional-group,candidate
+gala dinner ktt g20 bali,en,off-topic,exclude
+gala dinner pantai jimbaran bali,en,transactional-group,candidate
+gambar jimbaran bay seafood jbs,en,brand-competitor,candidate
+gambar jimbaran seafood,en,navigational-generic,low
+gambar jimbaran seafood area,en,navigational-generic,low
+gambar new dewata cafe,en,brand-competitor,candidate
+ganesha restaurant jimbaran bay,en,brand-competitor,candidate
+get fresh mangere opening hours,en,local-near-me,candidate
+good restaurant in jimbaran,en,navigational-generic,low
+good restaurant jimbaran,en,navigational-generic,low
+good seafood in jimbaran,en,navigational-generic,low
+good seafood restaurant jimbaran,en,navigational-generic,low
+harga jimbaran seafood bali,en,price,candidate
+harga jimbaran seafood palembang,en,other-location,exclude
+how far is jimbaran from kuta,en,navigational-generic,low
+how much is dinner in bali,en,price,candidate
+ikan bakar jimbaran zona seafood,en,food-type,candidate
+intercontinental jimbaran sunset bar,en,experience,candidate
+is bali good for families,en,navigational-generic,low
+is bali halal,en,dietary,candidate
+is bali halal friendly,en,dietary,candidate
+is bali safe for families,en,navigational-generic,low
+is food in bali halal,en,dietary,candidate
+is it safe to eat seafood in bali,en,navigational-generic,low
+is jimbaran a good place to stay,en,navigational-generic,low
+is jimbaran expensive,en,navigational-generic,low
+is jimbaran seafood worth it,en,evaluative,candidate
+is jimbaran worth visiting,en,evaluative,candidate
+is kfc halal in bali,en,dietary,candidate
+italian restaurant jimbaran bay,en,navigational-generic,low
+ito cafe jimbaran seafood menu,en,price,candidate
+jimbaran bali seafood dinner,en,navigational-generic,low
+jimbaran bali sunset dinner,en,experience,candidate
+jimbaran bay beach cafe,en,experience,candidate
+jimbaran bay beach candle light dinner,en,occasion-romantic,candidate
+jimbaran bay beach dining,en,experience,candidate
+jimbaran bay beach dinner,en,experience,candidate
+jimbaran bay beach menu,en,price,candidate
+jimbaran bay beach resort & spa restaurant,en,off-topic,exclude
+jimbaran bay beach resort candle light dinner,en,off-topic,exclude
+jimbaran bay beach resort restaurant,en,off-topic,exclude
+jimbaran bay beach restaurant,en,experience,candidate
+jimbaran bay best restaurant,en,evaluative,candidate
+jimbaran bay best restaurants,en,evaluative,candidate
+jimbaran bay best restaurants with a view,en,experience,candidate
+jimbaran bay best seafood restaurant,en,evaluative,candidate
+jimbaran bay cafe,en,navigational-generic,low
+jimbaran bay candle light dinner,en,occasion-romantic,candidate
+jimbaran bay dining,en,navigational-generic,low
+jimbaran bay dinner,en,navigational-generic,low
+jimbaran bay dinner bali,en,navigational-generic,low
+jimbaran bay dinner on beach,en,experience,candidate
+jimbaran bay dinner on the beach,en,experience,candidate
+jimbaran bay fine dining,en,navigational-generic,low
+jimbaran bay fish market,en,food-type,candidate
+jimbaran bay fish restaurant,en,food-type,candidate
+jimbaran bay indian restaurant,en,navigational-generic,low
+jimbaran bay lia's cafe,en,navigational-generic,low
+jimbaran bay menu,en,price,candidate
+jimbaran bay restaurant,en,navigational-generic,low
+jimbaran bay restaurant bali,en,navigational-generic,low
+jimbaran bay restaurant on the beach,en,experience,candidate
+jimbaran bay restaurant reviews,en,experience,candidate
+jimbaran bay restaurants,en,navigational-generic,low
+jimbaran bay restaurants on the beach,en,experience,candidate
+jimbaran bay restaurants with a view,en,experience,candidate
+jimbaran bay romantic dinner,en,occasion-romantic,candidate
+jimbaran bay seafood,en,brand-competitor,candidate
+jimbaran bay seafood (jbs),en,brand-competitor,candidate
+jimbaran bay seafood (jbs) レビュー,en,brand-competitor,candidate
+jimbaran bay seafood bali,en,brand-competitor,candidate
+jimbaran bay seafood bbq,en,brand-competitor,candidate
+jimbaran bay seafood beach,en,experience,candidate
+jimbaran bay seafood best,en,evaluative,candidate
+jimbaran bay seafood buffet,en,brand-competitor,candidate
+jimbaran bay seafood bumbu bali,en,brand-competitor,candidate
+jimbaran bay seafood cafe,en,brand-competitor,candidate
+jimbaran bay seafood club,en,off-topic,exclude
+jimbaran bay seafood dinner,en,brand-competitor,candidate
+jimbaran bay seafood dinner on the beach,en,experience,candidate
+jimbaran bay seafood dinner price,en,price,candidate
+jimbaran bay seafood halal,en,brand-competitor,candidate
+jimbaran bay seafood jbs,en,brand-competitor,candidate
+jimbaran bay seafood jbs fotos,en,experience,candidate
+jimbaran bay seafood jbs menu,en,price,candidate
+jimbaran bay seafood jbs menu pdf,en,off-topic,exclude
+jimbaran bay seafood jbs photos,en,experience,candidate
+jimbaran bay seafood jbs reviews,en,experience,candidate
+jimbaran bay seafood jbs ulasan,en,evaluative,candidate
+jimbaran bay seafood kedonganan,en,brand-competitor,candidate
+jimbaran bay seafood market,en,brand-competitor,candidate
+jimbaran bay seafood menu,en,price,candidate
+jimbaran bay seafood on the beach,en,experience,candidate
+jimbaran bay seafood price,en,price,candidate
+jimbaran bay seafood prices,en,price,candidate
+jimbaran bay seafood restaurant,en,brand-competitor,candidate
+jimbaran bay seafood restaurant bali,en,brand-competitor,candidate
+jimbaran bay seafood restaurant menu,en,price,candidate
+jimbaran bay seafood restaurants,en,brand-competitor,candidate
+jimbaran bay seafood restaurants on the beach,en,experience,candidate
+jimbaran bay seafood resto,en,brand-competitor,candidate
+jimbaran bay seafood review,en,experience,candidate
+jimbaran bay seafood sunset,en,experience,candidate
+jimbaran bay seafood sunset dinner,en,experience,candidate
+jimbaran bay seafood uluwatu,en,brand-competitor,candidate
+jimbaran bay sunset,en,experience,candidate
+jimbaran bay sunset cruise,en,off-topic,exclude
+jimbaran bay sunset dinner,en,experience,candidate
+jimbaran bay sunset time,en,experience,candidate
+jimbaran bay things to do,en,navigational-generic,low
+jimbaran bay vegetarian restaurant,en,experience,candidate
+jimbaran bbq dinner,en,navigational-generic,low
+jimbaran bbq seafood dinner,en,navigational-generic,low
+jimbaran beach bali candle light dinner,en,occasion-romantic,candidate
+jimbaran beach bali dinner,en,experience,candidate
+jimbaran beach bbq dinner,en,experience,candidate
+jimbaran beach best restaurant,en,experience,candidate
+jimbaran beach best seafood,en,experience,candidate
+jimbaran beach best seafood restaurant,en,experience,candidate
+jimbaran beach cafe,en,experience,candidate
+jimbaran beach cafe bali,en,experience,candidate
+jimbaran beach cafe foto,en,experience,candidate
+jimbaran beach cafe kedonganan,en,experience,candidate
+jimbaran beach cafe menu,en,price,candidate
+jimbaran beach cafe photos,en,experience,candidate
+jimbaran beach cafe reservation,en,experience,candidate
+jimbaran beach cafe reviews,en,experience,candidate
+jimbaran beach candle light dinner,en,occasion-romantic,candidate
+jimbaran beach candle light dinner bali,en,occasion-romantic,candidate
+jimbaran beach candle light dinner price,en,price,candidate
+jimbaran beach candle light dinner reviews,en,occasion-romantic,candidate
+jimbaran beach candle light dinner vegetarian,en,occasion-romantic,candidate
+jimbaran beach candle night dinner,en,occasion-romantic,candidate
+jimbaran beach candlelight dinner,en,occasion-romantic,candidate
+jimbaran beach club restaurant,en,off-topic,exclude
+jimbaran beach dining,en,experience,candidate
+jimbaran beach dinner,en,experience,candidate
+jimbaran beach dinner bali,en,experience,candidate
+jimbaran beach dinner menu,en,price,candidate
+jimbaran beach dinner price,en,price,candidate
+jimbaran beach dinner sunset,en,experience,candidate
+jimbaran beach entrance fee,en,experience,candidate
+jimbaran beach fish restaurant,en,experience,candidate
+jimbaran beach fish restaurants,en,experience,candidate
+jimbaran beach food,en,experience,candidate
+jimbaran beach front restaurant,en,experience,candidate
+jimbaran beach grilled seafood,en,experience,candidate
+jimbaran beach halal food,en,experience,candidate
+jimbaran beach indian restaurant,en,experience,candidate
+jimbaran beach menega cafe,en,experience,candidate
+jimbaran beach private dinner,en,experience,candidate
+jimbaran beach restaurant,en,experience,candidate
+jimbaran beach restaurant bali,en,experience,candidate
+jimbaran beach restaurant menu,en,price,candidate
+jimbaran beach restaurant seafood,en,experience,candidate
+jimbaran beach restaurants,en,experience,candidate
+jimbaran beach restaurants with a view,en,experience,candidate
+jimbaran beach romantic dinner,en,occasion-romantic,candidate
+jimbaran beach seafood akşam yemeği,en,experience,candidate
+jimbaran beach seafood dinner,en,experience,candidate
+jimbaran beach seafood menu,en,price,candidate
+jimbaran beach seafood prices,en,price,candidate
+jimbaran beach seafood restaurant menu,en,price,candidate
+jimbaran beach seafood restaurant reviews,en,experience,candidate
+jimbaran beach side restaurant,en,experience,candidate
+jimbaran beach sunset dinner,en,experience,candidate
+jimbaran beach sunset dinner lobster private,en,experience,candidate
+jimbaran beach sunset dinner private,en,experience,candidate
+jimbaran beach sunset restaurant,en,experience,candidate
+jimbaran beach sunset time,en,experience,candidate
+jimbaran beach sunset today,en,experience,candidate
+jimbaran beach vegetarian restaurant,en,experience,candidate
+jimbaran best dinner,en,evaluative,candidate
+jimbaran best fish restaurant,en,evaluative,candidate
+jimbaran best food,en,evaluative,candidate
+jimbaran candle light dinner,en,occasion-romantic,candidate
+jimbaran candle light dinner bali,en,occasion-romantic,candidate
+jimbaran candle light romantic dinner,en,occasion-romantic,candidate
+jimbaran candlelight dinner,en,occasion-romantic,candidate
+jimbaran dinner,en,navigational-generic,low
+jimbaran dinner bali,en,navigational-generic,low
+jimbaran dinner beach,en,experience,candidate
+jimbaran dinner menu,en,price,candidate
+jimbaran dinner on beach,en,experience,candidate
+jimbaran dinner on the beach,en,experience,candidate
+jimbaran dinner price,en,price,candidate
+jimbaran dinner seafood,en,navigational-generic,low
+jimbaran dinner spots,en,navigational-generic,low
+jimbaran dinner sunset,en,experience,candidate
+jimbaran dinner uluwatu,en,navigational-generic,low
+jimbaran famous seafood,en,navigational-generic,low
+jimbaran fine dining,en,navigational-generic,low
+jimbaran fish dinner,en,food-type,candidate
+jimbaran fish market opening hours,en,local-near-me,candidate
+jimbaran fish market tour,en,food-type,candidate
+jimbaran fish recipe,en,off-topic,exclude
+jimbaran fish restaurants,en,food-type,candidate
+jimbaran flamed fish,en,food-type,candidate
+jimbaran fresh seafood,en,navigational-generic,low
+jimbaran fried fish,en,food-type,candidate
+jimbaran fried fish seribu rasa,en,food-type,candidate
+jimbaran gala dinner,en,transactional-group,candidate
+jimbaran good restaurants,en,navigational-generic,low
+jimbaran grilled fish,en,food-type,candidate
+jimbaran grilled fish recipe,en,off-topic,exclude
+jimbaran halal food,en,dietary,candidate
+jimbaran healthy food,en,navigational-generic,low
+jimbaran healthy food bengkulu,en,navigational-generic,low
+jimbaran healthy food foto,en,experience,candidate
+jimbaran indian restaurants,en,navigational-generic,low
+jimbaran ke sunset road,en,experience,candidate
+jimbaran kedonganan fish market,en,food-type,candidate
+jimbaran live seafood,en,navigational-generic,low
+jimbaran local fish market,en,food-type,candidate
+jimbaran open seafood market,en,local-near-me,candidate
+jimbaran prawn recipe,en,off-topic,exclude
+jimbaran private dinner,en,navigational-generic,low
+jimbaran puri restaurants,en,navigational-generic,low
+jimbaran restaurant bali menu,en,price,candidate
+jimbaran restaurant menu,en,price,candidate
+jimbaran restaurant near me,en,local-near-me,candidate
+jimbaran restaurant on the beach,en,experience,candidate
+jimbaran restaurants best,en,evaluative,candidate
+jimbaran restaurants on the beach,en,experience,candidate
+jimbaran restaurants with a view,en,experience,candidate
+jimbaran romantic dinner,en,occasion-romantic,candidate
+jimbaran sauce recipe,en,off-topic,exclude
+jimbaran seafood,en,navigational-generic,low
+jimbaran seafood ancol,en,other-location,exclude
+jimbaran seafood and sunset,en,experience,candidate
+jimbaran seafood area,en,navigational-generic,low
+jimbaran seafood area badung regency bali,en,navigational-generic,low
+jimbaran seafood area foto,en,experience,candidate
+jimbaran seafood area kabupaten badung bali,en,navigational-generic,low
+jimbaran seafood area menu,en,price,candidate
+jimbaran seafood area photos,en,experience,candidate
+jimbaran seafood area reviews,en,experience,candidate
+jimbaran seafood bali,en,navigational-generic,low
+jimbaran seafood bali halal,en,dietary,candidate
+jimbaran seafood bali menu,en,price,candidate
+jimbaran seafood bali yang enak,en,evaluative,candidate
+jimbaran seafood bay,en,navigational-generic,low
+jimbaran seafood bbq,en,navigational-generic,low
+jimbaran seafood beach,en,experience,candidate
+jimbaran seafood beach dinner,en,experience,candidate
+jimbaran seafood beach restaurant,en,experience,candidate
+jimbaran seafood best,en,evaluative,candidate
+jimbaran seafood best restaurant,en,evaluative,candidate
+jimbaran seafood buffet,en,navigational-generic,low
+jimbaran seafood buka jam berapa,en,price,candidate
+jimbaran seafood buka sampai jam berapa,en,price,candidate
+jimbaran seafood cafe,en,navigational-generic,low
+jimbaran seafood cafe bali,en,navigational-generic,low
+jimbaran seafood candle light dinner,en,occasion-romantic,candidate
+jimbaran seafood candle light dinner by the beach,en,occasion-romantic,candidate
+jimbaran seafood canggu,en,navigational-generic,low
+jimbaran seafood celentang,en,navigational-generic,low
+jimbaran seafood celentang palembang,en,other-location,exclude
+jimbaran seafood club,en,off-topic,exclude
+jimbaran seafood corner,en,navigational-generic,low
+jimbaran seafood cost,en,price,candidate
+jimbaran seafood di bali,en,navigational-generic,low
+jimbaran seafood dining,en,navigational-generic,low
+jimbaran seafood dining and sunset experience,en,experience,candidate
+jimbaran seafood dinner,en,navigational-generic,low
+jimbaran seafood dinner bali,en,navigational-generic,low
+jimbaran seafood dinner experience in bali,en,navigational-generic,low
+jimbaran seafood dinner menu,en,price,candidate
+jimbaran seafood dinner on beach,en,experience,candidate
+jimbaran seafood dinner on the beach,en,experience,candidate
+jimbaran seafood dinner price,en,price,candidate
+jimbaran seafood dinner reviews,en,experience,candidate
+jimbaran seafood dinner sunset,en,experience,candidate
+jimbaran seafood enak,en,evaluative,candidate
+jimbaran seafood experience,en,navigational-generic,low
+jimbaran seafood feast,en,navigational-generic,low
+jimbaran seafood foto,en,experience,candidate
+jimbaran seafood ganesha,en,brand-competitor,candidate
+jimbaran seafood grill,en,food-type,candidate
+jimbaran seafood halal,en,dietary,candidate
+jimbaran seafood hatiku,en,brand-competitor,candidate
+jimbaran seafood in bali,en,navigational-generic,low
+jimbaran seafood jakarta,en,other-location,exclude
+jimbaran seafood jambi,en,other-location,exclude
+jimbaran seafood jayapura,en,navigational-generic,low
+jimbaran seafood jogja,en,other-location,exclude
+jimbaran seafood kandangan,en,navigational-generic,low
+jimbaran seafood kedonganan,en,navigational-generic,low
+jimbaran seafood kota palembang menu,en,other-location,exclude
+jimbaran seafood krui,en,navigational-generic,low
+jimbaran seafood kuta,en,navigational-generic,low
+jimbaran seafood kutoarjo,en,navigational-generic,low
+jimbaran seafood lunch,en,navigational-generic,low
+jimbaran seafood market,en,navigational-generic,low
+jimbaran seafood market bali,en,navigational-generic,low
+jimbaran seafood market opening hours,en,local-near-me,candidate
+jimbaran seafood market prices,en,price,candidate
+jimbaran seafood medan,en,other-location,exclude
+jimbaran seafood menega,en,brand-competitor,candidate
+jimbaran seafood menu,en,price,candidate
+jimbaran seafood menu pdf,en,off-topic,exclude
+jimbaran seafood murah,en,evaluative,candidate
+jimbaran seafood near me,en,local-near-me,candidate
+jimbaran seafood nusa dua,en,brand-competitor,candidate
+jimbaran seafood on the beach,en,experience,candidate
+jimbaran seafood open now,en,local-near-me,candidate
+jimbaran seafood opening hours,en,local-near-me,candidate
+jimbaran seafood package,en,price,candidate
+jimbaran seafood palembang,en,other-location,exclude
+jimbaran seafood paling enak,en,evaluative,candidate
+jimbaran seafood pandan sari,en,navigational-generic,low
+jimbaran seafood place,en,navigational-generic,low
+jimbaran seafood platter,en,navigational-generic,low
+jimbaran seafood platter bebek tepi sawah,en,navigational-generic,low
+jimbaran seafood plg,en,navigational-generic,low
+jimbaran seafood price,en,price,candidate
+jimbaran seafood recipe,en,off-topic,exclude
+jimbaran seafood recommendation,en,evaluative,candidate
+jimbaran seafood reddit,en,evaluative,candidate
+jimbaran seafood restaurant,en,navigational-generic,low
+jimbaran seafood restaurant bali,en,navigational-generic,low
+jimbaran seafood restaurant best,en,evaluative,candidate
+jimbaran seafood restaurant kelan beach,en,experience,candidate
+jimbaran seafood restaurant menu,en,price,candidate
+jimbaran seafood restaurant on beach,en,experience,candidate
+jimbaran seafood restaurant on the beach,en,experience,candidate
+jimbaran seafood restaurant prices,en,price,candidate
+jimbaran seafood restaurants on the beach,en,experience,candidate
+jimbaran seafood restaurants on the beach prices,en,price,candidate
+jimbaran seafood review,en,experience,candidate
+jimbaran seafood romantic dinner,en,occasion-romantic,candidate
+jimbaran seafood sampai.jam berapa,en,price,candidate
+jimbaran seafood sauce,en,navigational-generic,low
+jimbaran seafood sauce recipe,en,off-topic,exclude
+jimbaran seafood seminyak,en,navigational-generic,low
+jimbaran seafood set,en,navigational-generic,low
+jimbaran seafood sunset,en,experience,candidate
+jimbaran seafood sunset dinner,en,experience,candidate
+jimbaran seafood sunset view,en,experience,candidate
+jimbaran seafood surabaya,en,other-location,exclude
+jimbaran seafood terbaik,en,evaluative,candidate
+jimbaran seafood terdekat,en,local-near-me,candidate
+jimbaran seafood terenak,en,evaluative,candidate
+jimbaran seafood terkenal,en,navigational-generic,low
+jimbaran seafood tuban,en,navigational-generic,low
+jimbaran seafood tutup jam berapa,en,price,candidate
+jimbaran seafood ulam bali,en,navigational-generic,low
+jimbaran seafood uluwatu,en,navigational-generic,low
+jimbaran seafood veteran,en,other-location,exclude
+jimbaran seafood veteran foto,en,other-location,exclude
+jimbaran seafood veteran kota palembang,en,other-location,exclude
+jimbaran seafood veteran kota palembang menu,en,other-location,exclude
+jimbaran seafood veteran kota palembang photos,en,other-location,exclude
+jimbaran seafood veteran kota palembang reviews,en,other-location,exclude
+jimbaran seafood veteran kota palembang sumatera selatan,en,other-location,exclude
+jimbaran seafood veteran photos,en,other-location,exclude
+jimbaran seafood warung,en,brand-competitor,candidate
+jimbaran seafood yang enak,en,evaluative,candidate
+jimbaran style seafood,en,navigational-generic,low
+jimbaran sunset,en,experience,candidate
+jimbaran sunset atau sunrise,en,experience,candidate
+jimbaran sunset bali,en,experience,candidate
+jimbaran sunset bar,en,experience,candidate
+jimbaran sunset beach,en,experience,candidate
+jimbaran sunset beach dinner,en,experience,candidate
+jimbaran sunset cruise,en,off-topic,exclude
+jimbaran sunset dinner,en,experience,candidate
+jimbaran sunset dinner bali,en,experience,candidate
+jimbaran sunset dinner price,en,price,candidate
+jimbaran sunset dinner reviews,en,experience,candidate
+jimbaran sunset eyewear,en,experience,candidate
+jimbaran sunset jam berapa,en,price,candidate
+jimbaran sunset point,en,experience,candidate
+jimbaran sunset restaurant,en,experience,candidate
+jimbaran sunset seafood,en,experience,candidate
+jimbaran sunset seafood dinner,en,experience,candidate
+jimbaran sunset spot,en,experience,candidate
+jimbaran sunset time,en,experience,candidate
+jimbaran sunset time today,en,experience,candidate
+jimbaran sunset today,en,experience,candidate
+jimbaran sunset view,en,experience,candidate
+jimbaran top restaurants,en,navigational-generic,low
+jimbaran vegan restaurants,en,dietary,candidate
+job vacancy in seafood company,en,transactional-group,candidate
+kampoeng seafood jimbaran bay,en,brand-competitor,candidate
+kampoeng seafood jimbaran menu,en,price,candidate
+karma jimbaran address,en,local-near-me,candidate
+kedonganan beach fish market,en,experience,candidate
+kedonganan beach restaurant,en,experience,candidate
+kedonganan beach seafood,en,experience,candidate
+kedonganan beach seafood restaurant,en,experience,candidate
+kedonganan fish market,en,food-type,candidate
+kedonganan fish market badung regency bali,en,food-type,candidate
+kedonganan fish market bali,en,food-type,candidate
+kedonganan fish market jimbaran,en,food-type,candidate
+kedonganan fish market opening hours,en,local-near-me,candidate
+kedonganan fish market photos,en,experience,candidate
+kedonganan fish market restaurant,en,food-type,candidate
+kedonganan fish market reviews,en,experience,candidate
+kedonganan seafood,en,navigational-generic,low
+kedonganan seafood bali,en,navigational-generic,low
+kedonganan seafood jimbaran,en,navigational-generic,low
+kedonganan seafood market,en,navigational-generic,low
+kedonganan seafood restaurant,en,navigational-generic,low
+makan seafood jimbaran kabupaten badung menu,en,price,candidate
+makan seafood kedonganan,en,navigational-generic,low
+menega cafe (jimbaran) seafood,en,brand-competitor,candidate
+menega seafood jimbaran menu,en,price,candidate
+menu de jimbaran bay seafood jbs,en,price,candidate
+menu jimbaran seafood palembang,en,other-location,exclude
+menu jimbaran seafood veteran kota palembang,en,other-location,exclude
+menu makan seafood jimbaran kabupaten badung,en,price,candidate
+menu seafood di jimbaran bali,en,price,candidate
+menu seafood jimbaran surabaya,en,other-location,exclude
+movenpick jimbaran dinner,en,navigational-generic,low
+must eat food in bali,en,navigational-generic,low
+new dewata cafe,en,brand-competitor,candidate
+new dewata cafe bali,en,brand-competitor,candidate
+new dewata cafe bali foto,en,experience,candidate
+new dewata cafe bali photos,en,experience,candidate
+new dewata cafe foto,en,experience,candidate
+new dewata cafe jimbaran,en,brand-competitor,candidate
+new dewata cafe kedonganan,en,brand-competitor,candidate
+new dewata cafe menu,en,price,candidate
+new dewata cafe photos,en,experience,candidate
+new dewata cafe reviews,en,experience,candidate
+new dewata cafe seafood,en,brand-competitor,candidate
+new dewata restaurant,en,brand-competitor,candidate
+nice restaurants in jimbaran,en,navigational-generic,low
+nyoman jimbaran seafood,en,navigational-generic,low
+pantai jimbaran gala dinner,en,transactional-group,candidate
+pantai jimbaran sunset,en,experience,candidate
+pantai jimbaran sunset atau sunrise,en,experience,candidate
+pantai kedonganan seafood,en,navigational-generic,low
+pasar kedonganan seafood,en,navigational-generic,low
+pearl beach cafes restaurants,en,experience,candidate
+platinum hotel jimbaran beach bali restaurant,en,off-topic,exclude
+private beach dinner in bali,en,experience,candidate
+radja seafood jimbaran menu,en,price,candidate
+recensioni di jimbaran bay seafood,en,brand-competitor,candidate
+restaurant di jimbaran beach,en,experience,candidate
+restaurant in jimbaran beach,en,experience,candidate
+restaurant near jimbaran beach,en,local-near-me,candidate
+restaurant near me with beach view,en,local-near-me,candidate
+resto di jimbaran bali,en,navigational-generic,low
+resto seafood jimbaran terbaik,en,evaluative,candidate
+restoran seafood halal di jimbaran,en,dietary,candidate
+rindu jimbaran beach resto menu,en,price,candidate
+ritz carlton bali beach dinner,en,experience,candidate
+romantic beach dinner in bali,en,occasion-romantic,candidate
+romantic candle light dinner at jimbaran beach,en,occasion-romantic,candidate
+romantic dinner at jimbaran,en,occasion-romantic,candidate
+romantic dinner at jimbaran beach,en,occasion-romantic,candidate
+romantic dinner beach bali,en,occasion-romantic,candidate
+romantic dinner by the beach bali,en,occasion-romantic,candidate
+romantic dinner di jimbaran,en,occasion-romantic,candidate
+romantic dinner in jimbaran,en,occasion-romantic,candidate
+romantic dinner in jimbaran bali,en,occasion-romantic,candidate
+romantic dinner jimbaran,en,occasion-romantic,candidate
+romantic dinner jimbaran bali,en,occasion-romantic,candidate
+romantic dinner jimbaran beach,en,occasion-romantic,candidate
+romantic dinner on beach bali,en,occasion-romantic,candidate
+romantic dinner on the beach near me,en,occasion-romantic,candidate
+romantic private beach dinner bali,en,occasion-romantic,candidate
+romantic restaurant jimbaran,en,occasion-romantic,candidate
+romantic restaurants in bali,en,occasion-romantic,candidate
+seafood at jimbaran bay,en,navigational-generic,low
+seafood companies in seattle,en,navigational-generic,low
+seafood di kedonganan,en,navigational-generic,low
+seafood di kedonganan bali,en,navigational-generic,low
+seafood dinner at jimbaran,en,navigational-generic,low
+seafood dinner at jimbaran bay,en,navigational-generic,low
+seafood dinner in bali,en,navigational-generic,low
+seafood dinner in jimbaran,en,navigational-generic,low
+seafood dinner in seattle,en,navigational-generic,low
+seafood enak di jimbaran,en,evaluative,candidate
+seafood examples,en,navigational-generic,low
+seafood garden jimbaran,en,navigational-generic,low
+seafood halal di jimbaran,en,dietary,candidate
+seafood in jimbaran,en,navigational-generic,low
+seafood in jimbaran beach,en,experience,candidate
+seafood jimbaran 88 seafood foto,en,experience,candidate
+seafood jimbaran enak dan murah,en,evaluative,candidate
+seafood jimbaran fried rice,en,navigational-generic,low
+seafood jimbaran happy,en,navigational-generic,low
+seafood jimbaran harga,en,price,candidate
+seafood jimbaran lebak bulus,en,navigational-generic,low
+seafood jimbaran murah enak,en,evaluative,candidate
+seafood jimbaran murah enak review,en,experience,candidate
+seafood jimbaran pak gede,en,navigational-generic,low
+seafood jimbaran paling enak,en,evaluative,candidate
+seafood jimbaran paling enak review,en,experience,candidate
+seafood jimbaran puri nikmat,en,navigational-generic,low
+seafood jimbaran teba,en,brand-competitor,candidate
+seafood jimbaran viral,en,navigational-generic,low
+seafood jimbaran yang enak,en,evaluative,candidate
+seafood jimbaran yang enak dan murah,en,evaluative,candidate
+seafood jimbaran yang halal,en,dietary,candidate
+seafood jimbaran yang terkenal,en,navigational-generic,low
+seafood jobs in norway,en,navigational-generic,low
+seafood kedonganan murah,en,evaluative,candidate
+seafood kedonganan tutup jam berapa,en,price,candidate
+seafood landing hours,en,local-near-me,candidate
+seafood near jimbaran,en,local-near-me,candidate
+seafood near me reservation,en,local-near-me,candidate
+seafood near me restaurant,en,local-near-me,candidate
+seafood near seattle,en,local-near-me,candidate
+seafood recipes australia,en,off-topic,exclude
+seafood restaurants in seminyak,en,navigational-generic,low
+seafood restaurants on shore drive,en,navigational-generic,low
+seafood restaurants with seafood boil,en,navigational-generic,low
+seafood sold excluding fish,en,food-type,candidate
+sunset at jimbaran,en,experience,candidate
+sunset at jimbaran bay,en,experience,candidate
+sunset at jimbaran beach,en,experience,candidate
+sunset at jimbaran beach time,en,experience,candidate
+sunset at jimbaran image,en,experience,candidate
+sunset cafe jimbaran,en,experience,candidate
+sunset cruise jimbaran photos,en,off-topic,exclude
+sunset cruise jimbaran reviews,en,off-topic,exclude
+sunset cruise jimbaran tours,en,off-topic,exclude
+sunset dinner at bali,en,experience,candidate
+sunset dinner bali canggu,en,experience,candidate
+sunset dinner bali uluwatu,en,experience,candidate
+sunset dinner bounty cruise bali price,en,off-topic,exclude
+sunset dinner by bali hai cruise,en,off-topic,exclude
+sunset dinner cruise at bali,en,off-topic,exclude
+sunset dinner cruise bali harga,en,off-topic,exclude
+sunset dinner cruise bali price,en,off-topic,exclude
+sunset dinner cruise bali timings,en,off-topic,exclude
+sunset dinner cruise in bali,en,off-topic,exclude
+sunset dinner cruise on bali hai,en,off-topic,exclude
+sunset dinner di bali,en,experience,candidate
+sunset dinner di jimbaran bali,en,experience,candidate
+sunset dinner ideas,en,experience,candidate
+sunset dinner in bali,en,experience,candidate
+sunset dinner kuta bali,en,experience,candidate
+sunset dinner on the beach bali,en,experience,candidate
+sunset eyewear jimbaran badung regency bali,en,experience,candidate
+sunset eyewear jimbaran bali,en,experience,candidate
+sunset eyewear jimbaran foto,en,experience,candidate
+sunset eyewear jimbaran kabupaten badung bali,en,experience,candidate
+sunset eyewear jimbaran photos,en,experience,candidate
+sunset eyewear jimbaran reviews,en,experience,candidate
+sunset glasses jimbaran,en,experience,candidate
+sunset in bali today,en,experience,candidate
+sunset in indonesian,en,experience,candidate
+sunset in jimbaran,en,experience,candidate
+sunset in jimbaran bali,en,experience,candidate
+sunset in jimbaran beach,en,experience,candidate
+sunset in jimbaran time,en,experience,candidate
+sunset in jimbaran today,en,experience,candidate
+sunset in nusa penida,en,experience,candidate
+sunset jimbaran beach view,en,experience,candidate
+sunset jimbaran hari ini,en,experience,candidate
+sunset jimbaran hari ini jam berapa,en,price,candidate
+sunset jimbaran jam berapa hari ini,en,price,candidate
+sunset pantai jimbaran bali,en,experience,candidate
+sunset pantai jimbaran jam berapa,en,price,candidate
+sunset paradise jimbaran,en,experience,candidate
+sunset pier dinner menu,en,price,candidate
+sunset restaurants bali,en,experience,candidate
+sunset retreat jimbaran,en,experience,candidate
+sunset road jimbaran,en,experience,candidate
+sunset romantic dinner bali,en,occasion-romantic,candidate
+sunset seafood dinner at jimbaran beach,en,experience,candidate
+sunset villa jimbaran,en,off-topic,exclude
+sunsets in bali,en,experience,candidate
+surya cafe jimbaran seafood menu,en,price,candidate
+tempat gala dinner di bali,en,transactional-group,candidate
+tempat ngopi jimbaran,en,navigational-generic,low
+tepi pantai jimbaran bay seafood,en,brand-competitor,candidate
+the bay restaurant jimbaran,en,navigational-generic,low
+the bay restaurant karma jimbaran,en,navigational-generic,low
+the best restaurant in jimbaran,en,evaluative,candidate
+the best seafood in jimbaran,en,evaluative,candidate
+the new dewata cafe,en,brand-competitor,candidate
+top rated best jimbaran seafood restaurant,en,evaluative,candidate
+top rated best restaurant jimbaran,en,evaluative,candidate
+top rated best seafood restaurant jimbaran,en,evaluative,candidate
+top rated jimbaran beach restaurant,en,experience,candidate
+top rated jimbaran beach seafood restaurant,en,experience,candidate
+top restaurant in jimbaran,en,navigational-generic,low
+traditional balinese dance and dinner,en,experience,candidate
+tripadvisor jimbaran seafood,en,evaluative,candidate
+types of balinese dance,en,experience,candidate
+ulam balinese seafood restaurant jakarta,en,other-location,exclude
+ulasan jimbaran seafood,en,evaluative,candidate
+ulasan jimbaran seafood area,en,evaluative,candidate
+ulasan jimbaran seafood veteran kota palembang,en,other-location,exclude
+ulasan new dewata cafe,en,evaluative,candidate
+venue gala dinner di bali,en,transactional-group,candidate
+warung seafood kedonganan,en,brand-competitor,candidate
+what food do they eat in bali,en,navigational-generic,low
+what is a beach club in bali,en,off-topic,exclude
+what is a traditional balinese breakfast,en,navigational-generic,low
+what is balinese dance,en,experience,candidate
+what is galungan day in bali,en,navigational-generic,low
+what is the best family dinner,en,evaluative,candidate
+what is the best restaurant nearby,en,local-near-me,candidate
+what is the national dish of bali,en,navigational-generic,low
+what time does it get dark in bali,en,navigational-generic,low
+what to eat at jimbaran,en,navigational-generic,low
+what to eat at jimbaran bali,en,navigational-generic,low
+what to eat in canggu,en,navigational-generic,low
+what to eat in jimbaran,en,navigational-generic,low
+what to eat in jimbaran bali,en,navigational-generic,low
+what to eat in seminyak,en,navigational-generic,low
+what to eat in uluwatu,en,navigational-generic,low
+where is jimbaran beach,en,experience,candidate
+where to eat at jimbaran,en,navigational-generic,low
+where to eat at jimbaran beach,en,experience,candidate
+where to eat in canggu,en,navigational-generic,low
+where to eat in jimbaran,en,navigational-generic,low
+where to eat in jimbaran bali,en,navigational-generic,low
+where to eat in jimbaran bay,en,navigational-generic,low
+where to eat in jimbaran beach,en,experience,candidate
+where to eat in uluwatu,en,navigational-generic,low
+where to eat on jimbaran beach,en,experience,candidate
+where to eat seafood in bali,en,navigational-generic,low
+where to eat seafood in jimbaran,en,navigational-generic,low
+which part of bali is best for families,en,evaluative,candidate

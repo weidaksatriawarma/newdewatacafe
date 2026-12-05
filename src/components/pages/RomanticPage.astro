@@ -1,0 +1,83 @@
+---
+import { Picture } from "astro:assets"
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import FaqList from "@/components/site/FaqList.astro"
+import { t, pagePath, type Locale } from "@/data/i18n"
+import { whatsappLink } from "@/data/site"
+import { images } from "@/data/gallery"
+import { visibleSets, formatIdr, type Counts } from "@/data/menu"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const set = visibleSets.find((s) => s.id === "romantic")
+const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari", "crab"]
+const faq = c.rm.faqIx.map((i) => c.faqAll[i])
+const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
+const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
+---
+
+<PageHero title={c.rm.title} sub={c.rm.sub} />
+
+<section class="mx-auto max-w-7xl px-5">
+  <div class="reveal overflow-hidden rounded-4xl">
+    <Picture src={images.romantic.src} alt={images.romantic.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
+  </div>
+  <div class="reveal mt-8"><CtaButton href={whatsappLink(c.wa.romantic)} label={c.rm.cta} variant="dark" cta="romantic-hero" /></div>
+</section>
+
+<!-- Answer-first facts, confirmed only -->
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-36">
+  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.rm.factsTitle}</h2>
+  <dl class="mt-10 grid border-t md:grid-cols-2 md:gap-x-12">
+    {c.rm.facts.map(([k, v]) => (
+      <div class="reveal grid grid-cols-3 gap-4 border-b py-5"><dt class="text-muted-foreground">{k}</dt><dd class="col-span-2 font-medium">{v}</dd></div>
+    ))}
+  </dl>
+</section>
+
+{set && (
+  <section class="border-y bg-muted/40">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-24 md:grid-cols-5 md:items-center md:py-32">
+      <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:col-span-2">{c.rm.packTitle}</h2>
+      <div class:list={["reveal md:col-span-3", bezel]}>
+        <div class={`${core} p-7 md:p-10`}>
+          <h3 class="text-2xl font-semibold tracking-tight">{set.name}</h3>
+          <p class="mt-3 text-4xl font-semibold tracking-tighter md:text-5xl">{formatIdr(set.priceIdr)}</p>
+          <p class="text-sm text-muted-foreground">{c.packages.tax}</p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-sm">
+            {order.map((k) => <li class="rounded-full border px-3 py-1">{set.items[k]} {c.pk.items[k]}</li>)}
+          </ul>
+          <p class="mt-4 text-sm text-muted-foreground">{c.pk.includes}: {c.pk.includesText}</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <CtaButton href={whatsappLink(c.wa.set(set.name))} label={c.packages.order} variant="dark" cta="romantic-package" />
+            <a class="inline-flex min-h-11 items-center underline underline-offset-4" href={pagePath(locale, "packages")}>{c.nav.packages}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
+  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:col-span-2">{c.rm.stepsTitle}</h2>
+  <ol class="grid gap-6 md:col-span-3">
+    {c.rm.steps.map((s, i) => (
+      <li class="reveal flex items-center gap-5 border-b pb-6 last:border-0"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-lg font-semibold text-background">{i + 1}</span><p class="text-lg md:text-xl">{s}</p></li>
+    ))}
+  </ol>
+</section>
+
+<section class="border-t bg-foreground text-background">
+  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 md:items-end md:py-28">
+    <div>
+      <h2 class="text-balance text-4xl font-semibold tracking-tighter md:text-6xl">{c.rm.noteTitle}</h2>
+      <p class="mt-4 max-w-md text-lg opacity-70">{c.rm.noteText}</p>
+    </div>
+    <div class="md:justify-self-end"><CtaButton href={whatsappLink(c.wa.romantic)} label={c.rm.cta} variant="photo" cta="romantic-note" /></div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-36">
+  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.rm.faqTitle}</h2>
+  <div class="mt-10 max-w-3xl"><FaqList items={faq} /></div>
+</section>

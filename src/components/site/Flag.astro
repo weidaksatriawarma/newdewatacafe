@@ -1,0 +1,19 @@
+---
+// Tiny inline SVG flags (not emoji). Round, decorative: the language name always sits next to it.
+interface Props { locale: "id" | "en"; class?: string }
+const { locale, class: cls = "size-6" } = Astro.props
+---
+
+<span class={`inline-block shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 ${cls}`} aria-hidden="true">
+  {locale === "id" ? (
+    <svg viewBox="0 0 24 24" class="size-full" preserveAspectRatio="xMidYMid slice"><rect width="24" height="12" fill="#E70011" /><rect y="12" width="24" height="12" fill="#FFFFFF" /></svg>
+  ) : (
+    <svg viewBox="0 0 60 40" class="size-full" preserveAspectRatio="xMidYMid slice">
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0 0l60 40M60 0L0 40" stroke="#FFFFFF" stroke-width="8" />
+      <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3" />
+      <path d="M30 0v40M0 20h60" stroke="#FFFFFF" stroke-width="12" />
+      <path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7" />
+    </svg>
+  )}
+</span>

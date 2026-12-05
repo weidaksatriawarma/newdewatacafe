@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets"
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import { t, pagePath, type Locale } from "@/data/i18n"
+import { whatsappLink } from "@/data/site"
+import { images } from "@/data/gallery"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
+const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
+---
+
+<PageHero title={c.ab.title} sub={c.ab.body} />
+
+<section class="mx-auto max-w-7xl px-5">
+  <div class="reveal overflow-hidden rounded-4xl">
+    <Picture src={images.sunsetTables.src} alt={images.sunsetTables.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[16/8]" />
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
+  <dl class="grid gap-4 md:grid-cols-3">
+    {c.ab.facts.map(([k, v]) => (
+      <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="text-sm text-muted-foreground">{k}</dt><dd class="mt-3 text-2xl font-semibold leading-tight tracking-tight">{v}</dd></div></div>
+    ))}
+  </dl>
+  <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+    <CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="about" />
+    <CtaButton href={pagePath(locale, "map")} label={c.nav.map} variant="light" class="border" />
+  </div>
+</section>

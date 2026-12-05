@@ -1,0 +1,33 @@
+---
+import { HugeiconsIcon } from "@hugeicons/react"
+import { PlayCircle02Icon } from "@hugeicons/core-free-icons"
+interface Props { id: string; title: string; label: string; note?: string; dark?: boolean }
+const { id, title, label, note, dark = false } = Astro.props
+---
+
+<!-- Click-to-load: no YouTube request until the visitor presses play (only the thumbnail loads). -->
+<div class="mx-auto flex h-full w-full max-w-[320px] flex-col">
+  <div class="relative aspect-[9/16] overflow-hidden rounded-4xl bg-black" data-yt-box>
+    <button type="button" data-yt={id} data-title={title} aria-label={`${label}: ${title}`} class="group absolute inset-0 block size-full">
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="size-full object-cover opacity-80 transition-[transform,opacity] duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:opacity-100" />
+      <span class="absolute inset-0 grid place-items-center text-white"><HugeiconsIcon icon={PlayCircle02Icon} size={64} strokeWidth={1.2} /></span>
+    </button>
+  </div>
+  <p class:list={["mt-3 line-clamp-2 min-h-10 text-sm", dark ? "text-background/70" : "text-muted-foreground"]}>{title}</p>
+  {note && <p class:list={["mt-1 text-xs", dark ? "text-background/60" : "text-muted-foreground"]}>[{note}]</p>}
+</div>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-yt]")
+    if (!btn) return
+    const box = btn.closest("[data-yt-box]")
+    const iframe = document.createElement("iframe")
+    iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&playsinline=1&rel=0`
+    iframe.title = btn.dataset.title ?? "Video"
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"
+    iframe.referrerPolicy = "strict-origin-when-cross-origin"
+    iframe.className = "absolute inset-0 size-full border-0"
+    box?.replaceChildren(iframe)
+  })
+</script>

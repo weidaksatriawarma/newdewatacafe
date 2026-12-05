@@ -1,0 +1,124 @@
+# CHANGELOG and Decision Log
+
+Newest first. This is how we remember **what we did, why, and what we learned**. Add an entry at the end of every working session or when a decision is made. Keep entries short and factual.
+
+Format: **Date. Title.** What changed. *Why.* Follow-ups.
+
+---
+
+## 2026-12-05. Documentation phase (v0.2 docs set)
+
+**Done**
+- Restructured the PRD (v0.1 → v0.2). v0.1 is kept as `reference/_prd-v0.1-snapshot.md` for history.
+- Split facts into `reference/`: `business-facts.md`, `menu-and-pricing.md`, `client-content.md`, `old-site-audit.md`.
+- Wrote `COPYWRITING.md` (outcome selling, Hormozi-style with strict honesty rules), `WHATSAPP_FUNNEL.md`, `BUILD_SPEC.md`, `EXECUTION_PLAN.md`, `QUALITY_BAR.md`, `ASSETS.md`, `BACKLOG.md`, and root `CLAUDE.md`.
+- Scraped the old site (thenewdewatacafe.com) and the Google Maps data.
+
+**Decisions**
+| # | Decision | Why |
+|---|---|---|
+| D1 | **Domain is `dewatacafe.com`** (old: `thenewdewatacafe.com`) | Owner statement |
+| D2 | **Keep the shadcn preset `bbVKEbY` (radix-maia, black/neutral). Never re-theme or re-run init** | Owner statement; locks a consistent look and avoids overwriting config |
+| D3 | **Display first, SEO and GEO later** | Owner direction; traffic is wasted if the page does not convert |
+| D4 | **Everything goes to WhatsApp**, via a short structured booking form plus a quick-chat link | Owner wants high-quality, filtered, ready-to-close leads |
+| D5 | **Copy is outcome-first (Hormozi-style) but honest:** no invented proof, guarantees, discounts or scarcity | Protects reviews and trust; guarantees need owner sign-off |
+| D6 | **Always use Context7 for library docs; use Cloudflare MCP for deploy state; deploy target is Cloudflare Workers** | Owner direction; stack is newer than model training |
+| D7 | **Use `shadcn-taste` as the design skill** ("Taste Skills Global" mapped to the only installed taste skill) | It is the one installed; revisit if the owner meant another |
+| D8 | **Build step by step with approval gates** (`EXECUTION_PLAN.md`), guided by `QUALITY_BAR.md` against AI slop | Owner wants quality over speed |
+| D9 | **Canonical address = the Google Maps address** (No.1100, Kedonganan, Kec. Kuta); "Jimbaran Bay" stays as marketing area name | NAP consistency for local SEO |
+| D10 | **Prices always shown with "+17% tax & service"**, from one data file | Honest pricing; one source of truth |
+| D11 | **Hours: daily 10:00 to 23:00** | Owner statement |
+| D12 | **Menu data is not published until the client verifies it**; two menu systems exist (flyers vs printed) | Prices differ; current one unknown |
+| D13 | **Main market = domestic Indonesian tour groups, especially from Java; international is a secondary extra** (owner, later in the same session) | Business is in Bali; groups plan from afar and book by WhatsApp |
+| D14 | **Recommend Bahasa Indonesia as the default language**, English full second version (pending owner confirmation; supersedes the earlier "English default" draft) | Main market searches and decides in Indonesian |
+| D15 | **Work in tiers from low effort / high impact** (`PRIORITIES.md`); owner-side basics first (group facts, WhatsApp Business, GBP website, reply time, assets) | Biggest early losses are unclear terms and slow replies, not design |
+| D16 | **Payments accepted (owner image): QRIS, BNI, BRI, JCB, Visa, Mastercard** | Owner confirmation |
+| D17 | Logo received (raster); needs vector and a reversed version; descriptor "Seafood Restaurant & Bar" | Dark header needs a light logo version |
+
+| D18 | **No blog and no Sanity/CMS for now** (maybe later). Website only, static, content in typed data files | Owner scope decision; keeps v1 simple and fast |
+| D19 | **Website is delivered as a bonus; improvement list is unlimited and Weida decides what to do** (`IMPROVEMENT_MENU.md`). The contract may limit Google keyword work; everything beyond it is tagged bonus | Owner direction |
+
+| D20 | **Use Unsplash free API images as temporary placeholders** (menu and package cards, gallery) while real photos are gathered; flagged `placeholder: true`, replaced before launch | Weida wants to build and review the design now; real photos will take time |
+| D21 | A **third menu source** appeared (teal "Set Menu's" flyers 200k to 450k). Menus conflict; the owner must pick the current one. Build uses `verified: false` entries | Prevent publishing wrong prices |
+
+| D22 | **Reviews are used as voice of customer**: copy and proof come from guests' real words (sunset, friendly staff, fresh food, good for gatherings); never invented | Analysis of about 40 Google reviews |
+| D23 | **Guides and drivers are an existing repeat channel**; the agent page moves up in priority | Reviews show guides bringing guests several times a month |
+| D24 | **Do not use affiliated reviews as proof**; flag the builder-named review for a decision | Google review policy and honesty |
+
+| D25 | **Language adapts to the visitor's device language** (ID/EN) with a manual switch, instead of one fixed default. Fallback Indonesian [confirm] | Weida decision; serves domestic and foreign guests from one site |
+| D26 | **"Taste Skills Global" = the globally installed taste skill set** found in `~/.agents/skills`: `shadcn-taste` (primary, because the shadcn theme is locked), `design-taste-frontend`, `high-end-visual-design`, `cro-copywriting`, `full-output-enforcement`, with `minimalist-ui`, `gpt-taste`, `image-to-code`, `brandkit`, `redesign-existing-projects` used only if they do not break the locked theme or performance. Supersedes D7 | Weida confirmed the name; skills located on disk |
+| D27 | **Claude may control Weida's Chrome** for research (Maps, TripAdvisor) and later testing; never for purchases, DNS or account changes without asking | Weida permission |
+| D28 | **`dewatacafe.com` will be bought later by Weida.** Until then the site is built and previewed on a Cloudflare preview URL. **The old domain and its WordPress site are still controlled by the old developer**, so no redirect or edit is possible yet | Weida statement |
+| D29 | **Reviews research shows trust is the main risk** (hygiene, food, driver-steered guests); owner fixes and honest copy come before traffic pushes | Reading ~10 low-star Google reviews |
+
+| D30 | **`CLAUDE.md` rewritten as the single entry point for build sessions** (current state, reading order, hard rules, tooling, session protocol) and **`CONTENT_MANIFEST.md` added** (what to show on each page, ⛔ do-not-display list) | So any AI session knows the context and what to put on the website |
+| D31 | **`.gitignore` extended** (env and secrets, Cloudflare/Wrangler caches, scratch and raw asset folders, Claude local settings, OS and editor files). `docs/` and `CLAUDE.md` stay tracked. Weida will create the repository later | Safe first push and deploy |
+
+| D32 | **Embed 5 YouTube Shorts from the client's channel (@dewatacafe67) with a click-to-load facade** (no iframes until click). Videos #2 (fire dance), #3 ("harga spesial") and #5 (third-party personality) need review before production | Weida supplied the links; protects speed, privacy and accuracy |
+
+| D33 | **Canonical contact block fixed:** WhatsApp/phone 0819-9911-7551 (+62 819 9911 7551) and the Google Maps address, used on the website later; formats and links in `business-facts.md` §0 | Weida confirmed from the Google listing |
+
+| D34 | **Instagram added:** `@newdewatacafe_` (https://www.instagram.com/newdewatacafe_/); social links now YouTube and Instagram | Weida supplied the link |
+
+| D35 | **TikTok added:** `@newdewatacafe` (https://www.tiktok.com/@newdewatacafe); social links now YouTube, Instagram, TikTok | Weida supplied the link |
+
+| D36 | **Facebook added:** https://www.facebook.com/newdewatacafebali; social links now YouTube, Instagram, TikTok, Facebook. Only TripAdvisor is missing | Weida supplied the link |
+
+| D37 | **85 images copied, renamed and sorted** (39 usable in `src/assets/`, 46 in git-ignored `raw-assets/`); originals in Downloads left untouched; Unsplash demoted to fallback. Rights, guest consent, hero resolution and dated photos flagged | Weida supplied the images |
+
+| D38 | **WhatsApp only, no email.** The owner rarely checks email, so the site has no email address, `mailto:`, email forms or newsletter; alerts go to Weida and reports to the owner by WhatsApp | Owner behaviour; email leads would be lost or ignored |
+
+| D39 | **Step 1 started:** three phone mocks (A editorial white, B dark night, C menu card) in `docs/design-options/`; recommendation A + C's menu rows; gate = Weida's pick | `docs/DESIGN.md` |
+
+| D40 | **Execution started.** Direction = Apple-minimal (A base), very little text. Built: Astro i18n (`/` ID default, `/en/`), `src/data/{site,menu,gallery,i18n}.ts`, Header, Footer, StickyBar, Home (hero, black arrival band, 4 package cards, photo mosaic, group line, final CTA). All prices IDR via `formatIdr`. typecheck, lint, build pass | Weida: start execution, less text, only black and white, all prices in rupiah |
+
+| D41 | **All pages built (ID + EN):** Home, Packages, Group, Reserve (WhatsApp form), Gallery (masonry, filters, lightbox), Reviews, About, Map (embed shown directly), Privacy (draft), 404. Navbar is **solid** (opaque, no blur) with the client logo and menu; full footer with icons, socials, payments, language switch | Weida: complete all pages, solid navbar, footer, icons, logo |
+| D42 | **Reviews approved for publishing** by Weida (2026-12-05): `reviews.ts` permission=true. Quotes stay verbatim with source and translation; the 4.1 / 68 rating is shown | Weida: "review sudah boleh di publish" |
+| D43 | **Copy rewritten Hormozi-style (outcome selling), honest:** sunset at your table, one-message booking, visible +17%, specific CTAs ("Pesan meja sunset saya"). No guarantees, scarcity or unconfirmed group facts | Weida request; `COPYWRITING.md` rules |
+| D44 | **Source line in every WhatsApp message** so the owner knows it came from the website ("Dikirim dari website New Dewata Cafe"; form adds "Sumber: ... halaman Reservasi") | Weida request; visible, no hidden tracking |
+
+| D45 | **Copy rule: max 2 lines** per heading or paragraph (quotes excepted), measured at 375px on all 16 pages. **No visible [Draft] labels** on the site; unverified status stays in data (`verified:false`) and in the docs | Weida: "max 2 lines", "jangan isi draft gini" |
+
+**Findings that shape the work**
+- Old site hides all prices in images, has no `Restaurant` schema, empty Organization name, a name-search map embed, typos in reviews.
+- Google rating is **4.1 from 68 reviews**; price "Rp 250.000+" is crowd-reported and conflicts with flyer prices (Rp 125k per person upward).
+- Logo received as a small raster; needs vector and a reversed version for a dark header.
+- Several Google attributes look unlikely (hearing loop, multi-storey car park, dogs inside, lunch and brunch); not to be published unconfirmed.
+- **Google low-star reviews** (read directly in Chrome): about 10 recent 1-star reviews, half mention a driver or guide who brought them; complaints on hygiene, water, calamari, bathroom, service and price; owner replies are generic. See `reference/google-reviews-analysis.md` §11.
+- Menu transcription came from skewed, low-light photos; some items were re-confirmed by owner-pasted text (spaghetti, fried rice, noodle, meat, rice, a la carte seafood list).
+
+**Lessons / how we work now**
+- Collect facts into `reference/` first, then write specs, then build. Never put facts in components.
+- Re-verify anything read from a photo.
+- One step, one gate.
+
+**Open at end of session:** see PRD §12 (open questions 1 to 22).
+
+---
+
+## Template for new entries
+
+```
+## YYYY-MM-DD. Short title
+**Done:** ...
+**Decisions:** D# ... (why)
+**Problems / surprises:** ...
+**What to improve next:** ... (also add to BACKLOG.md)
+**Open questions:** ...
+```
+
+## 2026-12-05 (navbar, language, theme, contact)
+- D46: Navbar reduced to 4 links + "Info" dropdown (About, Map & directions, Call, Privacy) with icon and one-line description; dropdowns have spacing, Esc and outside-click close, aria-expanded.
+- D47: Language switcher is a dropdown with inline SVG flags (ID, EN); flags also in mobile menu and footer.
+- D48: Theme switcher (Light, Dark, System) via `.dark` class, no-flash inline script, saved in localStorage (Tailwind dark-mode docs via Context7). Buttons on photos use the always-white `photo` variant.
+- D49: New `/contact` and `/en/contact` page (WhatsApp first, call, hours, address) behind the Telepon menu item.
+- D50: Packages page has a Cards / List view switch, remembered on the device.
+- D51: Mobile pass: all touch targets >= 44px, no horizontal overflow at 375px.
+- D52: Packages page: search by name, price filter chips, sort (recommended, lowest, highest), "Saved" shortlist (heart on each card and row, kept in localStorage), floating shortlist bar that sends all saved packages in one WhatsApp message (with the website source line). All client-side, no data stored or sent elsewhere. Live seafood band kept below.
+- D53: SEO research with free tools (autocomplete, SERP, Trends, Keyword Planner) saved in `docs/SEO_RESEARCH.md`. Technical SEO base added: canonical, OG/Twitter, Restaurant JSON-LD, robots.txt (noindex until `PUBLIC_INDEXABLE=true`), sitemap with hreflang, llms.txt. `site` comes from `SITE_URL` env.
+- D54: Titles and descriptions rewritten from keyword data; new `/faq` and `/agent` pages, group quick-facts and group FAQ with FAQPage JSON-LD; per-page OG images, Instagram share kit, apple-touch-icon.
+- D55: Exhaustive keyword research (autocomplete 1.6k ID and 0.9k EN suggestions, Keyword Planner ranges, Trends, SERP, Maps competitors) documented in `docs/SEO_RESEARCH.md`, `docs/SEO_STATUS.md`, `docs/seo-research/`. Google Ads postponed by Weida.
+- D56: Built `/romantic` (candle light dinner) and `/events` pages, ID and EN, from the keyword research (clusters with 39 ID and 53 EN autocomplete variants; gala, welcome dinner). Facts only, no guests per set, no capacity claims. OG images and Instagram kit extended. Remaining SEO items stay in `docs/SEO_STATUS.md`.
+- D57: `MomentLinks` pills (Candle light, Events) on Home, Packages and Group, no new sections or copy; internal links for the two occasion pages.
+- D58: Analytics foundation: `src/scripts/track.ts` (generate_lead, call, directions, video, language, social, AI-assistant entry source), GTM loader gated by `PUBLIC_GTM_ID`, Consent Mode v2 defaults, privacy text, `.env.example`, `docs/ANALYTICS.md`. No accounts created yet; no personal data sent.
+- D59: Applied the remaining keyword-research items: site and home descriptions (resto seafood Jimbaran Bay, makan malam di pantai Jimbaran), packages description (paket seafood Jimbaran), About body, keyword-bearing image alt texts (truthful), Restaurant JSON-LD `menu` and `areaServed` (checked in Google Search Central docs via Context7). Not done: per-person price keywords (prices unverified).

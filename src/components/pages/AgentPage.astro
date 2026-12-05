@@ -1,0 +1,44 @@
+---
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Calendar03Icon, UserGroup02Icon, Restaurant01Icon, Chat01Icon } from "@hugeicons/core-free-icons"
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import { t, pagePath, type Locale } from "@/data/i18n"
+import { whatsappLink } from "@/data/site"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const icons = [Calendar03Icon, UserGroup02Icon, Restaurant01Icon, Chat01Icon]
+const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
+const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
+---
+
+<PageHero title={c.ag.title} sub={c.ag.sub} />
+
+<section class="mx-auto max-w-7xl px-5">
+  <CtaButton href={whatsappLink(c.wa.agent)} label={c.ag.cta} variant="dark" cta="agent-hero" />
+</section>
+
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-36">
+  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.ag.needTitle}</h2>
+  <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+    {c.ag.need.map((x, i) => (
+      <li class:list={["reveal", bezel]}><div class={`${core} flex h-full flex-col gap-6 p-5 md:p-6`}><HugeiconsIcon icon={icons[i]} size={26} strokeWidth={1.5} /><p class="text-lg font-medium leading-snug tracking-tight">{x}</p></div></li>
+    ))}
+  </ul>
+</section>
+
+<section class="border-y bg-muted/40">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
+    <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:col-span-2">{c.ag.stepsTitle}</h2>
+    <ol class="grid gap-6 md:col-span-3">
+      {c.ag.steps.map((s, i) => (
+        <li class="reveal flex items-center gap-5 border-b pb-6 last:border-0"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-lg font-semibold text-background">{i + 1}</span><p class="text-lg md:text-xl">{s}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="mx-auto grid max-w-7xl gap-4 px-5 py-24 md:grid-cols-2 md:py-36">
+  <div class:list={["reveal", bezel]}><div class={`${core} flex h-full flex-col p-7 md:p-10`}><h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{c.ag.priceTitle}</h2><p class="mt-3 text-muted-foreground">{c.ag.priceText}</p><div class="mt-auto pt-8"><CtaButton href={pagePath(locale, "packages")} label={c.ag.priceCta} variant="light" class="border" cta="agent-packages" /></div></div></div>
+  <div class:list={["reveal", bezel]}><div class={`${core} flex h-full flex-col p-7 md:p-10`}><h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{c.ag.termsTitle}</h2><p class="mt-3 text-muted-foreground">{c.ag.termsText}</p><div class="mt-auto pt-8"><CtaButton href={whatsappLink(c.wa.agent)} label={c.ag.cta} variant="dark" cta="agent-chat" /></div></div></div>
+</section>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Kartu menu</title><style>
+:root{--bg:#fff;--fg:#252525;--mut:#737373;--bd:#ebebeb;--pri:#252525;--on:#fafafa;--r:26px}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.5;padding-bottom:84px;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;object-fit:cover}h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}p{text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--pri);color:var(--on);font-weight:500;font-size:15px;text-decoration:none}
+.btn.o{background:transparent;color:inherit;border:1px solid currentColor}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px;background:var(--bg);border-top:1px solid var(--bd);z-index:9}
+.bar .btn{flex:1}.bar .btn.sm{flex:0 0 auto}
+.tbd{font-size:11px;color:var(--mut);border:1px dashed var(--mut);border-radius:6px;padding:1px 6px}
+.lbl{position:fixed;top:8px;right:8px;font:600 11px/1 Inter;background:#000;color:#fff;padding:6px 8px;border-radius:6px;z-index:20;opacity:.8}
+
+:root{--bg:#f6f6f6}.top{padding:20px 24px 0;display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+h1{font-size:36px;line-height:1.08;font-weight:600;padding:18px 24px 18px}.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:0 8px}
+.pair img{height:300px;border-radius:var(--r)}.pair .s{display:grid;gap:8px}.pair .s img{height:146px}
+.cta{padding:20px 24px}.menu{margin:8px;background:#fff;border-radius:var(--r);padding:28px 22px;border:1px solid var(--bd)}
+.menu h2{font-size:22px;font-weight:600;text-align:center;margin-bottom:4px}.menu .sub{text-align:center;color:var(--mut);font-size:13px;margin-bottom:20px}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 0;border-bottom:1px dotted #bbb}.line b{font-weight:500}</style></head><body><div class="lbl">C · Kartu menu</div><div class="top"><span>The New Dewata Cafe</span><span>10.00–23.00</span></div>
+<h1>Sunset, seafood, dan tarian Bali di Pantai Kedonganan.</h1>
+<div class="pair"><img src="../../src/assets/venue/venue-sunset-pink-sky-flag-beach.jpg" alt=""><div class="s"><img src="../../src/assets/food/food-grilled-seafood-platter-styled-02.jpg" alt=""><img src="../../src/assets/groups/group-dinner-table-12-food-sunset.jpg" alt=""></div></div>
+<div class="cta"><a class="btn" href="#">Pesan lewat WhatsApp</a></div>
+<section class="menu"><h2>Paket Makan Malam</h2><p class="sub">Harga belum termasuk pajak dan service 17%</p>
+<div class="line"><b>Set Sunset</b><span class="tbd">Rp [TBD]</span></div><div class="line"><b>Set Family</b><span class="tbd">Rp [TBD]</span></div><div class="line"><b>Set Standar</b><span class="tbd">Rp [TBD]</span></div><div class="line"><b>Rombongan (per orang)</b><span class="tbd">Rp [TBD]</span></div></section>
+<div class="bar"><a class="btn" href="#">Pesan lewat WhatsApp</a><a class="btn o sm" href="#">Telepon</a><a class="btn o sm" href="#">Peta</a></div></body></html>

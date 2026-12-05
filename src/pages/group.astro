@@ -1,0 +1,9 @@
+---
+import Layout from "@/layouts/main.astro"
+import Page from "@/components/pages/GroupPage.astro"
+import { t } from "@/data/i18n"
+import { faqSchema } from "@/lib/seo"
+const c = t.id
+---
+
+<Layout locale="id" slug="group" schema={[faqSchema(c.faqAll.filter((x) => x[2]))]}><Page locale="id" /></Layout>

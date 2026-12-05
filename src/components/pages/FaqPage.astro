@@ -1,0 +1,16 @@
+---
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import FaqList from "@/components/site/FaqList.astro"
+import { t, type Locale } from "@/data/i18n"
+import { whatsappLink } from "@/data/site"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+---
+
+<PageHero title={c.fq.title} sub={c.fq.sub} />
+
+<section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36">
+  <div class="max-w-3xl"><FaqList items={c.faqAll} /></div>
+  <div class="mt-12"><CtaButton href={whatsappLink(c.wa.general)} label={c.fq.cta} variant="dark" cta="faq" /></div>
+</section>

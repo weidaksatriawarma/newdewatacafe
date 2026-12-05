@@ -1,0 +1,217 @@
+---
+import { Picture } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { StarIcon, Clock01Icon, UserGroup02Icon, Tick02Icon, Sun03Icon, Money03Icon, Calendar01Icon, Restaurant01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import CtaButton from "@/components/site/CtaButton.astro"
+import MomentLinks from "@/components/site/MomentLinks.astro"
+import VideoFacade from "@/components/site/VideoFacade.astro"
+import { t, pagePath, type Locale } from "@/data/i18n"
+import { site, whatsappLink } from "@/data/site"
+import { images } from "@/data/gallery"
+import { visibleSets, featuredIds, formatIdr } from "@/data/menu"
+import { visibleReviews } from "@/data/reviews"
+import { videos } from "@/data/videos"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const featured = featuredIds.map((id) => visibleSets.find((s) => s.id === id)).filter((s) => s !== undefined)
+const setImages = [images.platterA, images.setSpread, images.romantic, images.platterB]
+const words = c.arrive.title.split(" ")
+const story = [images.sunsetTables, images.platterA, images.manyDishes]
+const whyIcons = [Money03Icon, Restaurant01Icon, Clock01Icon, Sun03Icon, UserGroup02Icon]
+const howIcons = [Restaurant01Icon, Calendar01Icon, Tick02Icon, Sun03Icon]
+const show = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SHOW_DRAFT !== "false").slice(0, 2)
+const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
+const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
+---
+
+<!-- 1. HERO: full-bleed photo, giant type, live status, one action -->
+<section class="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-black text-white">
+  <div class="hero-media absolute inset-0 -z-10">
+    <Picture src={images.hero.src} alt={images.hero.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-img size-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/25"></div>
+  </div>
+  <div class="hero-copy mx-auto w-full max-w-7xl px-5 pb-28 md:pb-24"> <!-- pb-28 on mobile clears the 80px sticky action bar -->
+    <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm">
+      <span class="size-2 rounded-full bg-white"></span>
+      <span id="status" data-open={c.status.open} data-closed={c.status.closed}>{c.status.open}</span>
+    </p>
+    <h1 class="reveal max-w-5xl text-balance text-[clamp(2.6rem,10vw,9rem)] font-semibold leading-[.92] tracking-tighter">{c.hero.title}</h1>
+    <p class="reveal mt-5 text-lg text-white/75 md:text-2xl">{c.hero.sub}</p>
+    <div class="reveal mt-9 flex flex-col items-start gap-3 sm:flex-row">
+      <CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" />
+      <CtaButton href="#packages" label={c.hero.more} variant="ghost" />
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROOF STRIP: honest Google rating (4.1 from 68), hours, dance, price clarity -->
+<section class="border-b">
+  <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 md:grid-cols-4 md:py-12">
+    <li class="flex items-start gap-3">
+      <HugeiconsIcon icon={StarIcon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" />
+      <a href={site.mapsUrl} target="_blank" rel="noopener" class="group">
+        <p class="text-3xl font-semibold tracking-tighter">{site.google.rating.toString()}<span class="text-base font-normal text-muted-foreground"> / 5</span></p>
+        <p class="text-sm text-muted-foreground group-hover:text-foreground">{site.google.count} {c.h.proof.reviews} {c.h.proof.rating}</p>
+      </a>
+    </li>
+    <li class="flex items-start gap-3"><HugeiconsIcon icon={Clock01Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.hours}</p></li>
+    <li class="flex items-start gap-3"><HugeiconsIcon icon={Sun03Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.dance}</p></li>
+    <li class="flex items-start gap-3"><HugeiconsIcon icon={Money03Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.price}</p></li>
+  </ul>
+</section>
+
+<!-- 3. STATEMENT: words light up as you scroll -->
+<section class="mx-auto max-w-7xl px-5 py-28 md:py-52">
+  <p class="max-w-6xl text-balance text-[clamp(2rem,7vw,6.5rem)] font-semibold leading-[1] tracking-tighter" aria-label={c.arrive.title}>
+    {words.map((word, i) => <span class="w inline-block pr-[.25em]" style={`--i:${i}`} aria-hidden="true">{word}</span>)}
+  </p>
+</section>
+
+<!-- 4. STORY: photo panels stack and tuck away as you scroll -->
+<section class="px-3 pb-24 md:px-5 md:pb-40">
+  <div class="mx-auto max-w-7xl">
+    {story.map((img, i) => (
+      <div class="sticky top-20 pb-6 md:top-24">
+        <div class="panel relative aspect-[4/5] overflow-hidden rounded-4xl bg-black sm:aspect-[16/10] md:aspect-[16/8]">
+          <Picture src={img.src} alt={img.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" class="size-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <p class="absolute bottom-6 left-6 text-4xl font-semibold tracking-tight text-white md:bottom-10 md:left-10 md:text-7xl">{c.story[i]}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<!-- 5. PACKAGES: dark, big prices from src/data/menu.ts, link to all -->
+<section id="packages" class="bg-foreground py-24 text-background md:py-40">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between">
+    <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.packages.title}</h2>
+    <a href={pagePath(locale, "packages")} class="group inline-flex min-h-11 items-center gap-2 text-lg underline-offset-8 hover:underline">{c.packages.all}<HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.6} className="transition-transform duration-500 group-hover:translate-x-1" /></a>
+  </div>
+  <ul class="no-scrollbar mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 after:w-1 after:shrink-0 md:mx-auto md:grid md:max-w-7xl md:grid-cols-4 md:overflow-visible md:after:hidden">
+    {featured.map((s, i) => (
+      <li class="reveal w-[78vw] shrink-0 snap-start sm:w-[46vw] md:w-auto">
+        <a href={whatsappLink(c.wa.set(s.name))} data-cta="package" data-set={s.id} class="group flex h-full flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5 transition-[transform,background-color,border-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 hover:border-background/40 hover:bg-background/10">
+          <div class="overflow-hidden">
+            <Picture src={setImages[i % setImages.length].src} alt={setImages[i % setImages.length].alt[locale]} formats={["avif", "webp"]} widths={[360, 640]} sizes="(min-width: 768px) 300px, 78vw" class="aspect-[4/5] w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
+          </div>
+          <div class="mt-auto p-6">
+            <p class="text-lg font-medium">{s.name}</p>
+            <p class="mt-3 text-3xl font-semibold tracking-tight">{formatIdr(s.priceIdr)}</p>
+            <p class="mt-1 text-sm opacity-60">{c.packages.tax}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 6. TESTIMONIALS: verbatim guest words, with source and translation -->
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.h.revTitle}</h2>
+    <a href={site.mapsUrl} target="_blank" rel="noopener" class="group inline-flex min-h-11 items-center gap-2 text-lg underline-offset-8 hover:underline">{c.h.revAll}<HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.6} className="transition-transform duration-500 group-hover:translate-x-1" /></a>
+  </div>
+  <ul class="mt-12 grid gap-4 md:grid-cols-6">
+    {visibleReviews.map((r, i) => (
+      <li class:list={["reveal", i < 2 ? "md:col-span-3" : "md:col-span-2", bezel]}>
+        <figure class={`${core} flex h-full flex-col p-7 md:p-9`}>
+          <blockquote lang={r.lang} class:list={["text-balance font-medium leading-snug tracking-tight", i < 2 ? "text-2xl md:text-3xl" : "text-xl"]}>“{r.quote}”</blockquote>
+          {r.translation?.[locale] && <p class="mt-4 text-sm text-muted-foreground">{c.h.translated}: {r.translation[locale]}</p>}
+          <figcaption class="mt-auto pt-8 text-sm text-muted-foreground">
+            {r.source[locale]}
+            {!r.permission && <span class="mt-1 block text-xs">[{c.h.revDraft}]</span>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 7. WHY US: the owner's five points (docs/reference/client-content.md) -->
+<section class="border-y bg-muted/40">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:gap-8 md:py-36">
+    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:col-span-2">{c.h.whyTitle}</h2>
+    <ul class="grid gap-7 md:col-span-3">
+      {c.h.why.map((item, i) => (
+        <li class="reveal flex items-center gap-5 border-b pb-7 last:border-0">
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-background"><HugeiconsIcon icon={whyIcons[i]} size={22} strokeWidth={1.6} /></span>
+          <p class="text-xl font-medium tracking-tight md:text-2xl">{item}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 8. HOW TO BOOK: four steps, then the action -->
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
+  <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.h.howTitle}</h2>
+  <ol class="mt-14 grid gap-4 md:grid-cols-4">
+    {c.h.how.map((step, i) => (
+      <li class:list={["reveal", bezel]}>
+        <div class={`${core} flex h-full min-h-56 flex-col justify-between p-7`}>
+          <HugeiconsIcon icon={howIcons[i]} size={28} strokeWidth={1.5} />
+          <p class="text-2xl font-semibold leading-tight tracking-tight">{step}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="reveal mt-8 text-muted-foreground">{c.h.season}</p>
+  <div class="reveal mt-8"><CtaButton href={pagePath(locale, "reserve")} label={c.nav.book} variant="dark" cta="how-to-book" /></div>
+</section>
+
+<!-- 9. SHOW: dark band, copy on the left, two aligned phone videos on the right (status ok only in production) -->
+<section class="overflow-hidden bg-foreground text-background">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:grid-cols-12 md:gap-10 md:py-40">
+    <div class="md:col-span-5">
+      <h2 class="reveal text-balance text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[.95] tracking-tighter">{c.h.showTitle}</h2>
+      <p class="reveal mt-6 max-w-sm text-lg opacity-70 md:text-xl">{c.h.showSub}</p>
+      <div class="reveal mt-10"><CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="light" cta="show" /></div>
+    </div>
+    <div class="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 after:w-1 after:shrink-0 md:col-span-7 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:after:hidden">
+      {show.map((v) => (
+        <div class="w-[68vw] shrink-0 snap-start sm:w-[44vw] md:w-auto">
+          <div class="h-full rounded-[2rem] bg-background/5 p-1.5 ring-1 ring-background/15">
+            <VideoFacade id={v.id} title={v.title} label={c.gr.play} note={v.status === "review" ? c.gr.draftNote : undefined} dark />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 10. FAQ: confirmed facts only -->
+<section class="bg-muted/40">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
+    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:col-span-2">{c.h.faqTitle}</h2>
+    <div class="md:col-span-3">
+      {c.h.faq.map(([q, a]) => (
+        <details class="group border-b py-6 first:border-t">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-xl font-medium tracking-tight [&::-webkit-details-marker]:hidden">
+            {q}
+            <span class="grid size-11 shrink-0 place-items-center rounded-full border text-lg transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-4 max-w-xl text-muted-foreground">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 11. GROUPS: the main market -->
+<section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
+  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <h2 class="reveal max-w-3xl text-balance text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-[.95] tracking-tighter">{c.group.title}</h2>
+    <CtaButton href={pagePath(locale, "group")} label={c.nav.group} variant="dark" cta="group" />
+  </div>
+  <MomentLinks locale={locale} class="reveal mt-10" />
+</section>
+
+<!-- 12. FINAL ACTION -->
+<section class="relative isolate overflow-hidden bg-black text-white">
+  <Picture src={images.hero.src} alt="" formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
+  <div class="mx-auto max-w-7xl px-5 py-32 text-center md:py-56">
+    <h2 class="reveal mx-auto max-w-4xl text-balance text-[clamp(2.6rem,9vw,8rem)] font-semibold leading-[.95] tracking-tighter">{c.final.title}</h2>
+    <div class="reveal mt-10"><CtaButton href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" /></div>
+  </div>
+</section>

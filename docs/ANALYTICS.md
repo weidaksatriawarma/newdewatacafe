@@ -1,0 +1,74 @@
+# ANALYTICS: tracking leads and traffic sources
+
+Goal: know where visitors come from (Google, Maps, direct, social, **AI assistants such as ChatGPT, Gemini, Claude, Perplexity**) and which of them tap WhatsApp. Everything is WhatsApp, so a WhatsApp tap is the lead event.
+
+Status 2026-12-05: **code done and tested locally. The Google accounts are not created yet** (GA4, GTM, Search Console need Weida's Google login and the real domain). Until `PUBLIC_GTM_ID` is set, the site loads no analytics at all.
+
+## 1. What the code does
+
+| Piece | File | Behaviour |
+|---|---|---|
+| GTM loader | `src/layouts/main.astro` | Loads GTM only if `PUBLIC_GTM_ID` is in `.env` (never committed). Consent Mode v2 defaults: analytics granted, ads denied; EEA, UK, Switzerland start denied. |
+| Event script | `src/scripts/track.ts` | Pushes events to `dataLayer`. Detects the entry source once per visit. |
+| Booking form | `src/components/booking/BookingForm.tsx` | Sends `generate_lead` (type, guests, has_package only), then opens WhatsApp after 250 ms. |
+| Privacy text | `src/data/i18n.ts` (`pv`) | States GA use and that no name, number or form text is sent. |
+
+**Never sent:** name, phone, notes, message text, dates. Do not add them.
+
+## 2. Event dictionary
+
+Every event carries `page_slug`, `page_locale` and `entry_source`.
+
+| Event | When | Extra parameters | GA4 key event? |
+|---|---|---|---|
+| `generate_lead` | Any tap on a WhatsApp link, or booking form submit | `method` = `whatsapp_chat` or `whatsapp_form`; `cta` = button location (`sticky-whatsapp`, `hero`, `group`, `booking-form`...); form only: `booking_type`, `guests`, `has_package` | **Yes (the only lead event, so no double counting)** |
+| `call_click` | Tap on a `tel:` link | `cta` | Yes (secondary) |
+| `directions_click` | Tap on Google Maps links | `cta` | No |
+| `traffic_entry` | First page of a visit, or a new external source | `ai_assistant`, `referrer_host` | No |
+| `video_play` | Play on a video facade | `video_title` | No |
+| `language_switch` | Language menu | `to` | No |
+| `social_click` | Instagram, YouTube, TikTok, Facebook, TripAdvisor | `network` | No |
+
+`entry_source` values: `ai:chatgpt`, `ai:gemini`, `ai:claude`, `ai:perplexity`, `ai:copilot`..., `organic:google`, `maps`, `social:instagram`, `campaign:<utm_source>`, `referral:<host>`, `direct`.
+
+Why a custom `entry_source` as well as GA's own channels: some assistants strip the referrer, and an internal page view has no referrer. ChatGPT usually adds `utm_source=chatgpt.com`, which is caught.
+
+## 3. One-time setup (needs Weida's Google account)
+
+1. **GA4:** create a property and a Web data stream for the real domain. Note the `G-XXXX` id. Data retention: 14 months.
+2. **GTM:** create a Web container. Note `GTM-XXXXXXX`. Put it in `.env` (and in Cloudflare's variables) as `PUBLIC_GTM_ID`. Rebuild.
+3. **GTM tags** (new workspace):
+   - Tag *GA4 Configuration* (Google tag, id `G-XXXX`), trigger *All Pages*. Consent: analytics_storage required.
+   - For each event in §2: a *GA4 Event* tag, trigger *Custom Event* with the same name. Send `method`, `cta`, `entry_source`, `ai_assistant`, `page_slug`, `page_locale`, `booking_type`, `guests`, `has_package`, `video_title`, `network`, `to` via Data Layer Variables. Enable `transport_type: beacon` on `generate_lead`.
+   - Publish, then verify with GTM Preview and GA4 DebugView.
+4. **GA4 custom dimensions** (Admin, Custom definitions, event scope): `cta`, `method`, `entry_source`, `ai_assistant`, `page_slug`, `booking_type`, `has_package`, `video_title`. Numeric metric: `guests`.
+5. **Key events:** mark `generate_lead` and `call_click`.
+6. **AI assistants channel:** Admin, Data display, Channel groups, copy the default, add a channel **AI assistants** above **Referral** and above **Organic Search**. Condition: Source matches regex (from Google's own help page):
+   `^.*ai|.*\.openai.*|.*chatgpt.*|.*gemini.*|.*gpt.*|.*copilot.*|.*perplexity.*|.*claude.*|.*grok.*|.*deepseek.*$`
+   Review the regex every quarter. Note that the leading `.*ai` is broad (it matches any source containing "ai"); check the Sources list after a month and tighten it if other sources fall in.
+7. **Google Search Console:** add a *Domain* property (DNS TXT verification, so it needs the domain). Submit `https://<domain>/sitemap-index.xml`. Then link it to GA4 (Admin, Product links, Search Console) to see queries next to behaviour.
+8. **Cross-domain / referral exclusions:** none needed. Add `wa.me` to *unwanted referrals* only if it ever shows as a source.
+9. **Looker Studio** (optional, free): one page with sessions by channel, `generate_lead` by `cta`, `ai_assistant` split, top queries.
+
+## 4. Reading it: what to look at weekly
+
+- Acquisition, Traffic acquisition, secondary dimension `entry_source`: where visits come from, including AI.
+- Events, `generate_lead` by `cta`: which buttons and pages produce taps.
+- Same report by `page_slug`: which page brings leads (packages, group, romantic, events).
+- Search Console: queries and pages by clicks and position; check the keyword table in `docs/seo-research/keywords-master.csv`.
+
+## 5. The limit you must know: a tap is not a lead
+
+GA sees a **tap on the WhatsApp button**, not a sent message or a booking. To close the loop:
+
+1. Booking-form messages carry a ref code `NDC-YYMMDD-XXXX`. The owner or staff keeps a simple sheet: ref, date, did they book, spend. Compare weekly with `generate_lead` counts (`method=whatsapp_form`).
+2. Quick-chat taps (`whatsapp_chat`) have no ref code. Staff can ask "Dari mana tahu kami?" (where did you hear about us) and note the answer. Optional: add a source line to the message later (ask Weida first, as it changes the message).
+3. Track **closing rate** = bookings / taps per source. That is the number that decides where to spend effort.
+
+## 6. Open items
+
+- [ ] Create GA4, GTM, Search Console (needs Weida and the domain).
+- [ ] Set `PUBLIC_GTM_ID` in `.env` and Cloudflare, rebuild, verify in Preview and DebugView.
+- [ ] Decide whether EEA visitors need a consent banner (current: denied by default, no banner; the audience is mainly Indonesian).
+- [ ] Booking tracking sheet for the owner (ref code reconciliation).
+- [ ] Consider a Cloudflare Web Analytics beacon as a cookieless second source (free, no GTM).

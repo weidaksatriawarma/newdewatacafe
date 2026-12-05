@@ -1,0 +1,21 @@
+---
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Chat01Icon, Call02Icon, Location01Icon } from "@hugeicons/core-free-icons"
+import { buttonVariants } from "@/components/ui/button"
+import { t, type Locale } from "@/data/i18n"
+import { site, whatsappLink } from "@/data/site"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+---
+
+<div class="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-background/85 p-3 backdrop-blur-xl md:hidden">
+  <a href={whatsappLink(c.wa.general)} data-cta="sticky-whatsapp" class={buttonVariants({ size: "lg" }) + " h-12 flex-1 gap-2"}>
+    <HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.8} />{c.bar.wa}
+  </a>
+  <a href={site.phone.tel} data-cta="sticky-call" aria-label={c.bar.call} class={buttonVariants({ variant: "outline", size: "icon-lg" }) + " size-12"}>
+    <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.8} />
+  </a>
+  <a href={site.mapsUrl} target="_blank" rel="noopener" data-cta="sticky-map" aria-label={c.bar.map} class={buttonVariants({ variant: "outline", size: "icon-lg" }) + " size-12"}>
+    <HugeiconsIcon icon={Location01Icon} size={20} strokeWidth={1.8} />
+  </a>
+</div>
