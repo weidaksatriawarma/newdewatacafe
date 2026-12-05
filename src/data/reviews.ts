@@ -44,3 +44,15 @@ export const reviews: Review[] = [
 
 export const showDraftReviews = import.meta.env.PUBLIC_SHOW_DRAFT !== "false"
 export const visibleReviews = reviews.filter((r) => r.permission || showDraftReviews)
+
+/**
+ * What to show for a visitor's language. The main text is in the visitor's language (the guest's own words when the
+ * review was written in it, otherwise our translation). The guest's original words are kept as a second line, so the
+ * quote stays verifiable.
+ */
+export function localizeReview(r: Review, locale: Locale) {
+  const translated = r.lang !== locale ? r.translation?.[locale] : undefined
+  return translated
+    ? { text: translated, lang: locale, original: { text: r.quote, lang: r.lang } }
+    : { text: r.quote, lang: r.lang, original: undefined }
+}

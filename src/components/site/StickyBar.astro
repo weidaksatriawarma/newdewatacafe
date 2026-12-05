@@ -4,11 +4,11 @@ import { Chat01Icon, Call02Icon, Location01Icon } from "@hugeicons/core-free-ico
 import { buttonVariants } from "@/components/ui/button"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
-const { locale } = Astro.props as { locale: Locale }
+const { locale, hideOnHero = false } = Astro.props as { locale: Locale; hideOnHero?: boolean }
 const c = t[locale]
 ---
 
-<div class="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-background/85 p-3 backdrop-blur-xl md:hidden">
+<div id="sticky-bar" data-hero-only={hideOnHero ? "" : undefined} class="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-background/85 p-3 backdrop-blur-xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:hidden">
   <a href={whatsappLink(c.wa.general)} data-cta="sticky-whatsapp" class={buttonVariants({ size: "lg" }) + " h-12 flex-1 gap-2"}>
     <HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.8} />{c.bar.wa}
   </a>
@@ -19,3 +19,28 @@ const c = t[locale]
     <HugeiconsIcon icon={Location01Icon} size={20} strokeWidth={1.8} />
   </a>
 </div>
+
+{hideOnHero && (
+  <>
+    <!-- Home only: the hero already has its own WhatsApp button, so the bar appears once the hero is mostly scrolled past. -->
+    <style>
+      #sticky-bar[data-hero-only]:not([data-show]) { transform: translateY(100%); opacity: 0; pointer-events: none; }
+    </style>
+    <noscript><style>#sticky-bar[data-hero-only] { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }</style></noscript>
+    <script>
+      const bar = document.getElementById("sticky-bar")
+      const hero = document.querySelector("[data-hero]")
+      if (bar && hero && "IntersectionObserver" in window) {
+        bar.inert = true
+        new IntersectionObserver(
+          ([e]) => {
+            const show = !(e.isIntersecting && e.intersectionRatio > 0.55)
+            bar.toggleAttribute("data-show", show)
+            bar.inert = !show
+          },
+          { threshold: [0, 0.55, 1] },
+        ).observe(hero)
+      } else bar?.setAttribute("data-show", "")
+    </script>
+  </>
+)}

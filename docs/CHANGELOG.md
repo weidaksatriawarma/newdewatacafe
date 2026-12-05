@@ -125,3 +125,4 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 - D60: Repo pushed to GitHub `main`; Worker `newdewatacafe` created with Workers Builds (auto-deploy on push), live at the workers.dev preview, still noindex. `SITE_URL` build variable set. See `docs/DEPLOY.md`.
 - D61: Domain `dewatacafe.com` (Hostinger) added as a Cloudflare zone and attached to the Worker; waiting for the nameserver change. `SITE_URL` stays on workers.dev until the zone is active.
 - D62: `dewatacafe.com` zone active, custom domains attached, www to apex redirect, `SITE_URL` switched to the real domain. Site still noindex.
+- D63: Home mobile pass: Home CTA buttons full-width on phones (`CtaButton full`), sticky action bar hidden while the hero is in view (hero has its own WhatsApp button) and shown after scrolling, hero copy vertically centred. Reviews now show in the visitor's language (`localizeReview`), with the guest's original words kept as a second line.

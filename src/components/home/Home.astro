@@ -9,7 +9,7 @@ import { t, pagePath, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 import { images } from "@/data/gallery"
 import { visibleSets, featuredIds, formatIdr } from "@/data/menu"
-import { visibleReviews } from "@/data/reviews"
+import { visibleReviews, localizeReview } from "@/data/reviews"
 import { videos } from "@/data/videos"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
@@ -25,21 +25,21 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 ---
 
 <!-- 1. HERO: full-bleed photo, giant type, live status, one action -->
-<section class="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-black text-white">
+<section data-hero class="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-black text-white">
   <div class="hero-media absolute inset-0 -z-10">
     <Picture src={images.hero.src} alt={images.hero.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-img size-full object-cover" />
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/25"></div>
   </div>
-  <div class="hero-copy mx-auto w-full max-w-7xl px-5 pb-28 md:pb-24"> <!-- pb-28 on mobile clears the 80px sticky action bar -->
+  <div class="hero-copy mx-auto w-full max-w-7xl px-5 py-14 md:py-20"> <!-- vertically centred; the sticky bar stays hidden while the hero is in view -->
     <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm">
       <span class="size-2 rounded-full bg-white"></span>
       <span id="status" data-open={c.status.open} data-closed={c.status.closed}>{c.status.open}</span>
     </p>
     <h1 class="reveal max-w-5xl text-balance text-[clamp(2.6rem,10vw,9rem)] font-semibold leading-[.92] tracking-tighter">{c.hero.title}</h1>
     <p class="reveal mt-5 text-lg text-white/75 md:text-2xl">{c.hero.sub}</p>
-    <div class="reveal mt-9 flex flex-col items-start gap-3 sm:flex-row">
-      <CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" />
-      <CtaButton href="#packages" label={c.hero.more} variant="ghost" />
+    <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
+      <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" />
+      <CtaButton full href="#packages" label={c.hero.more} variant="ghost" />
     </div>
   </div>
 </section>
@@ -68,7 +68,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     </p>
     <div class="reveal flex flex-col items-start gap-6 md:col-span-4 md:pb-2">
       <p class="max-w-xs text-lg text-muted-foreground">{c.arrive.note}</p>
-      <CtaButton href={pagePath(locale, "reserve")} label={c.arrive.cta} variant="dark" cta="arrive" />
+      <CtaButton full href={pagePath(locale, "reserve")} label={c.arrive.cta} variant="dark" cta="arrive" />
     </div>
   </div>
 </section>
@@ -119,18 +119,21 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <a href={site.mapsUrl} target="_blank" rel="noopener" class="group inline-flex min-h-11 items-center gap-2 text-lg underline-offset-8 hover:underline">{c.h.revAll}<HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.6} className="transition-transform duration-500 group-hover:translate-x-1" /></a>
   </div>
   <ul class="mt-12 grid gap-4 md:grid-cols-6">
-    {visibleReviews.map((r, i) => (
+    {visibleReviews.map((r, i) => {
+      const v = localizeReview(r, locale)
+      return (
       <li class:list={["reveal", i < 2 ? "md:col-span-3" : "md:col-span-2", bezel]}>
         <figure class={`${core} flex h-full flex-col p-7 md:p-9`}>
-          <blockquote lang={r.lang} class:list={["text-balance font-medium leading-snug tracking-tight", i < 2 ? "text-2xl md:text-3xl" : "text-xl"]}>“{r.quote}”</blockquote>
-          {r.translation?.[locale] && <p class="mt-4 text-sm text-muted-foreground">{c.h.translated}: {r.translation[locale]}</p>}
+          <blockquote lang={r.lang} class:list={["text-balance font-medium leading-snug tracking-tight", i < 2 ? "text-2xl md:text-3xl" : "text-xl"]}>“{v.text}”</blockquote>
+          {v.original && <p lang={v.original.lang} class="mt-4 text-sm text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
           <figcaption class="mt-auto pt-8 text-sm text-muted-foreground">
             {r.source[locale]}
             {!r.permission && <span class="mt-1 block text-xs">[{c.h.revDraft}]</span>}
           </figcaption>
         </figure>
       </li>
-    ))}
+      )
+    })}
   </ul>
 </section>
 
@@ -163,7 +166,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     ))}
   </ol>
   <p class="reveal mt-8 text-muted-foreground">{c.h.season}</p>
-  <div class="reveal mt-8"><CtaButton href={pagePath(locale, "reserve")} label={c.nav.book} variant="dark" cta="how-to-book" /></div>
+  <div class="reveal mt-8"><CtaButton full href={pagePath(locale, "reserve")} label={c.nav.book} variant="dark" cta="how-to-book" /></div>
 </section>
 
 <!-- 9. SHOW: dark band, copy on the left, two aligned phone videos on the right (status ok only in production) -->
@@ -172,7 +175,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <div class="md:col-span-5">
       <h2 class="reveal text-balance text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[.95] tracking-tighter">{c.h.showTitle}</h2>
       <p class="reveal mt-6 max-w-sm text-lg opacity-70 md:text-xl">{c.h.showSub}</p>
-      <div class="reveal mt-10"><CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="light" cta="show" /></div>
+      <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="light" cta="show" /></div>
     </div>
     <div class="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 after:w-1 after:shrink-0 md:col-span-7 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:after:hidden">
       {show.map((v) => (
@@ -208,7 +211,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 <section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
   <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
     <h2 class="reveal max-w-3xl text-balance text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-[.95] tracking-tighter">{c.group.title}</h2>
-    <CtaButton href={pagePath(locale, "group")} label={c.nav.group} variant="dark" cta="group" />
+    <CtaButton full href={pagePath(locale, "group")} label={c.nav.group} variant="dark" cta="group" />
   </div>
   <MomentLinks locale={locale} class="reveal mt-10" />
 </section>
@@ -218,6 +221,6 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   <Picture src={images.hero.src} alt="" formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
   <div class="mx-auto max-w-7xl px-5 py-32 text-center md:py-56">
     <h2 class="reveal mx-auto max-w-4xl text-balance text-[clamp(2.6rem,9vw,8rem)] font-semibold leading-[.95] tracking-tighter">{c.final.title}</h2>
-    <div class="reveal mt-10"><CtaButton href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" /></div>
+    <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" /></div>
   </div>
 </section>

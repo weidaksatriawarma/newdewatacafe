@@ -98,7 +98,7 @@ const schema = {
     <Header locale={locale} slug={slug} />
     <main><slot /></main>
     <Footer locale={locale} slug={slug} />
-    <StickyBar locale={locale} />
+    <StickyBar locale={locale} hideOnHero={slug === ""} />
     <script>
       import "@/scripts/track"
     </script>

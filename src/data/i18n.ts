@@ -68,7 +68,7 @@ export const t = {
     },
     h: {
       proof: { rating: "di Google", reviews: "ulasan", hours: "Setiap hari 10.00–23.00", dance: "Tarian Bali saat makan malam", price: "Harga jelas, +17% tertera" },
-      revTitle: "Kata tamu kami.", revDraft: "Draf: menunggu izin tamu", revAll: "Lihat semua ulasan di Google", translated: "Terjemahan",
+      revTitle: "Kata tamu kami.", revDraft: "Draf: menunggu izin tamu", revAll: "Lihat semua ulasan di Google",
       whyTitle: "Anda tinggal datang.", why: ["Harga transparan, tanpa biaya tersembunyi", "Permintaan menu dan dekorasi diterima", "Balasan cepat, pesan mudah", "Bisa digabung dengan tur Bali", "Bantuan transportasi pribadi"],
       howTitle: "Pesan semudah ini.", how: ["Pilih paket.", "Atur tanggal dan jumlah tamu.", "Konfirmasi lewat WhatsApp.", "Nikmati makan malam di pantai."],
       season: "Musim ramai (Jun–Agu, Des): pesan 2–3 hari sebelumnya.",
@@ -84,7 +84,7 @@ export const t = {
       payTitle: "Pembayaran",
     },
     gl: { title: "Suasana malam kami.", sub: "Foto asli dari pantai dan meja kami.", cats: ["Semua", "Sunset & pantai", "Hidangan", "Berdua"], close: "Tutup", prev: "Sebelumnya", next: "Berikutnya", open: "Perbesar foto" },
-    rv: { title: "Kata tamu kami.", sub: "Kutipan asli dari ulasan tamu, dengan sumbernya.", rating: "di Google", count: "ulasan", note: "Rating Google per 5 Des 2026.", cta: "Baca semua di Google" },
+    rv: { title: "Kata tamu kami.", sub: "Kutipan asli dari ulasan tamu, dengan sumbernya.", rating: "di Google", count: "ulasan", note: "Rating Google per 5 Des 2026.", cta: "Baca semua di Google", orig: "Ulasan asli", langs: { id: "Indonesia", en: "Inggris" } },
     seo: {
       "": { title: "Sunset Dinner Seafood di Pantai Jimbaran | New Dewata Cafe", description: "Resto seafood di Jimbaran Bay: makan malam seafood bakar saat sunset di tepi Pantai Kedonganan. Buka 10.00–23.00. Pesan lewat WhatsApp." },
       packages: { title: "Paket Makan Malam Jimbaran & Harga | New Dewata Cafe", description: "Paket seafood Jimbaran untuk makan malam, harga dalam Rupiah (+17% pajak & service). Lihat isi tiap paket. Pesan lewat WhatsApp." },
@@ -186,7 +186,7 @@ export const t = {
     },
     h: {
       proof: { rating: "on Google", reviews: "reviews", hours: "Daily 10:00–23:00", dance: "Balinese dance at dinner", price: "Clear prices, +17% shown" },
-      revTitle: "What our guests say.", revDraft: "Draft: awaiting guest permission", revAll: "Read all reviews on Google", translated: "Translation",
+      revTitle: "What our guests say.", revDraft: "Draft: awaiting guest permission", revAll: "Read all reviews on Google",
       whyTitle: "You just show up.", why: ["Transparent pricing, no hidden costs", "Menu and decoration requests welcome", "Fast replies, easy booking", "Can be combined with a Bali tour", "Private transport support"],
       howTitle: "Booking is this easy.", how: ["Choose a package.", "Set the date and number of guests.", "Confirm on WhatsApp.", "Enjoy dinner on the beach."],
       season: "High season (Jun–Aug, Dec): book 2–3 days ahead.",
@@ -202,7 +202,7 @@ export const t = {
       payTitle: "Payment",
     },
     gl: { title: "Our evenings.", sub: "Real photos from our beach and our tables.", cats: ["All", "Sunset & beach", "Food", "For two"], close: "Close", prev: "Previous", next: "Next", open: "Enlarge photo" },
-    rv: { title: "What our guests say.", sub: "Real quotes from guest reviews, with their source.", rating: "on Google", count: "reviews", note: "Google rating as of 5 Dec 2026.", cta: "Read all on Google" },
+    rv: { title: "What our guests say.", sub: "Real quotes from guest reviews, with their source.", rating: "on Google", count: "reviews", note: "Google rating as of 5 Dec 2026.", cta: "Read all on Google", orig: "Original review", langs: { id: "Indonesian", en: "English" } },
     seo: {
       "": { title: "Sunset Seafood Dinner on Jimbaran Beach | New Dewata Cafe", description: "Seafood restaurant in Jimbaran Bay: grilled seafood dinner at sunset on Kedonganan beach. Open 10:00–23:00. Book on WhatsApp." },
       packages: { title: "Jimbaran Seafood Dinner Packages & Prices | New Dewata Cafe", description: "Seafood dinner packages in Jimbaran, priced in Rupiah. See what each package includes and the price (+17% tax & service). Book on WhatsApp." },
