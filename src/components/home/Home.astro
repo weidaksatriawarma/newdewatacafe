@@ -60,11 +60,17 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   </ul>
 </section>
 
-<!-- 3. STATEMENT: words light up as you scroll -->
-<section class="mx-auto max-w-7xl px-5 py-28 md:py-52">
-  <p class="max-w-6xl text-balance text-[clamp(2rem,7vw,6.5rem)] font-semibold leading-[1] tracking-tighter" aria-label={c.arrive.title}>
-    {words.map((word, i) => <span class="w inline-block pr-[.25em]" style={`--i:${i}`} aria-hidden="true">{word}</span>)}
-  </p>
+<!-- 3. STATEMENT: big line left, practical note and action right -->
+<section class="mx-auto max-w-7xl px-5 py-20 md:py-32">
+  <div class="grid gap-12 border-t pt-12 md:grid-cols-12 md:items-end md:gap-8 md:pt-16">
+    <p class="text-balance text-[clamp(2.25rem,6.2vw,5.75rem)] font-semibold leading-[1] tracking-tighter md:col-span-8" aria-label={c.arrive.title}>
+      {words.map((word, i) => <span class="w inline-block pr-[.25em]" style={`--i:${i}`} aria-hidden="true">{word}</span>)}
+    </p>
+    <div class="reveal flex flex-col items-start gap-6 md:col-span-4 md:pb-2">
+      <p class="max-w-xs text-lg text-muted-foreground">{c.arrive.note}</p>
+      <CtaButton href={pagePath(locale, "reserve")} label={c.arrive.cta} variant="dark" cta="arrive" />
+    </div>
+  </div>
 </section>
 
 <!-- 4. STORY: photo panels stack and tuck away as you scroll -->
