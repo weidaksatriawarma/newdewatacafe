@@ -1,0 +1,52 @@
+---
+import PageHero from "@/components/site/PageHero.astro"
+import CtaButton from "@/components/site/CtaButton.astro"
+import { t, pagePath, type Locale } from "@/data/i18n"
+import { site, whatsappLink } from "@/data/site"
+import { visibleSets, visibleMenuCategories, formatIdr, showDraft } from "@/data/menu"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const chip = "inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-sm transition-colors duration-300 hover:bg-muted"
+const row = "flex items-baseline justify-between gap-4 border-b py-4"
+---
+
+<PageHero title={c.mn.title} sub={c.mn.sub} />
+
+<nav aria-label={c.mn.jump} class="sticky top-16 z-30 border-b bg-background">
+  <div class="no-scrollbar mx-auto flex max-w-3xl gap-2 overflow-x-auto px-5 py-3">
+    <a href="#sets" class={chip}>{c.mn.sets}</a>
+    {visibleMenuCategories.map((m) => <a href={"#" + m.id} class={chip}>{m.title[locale]}</a>)}
+  </div>
+</nav>
+
+<div class="mx-auto max-w-3xl px-5 pb-32 pt-10">
+  {showDraft && <p class="mb-8 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
+
+  <section id="sets" class="scroll-mt-36">
+    <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{c.mn.sets}</h2>
+    <p class="mt-2 text-muted-foreground">{c.mn.setsNote}</p>
+    <ul class="mt-4">
+      {visibleSets.map((s) => (
+        <li class={row}><span class="text-lg">{s.name}</span><span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(s.priceIdr)}</span></li>
+      ))}
+    </ul>
+    <a href={pagePath(locale, "packages")} class="mt-5 inline-flex h-11 items-center rounded-full border px-5 text-sm hover:bg-muted">{c.mn.setsLink}</a>
+  </section>
+
+  {visibleMenuCategories.map((m) => (
+    <section id={m.id} class="mt-16 scroll-mt-36">
+      <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{m.title[locale]}</h2>
+      <ul class="mt-4">
+        {m.items.map((i) => (
+          <li class={row}>
+            <span class="min-w-0"><span class="block text-lg">{i.name}</span>{i.desc && <span class="mt-0.5 block text-sm text-muted-foreground">{i.desc[locale]}</span>}</span>
+            <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(i.priceIdr)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="mt-12 text-muted-foreground">{c.mn.live}</p>
+  <div class="mt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.mn.cta} variant="dark" cta="menu-page" /></div>
+</div>

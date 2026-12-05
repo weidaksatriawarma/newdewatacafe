@@ -1,6 +1,6 @@
 // All visible UI text. Short on purpose: the design is photo-led.
 export type Locale = "id" | "en"
-export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "gallery" | "reviews" | "privacy" | "contact" | "faq" | "agent" | "romantic" | "events"
+export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "gallery" | "reviews" | "privacy" | "contact" | "faq" | "agent" | "romantic" | "events" | "menu"
 
 export const pagePath = (l: Locale, slug: Slug = "") => (l === "id" ? "/" : "/en/") + (slug ? slug + "/" : "")
 export const homePath = (l: Locale) => pagePath(l)
@@ -10,7 +10,7 @@ export const t = {
     htmlLang: "id",
     title: "New Dewata Cafe | Makan malam seafood di pantai Jimbaran",
     description: "Restoran seafood di tepi pantai Kedonganan, Jimbaran Bay. Makan malam sunset, buka setiap hari 10.00–23.00. Pesan lewat WhatsApp.",
-    nav: { home: "Beranda", packages: "Paket", group: "Rombongan", gallery: "Galeri", reviews: "Ulasan", about: "Tentang", map: "Peta", book: "Pesan", menu: "Menu", close: "Tutup", switchTo: "EN", switchLabel: "Switch to English", info: "Info", faqLabel: "Pertanyaan umum", romantic: "Candle light", events: "Acara", infoDesc: { faq: "Jawaban singkat dan jelas", about: "Tentang pantai dan restoran kami", map: "Alamat, jam buka, petunjuk arah", call: "Hubungi kami langsung", privacy: "Data Anda tidak kami simpan" }, call: "Telepon", privacy: "Privasi", mapFull: "Peta & arah", theme: { label: "Tema", light: "Terang", dark: "Gelap", system: "Sistem" } },
+    nav: { home: "Beranda", packages: "Paket", group: "Rombongan", gallery: "Galeri", reviews: "Ulasan", about: "Tentang", map: "Peta", book: "Pesan", menu: "Menu", close: "Tutup", switchTo: "EN", switchLabel: "Switch to English", info: "Info", faqLabel: "Pertanyaan umum", romantic: "Candle light", events: "Acara", infoDesc: { menu: "Semua hidangan dan harga", faq: "Jawaban singkat dan jelas", about: "Tentang pantai dan restoran kami", map: "Alamat, jam buka, petunjuk arah", call: "Hubungi kami langsung", privacy: "Data Anda tidak kami simpan" }, call: "Telepon", privacy: "Privasi", mapFull: "Peta & arah", theme: { label: "Tema", light: "Terang", dark: "Gelap", system: "Sistem" } },
     hero: { title: "Sunset di depan meja Anda.", sub: "Seafood bakar, kaki di pasir, tarian Bali.", cta: "Pesan meja sunset saya", more: "Lihat paket & harga" },
     arrive: { title: "Tiba sebelum 17.30. Sunset dulu.", note: "Musim ramai (Jun–Agu, Des): pesan 2–3 hari sebelumnya.", cta: "Pesan meja" },
     story: ["Sunset di depan Anda", "Seafood bakar", "Satu meja, semua kenyang"],
@@ -53,6 +53,7 @@ export const t = {
       title: "Kaki di pasir. Laut di depan meja.", body: "Restoran seafood di Jimbaran Bay, dengan sunset dan tarian Bali.",
       facts: [["Lokasi", "Pantai Kedonganan, Jimbaran Bay"], ["Buka", "Setiap hari 10.00–23.00"], ["Saat terbaik", "Tiba sebelum 17.30"]],
     },
+    mn: { title: "Menu kami.", sub: "Semua harga Rupiah, +17% pajak & service.", sets: "Paket seafood", setsNote: "Isi tiap paket ada di halaman Paket.", setsLink: "Lihat paket", jump: "Kategori", veg: "Vegetarian", live: "Seafood segar per berat, minuman, dan dessert: tanya kami lewat WhatsApp.", draft: "Draf, harga belum dikonfirmasi pemilik.", cta: "Tanya menu lewat WhatsApp" },
     mp: { title: "Datang ke pantai.", sub: "Kedonganan, Jimbaran Bay.", load: "Tampilkan peta", open: "Buka di Google Maps", plus: "Plus Code", address: "Alamat", hours: "Jam buka", arrive: "Tiba sebelum 17.30 untuk sunset." },
     rs: {
       title: "Pesan meja sunset Anda.", sub: "Beberapa ketukan, langsung terkirim ke WhatsApp kami.",
@@ -99,6 +100,7 @@ export const t = {
       gallery: { title: "Foto Makan Malam Pantai Jimbaran | New Dewata Cafe", description: "Foto sunset, meja di pantai, dan seafood bakar di New Dewata Cafe, Kedonganan, Jimbaran." },
       reviews: { title: "Ulasan New Dewata Cafe Jimbaran", description: "Kutipan ulasan tamu dengan sumber aslinya, dan rating Google kami apa adanya." },
       contact: { title: "Kontak & Telepon New Dewata Cafe Jimbaran", description: "Hubungi lewat WhatsApp 0819-9911-7551 atau telepon. Buka setiap hari 10.00–23.00 di Kedonganan, Jimbaran." },
+      menu: { title: "Menu & Harga New Dewata Cafe Jimbaran", description: "Menu lengkap New Dewata Cafe di Kedonganan, Jimbaran: paket seafood, nasi, mi, ayam, dan menu vegetarian. Harga Rupiah, +17% pajak & service." },
       privacy: { title: "Privasi | New Dewata Cafe", description: "Kami tidak menyimpan data Anda. Pesan dikirim langsung lewat WhatsApp Anda." },
     },
     faqAll: [
@@ -128,7 +130,7 @@ export const t = {
     htmlLang: "en",
     title: "New Dewata Cafe | Beachfront seafood dinner in Jimbaran Bay",
     description: "Seafood restaurant on Kedonganan beach, Jimbaran Bay. Sunset dinner, open daily 10:00–23:00. Book on WhatsApp.",
-    nav: { home: "Home", packages: "Packages", group: "Groups", gallery: "Gallery", reviews: "Reviews", about: "About", map: "Map", book: "Book", menu: "Menu", close: "Close", switchTo: "ID", switchLabel: "Ganti ke Bahasa Indonesia", info: "Info", faqLabel: "FAQ", romantic: "Candle light", events: "Events", infoDesc: { faq: "Short, clear answers", about: "The beach and the restaurant", map: "Address, hours, directions", call: "Talk to us directly", privacy: "We store none of your data" }, call: "Call", privacy: "Privacy", mapFull: "Map & directions", theme: { label: "Theme", light: "Light", dark: "Dark", system: "System" } },
+    nav: { home: "Home", packages: "Packages", group: "Groups", gallery: "Gallery", reviews: "Reviews", about: "About", map: "Map", book: "Book", menu: "Menu", close: "Close", switchTo: "ID", switchLabel: "Ganti ke Bahasa Indonesia", info: "Info", faqLabel: "FAQ", romantic: "Candle light", events: "Events", infoDesc: { menu: "All dishes and prices", faq: "Short, clear answers", about: "The beach and the restaurant", map: "Address, hours, directions", call: "Talk to us directly", privacy: "We store none of your data" }, call: "Call", privacy: "Privacy", mapFull: "Map & directions", theme: { label: "Theme", light: "Light", dark: "Dark", system: "System" } },
     hero: { title: "Sunset at your table.", sub: "Grilled seafood, feet in the sand, Balinese dance.", cta: "Book my sunset table", more: "See packages & prices" },
     arrive: { title: "Arrive before 17:30. Sunset first.", note: "Busy season (Jun–Aug, Dec): book 2–3 days ahead.", cta: "Book a table" },
     story: ["Sunset in front of you", "Grilled seafood", "One table, everyone fed"],
@@ -171,6 +173,7 @@ export const t = {
       title: "Feet in the sand. Sea at your table.", body: "Seafood restaurant in Jimbaran Bay, with sunset and Balinese dance.",
       facts: [["Where", "Kedonganan beach, Jimbaran Bay"], ["Open", "Daily 10:00–23:00"], ["Best time", "Arrive before 17:30"]],
     },
+    mn: { title: "Our menu.", sub: "All prices in Rupiah, +17% tax & service.", sets: "Seafood sets", setsNote: "What each set includes is on the Packages page.", setsLink: "See packages", jump: "Categories", veg: "Vegetarian", live: "Seafood by weight, drinks and desserts: ask us on WhatsApp.", draft: "Draft, prices not yet confirmed by the owner.", cta: "Ask about the menu on WhatsApp" },
     mp: { title: "Come to the beach.", sub: "Kedonganan, Jimbaran Bay.", load: "Show map", open: "Open in Google Maps", plus: "Plus Code", address: "Address", hours: "Opening hours", arrive: "Arrive before 17:30 for the sunset." },
     rs: {
       title: "Book your sunset table.", sub: "A few taps, sent straight to our WhatsApp.",
@@ -217,6 +220,7 @@ export const t = {
       gallery: { title: "Jimbaran Beach Dinner Photos | New Dewata Cafe", description: "Photos of the sunset, beach tables and grilled seafood at New Dewata Cafe, Kedonganan, Jimbaran." },
       reviews: { title: "New Dewata Cafe Jimbaran Reviews", description: "Guest review quotes with their original sources, and our Google rating as it is." },
       contact: { title: "Contact & Call New Dewata Cafe Jimbaran", description: "Reach us on WhatsApp +62 819 9911 7551 or call. Open daily 10:00–23:00 in Kedonganan, Jimbaran." },
+      menu: { title: "Menu & Prices at New Dewata Cafe Jimbaran", description: "Full New Dewata Cafe menu in Kedonganan, Jimbaran: seafood sets, rice, noodles, chicken and vegetarian dishes. Prices in Rupiah, +17% tax & service." },
       privacy: { title: "Privacy | New Dewata Cafe", description: "We store none of your data. Your message goes straight through your own WhatsApp." },
     },
     faqAll: [

@@ -23,7 +23,7 @@ const seo = c.seo[slug]
 const pageTitle = title ?? seo.title
 const pageDesc = description ?? seo.description
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
-const ogUrl = `${origin}/og/${locale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg")
+const ogUrl = `${origin}/og/${locale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg")
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
 // BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
 const navLabels = c.nav as unknown as Record<string, string>

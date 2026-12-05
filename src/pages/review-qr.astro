@@ -3,25 +3,36 @@ import Layout from "@/layouts/main.astro"
 import PageHero from "@/components/site/PageHero.astro"
 import QRCode from "qrcode"
 import { site } from "@/data/site"
+import { pagePath } from "@/data/i18n"
 
 // Internal staff page (not indexed, not in the sitemap, not linked). Indonesian only on purpose.
-const target = site.reviewUrl ?? site.mapsUrl
-const svg = await QRCode.toString(target, { type: "svg", errorCorrectionLevel: "H", margin: 2, color: { dark: "#000000", light: "#ffffff" } })
+// The menu QR points at the live site, so build with SITE_URL set (production does).
+const origin = Astro.site?.origin ?? ""
+const items = [
+  { id: "review", title: "QR ulasan Google", hint: "Taruh di meja atau struk. Tamu memindai, lalu menulis ulasan.", url: site.reviewUrl ?? site.mapsUrl, file: "new-dewata-cafe-qr-ulasan", note: site.reviewUrl === null ? 'Saat ini QR membuka halaman Google Maps restoran. Setelah tautan "tulis ulasan" langsung tersedia, QR diperbarui dan harus dicetak ulang.' : "" },
+  { id: "menu", title: "QR menu online", hint: "Taruh di meja dan di pintu masuk. Tamu memindai untuk melihat menu dan harga.", url: origin + pagePath("id", "menu") + "?utm_source=qr&utm_medium=table&utm_campaign=menu", file: "new-dewata-cafe-qr-menu", note: "" },
+]
+const qrs = await Promise.all(items.map(async (i) => ({ ...i, svg: await QRCode.toString(i.url, { type: "svg", errorCorrectionLevel: "H", margin: 2, color: { dark: "#000000", light: "#ffffff" } }) })))
 ---
 
-<Layout locale="id" slug="" path="/review-qr/" noindex title="QR ulasan Google | New Dewata Cafe" description="QR untuk meminta ulasan Google dari tamu.">
-  <PageHero title="QR ulasan Google" sub="Cetak dan taruh di meja atau struk. Tamu memindai, lalu menulis ulasan." />
-  <section class="mx-auto grid max-w-5xl gap-10 px-5 pb-32 md:grid-cols-[minmax(0,22rem)_1fr] md:items-start">
-    <div class="rounded-[2rem] border bg-white p-5 text-black" id="qr-box" set:html={svg} />
-    <div class="grid gap-4">
-      <button id="dl-png" class="inline-flex h-14 items-center justify-center rounded-full bg-foreground px-8 text-base font-medium text-background active:scale-[0.98]">Unduh PNG (1024 px)</button>
-      <button id="dl-svg" class="inline-flex h-14 items-center justify-center rounded-full border px-8 text-base font-medium active:scale-[0.98]">Unduh SVG (untuk cetak besar)</button>
-      <p class="text-muted-foreground">Tujuan QR: <span class="break-all">{target}</span></p>
-      {site.reviewUrl === null && <p class="text-muted-foreground">Saat ini QR membuka halaman Google Maps restoran. Setelah tautan "tulis ulasan" langsung tersedia, QR diperbarui dan harus dicetak ulang.</p>}
-    </div>
-  </section>
+<Layout locale="id" slug="" path="/review-qr/" noindex title="QR ulasan dan menu | New Dewata Cafe" description="QR untuk ulasan Google dan menu online.">
+  <PageHero title="QR untuk meja" sub="Unduh, cetak, dan taruh di meja, struk, atau pintu masuk." />
+  <div class="mx-auto grid max-w-5xl gap-16 px-5 pb-32">
+    {qrs.map((q) => (
+      <section class="grid gap-10 md:grid-cols-[minmax(0,22rem)_1fr] md:items-start" data-qr={q.id} data-file={q.file}>
+        <div class="rounded-[2rem] border bg-white p-5 text-black" data-box set:html={q.svg} />
+        <div class="grid gap-4">
+          <h2 class="text-3xl font-semibold tracking-tighter">{q.title}</h2>
+          <p class="text-muted-foreground">{q.hint}</p>
+          <button data-dl="png" class="inline-flex h-14 items-center justify-center rounded-full bg-foreground px-8 text-base font-medium text-background active:scale-[0.98]">Unduh PNG (1024 px)</button>
+          <button data-dl="svg" class="inline-flex h-14 items-center justify-center rounded-full border px-8 text-base font-medium active:scale-[0.98]">Unduh SVG (untuk cetak besar)</button>
+          <p class="text-sm text-muted-foreground">Tujuan: <span class="break-all">{q.url}</span></p>
+          {q.note && <p class="text-sm text-muted-foreground">{q.note}</p>}
+        </div>
+      </section>
+    ))}
+  </div>
   <script>
-    const svgEl = () => document.querySelector("#qr-box svg") as SVGSVGElement
     const save = (blob: Blob, name: string) => {
       const a = document.createElement("a")
       a.href = URL.createObjectURL(blob)
@@ -29,25 +40,28 @@ const svg = await QRCode.toString(target, { type: "svg", errorCorrectionLevel: "
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 1000)
     }
-    const source = () => {
-      const el = svgEl().cloneNode(true) as SVGSVGElement
-      el.setAttribute("width", "1024")
-      el.setAttribute("height", "1024")
-      return new XMLSerializer().serializeToString(el)
-    }
-    document.getElementById("dl-svg")?.addEventListener("click", () => save(new Blob([source()], { type: "image/svg+xml" }), "new-dewata-cafe-qr-ulasan.svg"))
-    document.getElementById("dl-png")?.addEventListener("click", () => {
-      const img = new Image()
-      img.onload = () => {
-        const c = document.createElement("canvas")
-        c.width = c.height = 1024
-        const ctx = c.getContext("2d")!
-        ctx.fillStyle = "#fff"
-        ctx.fillRect(0, 0, 1024, 1024)
-        ctx.drawImage(img, 0, 0, 1024, 1024)
-        c.toBlob((b) => b && save(b, "new-dewata-cafe-qr-ulasan.png"), "image/png")
+    document.querySelectorAll<HTMLElement>("[data-qr]").forEach((sec) => {
+      const file = sec.dataset.file ?? "qr"
+      const source = () => {
+        const el = sec.querySelector("[data-box] svg")!.cloneNode(true) as SVGSVGElement
+        el.setAttribute("width", "1024")
+        el.setAttribute("height", "1024")
+        return new XMLSerializer().serializeToString(el)
       }
-      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source())
+      sec.querySelector('[data-dl="svg"]')?.addEventListener("click", () => save(new Blob([source()], { type: "image/svg+xml" }), file + ".svg"))
+      sec.querySelector('[data-dl="png"]')?.addEventListener("click", () => {
+        const img = new Image()
+        img.onload = () => {
+          const c = document.createElement("canvas")
+          c.width = c.height = 1024
+          const ctx = c.getContext("2d")!
+          ctx.fillStyle = "#fff"
+          ctx.fillRect(0, 0, 1024, 1024)
+          ctx.drawImage(img, 0, 0, 1024, 1024)
+          c.toBlob((b) => b && save(b, file + ".png"), "image/png")
+        }
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source())
+      })
     })
   </script>
 </Layout>

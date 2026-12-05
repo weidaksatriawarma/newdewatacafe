@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Menu02Icon, Cancel01Icon, ArrowDown01Icon, InformationCircleIcon, Location01Icon, Call02Icon, Shield01Icon, HelpCircleIcon, Tick02Icon, Sun03Icon, Moon02Icon, ComputerDesk01Icon } from "@hugeicons/core-free-icons"
+import { Menu02Icon, Cancel01Icon, ArrowDown01Icon, InformationCircleIcon, Location01Icon, Call02Icon, Shield01Icon, HelpCircleIcon, Tick02Icon, Sun03Icon, Moon02Icon, ComputerDesk01Icon, Restaurant01Icon } from "@hugeicons/core-free-icons"
 import logo from "@/assets/brand/brand-logo-new-dewata-cafe-300px.jpg"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
@@ -14,6 +14,7 @@ const langs: { l: Locale; name: string }[] = [{ l: "id", name: "Bahasa Indonesia
 // Five top-level items: four links + one "Info" dropdown.
 const main: [Slug, string][] = [["packages", c.nav.packages], ["group", c.nav.group], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews]]
 const info = [
+  { href: pagePath(locale, "menu"), slug: "menu", label: c.nav.menu, desc: c.nav.infoDesc.menu, icon: Restaurant01Icon },
   { href: pagePath(locale, "faq"), slug: "faq", label: c.nav.faqLabel, desc: c.nav.infoDesc.faq, icon: HelpCircleIcon },
   { href: pagePath(locale, "about"), slug: "about", label: c.nav.about, desc: c.nav.infoDesc.about, icon: InformationCircleIcon },
   { href: pagePath(locale, "map"), slug: "map", label: c.nav.mapFull, desc: c.nav.infoDesc.map, icon: Location01Icon },

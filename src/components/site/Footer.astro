@@ -10,7 +10,7 @@ import { site, whatsappLink } from "@/data/site"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
 const other: Locale = locale === "id" ? "en" : "id"
-const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["about", c.nav.about], ["map", c.nav.map]]
+const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["menu", c.nav.menu], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["about", c.nav.about], ["map", c.nav.map]]
 const socials = [
   ["Instagram", site.social.instagram, InstagramIcon],
   ["YouTube", site.social.youtube, YoutubeIcon],
