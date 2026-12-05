@@ -8,6 +8,8 @@ export const site = {
   whatsappNumber: "6281999117551",
   hours: { open: "10:00", close: "23:00" },
   mapsUrl: "https://maps.app.goo.gl/VY3VTxLD8ndKQjbY9",
+  // TODO [TBD]: direct "write a review" link (GBP dashboard > Get more reviews, or search.google.com/local/writereview?placeid=<ChIJ id>). Until then the QR opens the Maps listing.
+  reviewUrl: null as string | null,
   // Snapshot 2026-12-05 (docs/reference/business-facts.md). Refresh at launch; never round up.
   google: { rating: 4.1, count: 68, snapshot: "2026-12-05" },
   payments: ["QRIS", "Visa", "Mastercard", "JCB", "BNI", "BRI"],

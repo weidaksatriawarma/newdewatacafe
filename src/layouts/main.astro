@@ -7,8 +7,8 @@ import StickyBar from "@/components/site/StickyBar.astro"
 import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
 import { site } from "@/data/site"
 
-interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[] }
-const { locale, slug = "", title, description, schema: extraSchema = [] } = Astro.props
+interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string }
+const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path } = Astro.props
 const c = t[locale]
 const other: Locale = locale === "id" ? "en" : "id"
 const origin = Astro.site?.origin ?? ""
@@ -17,7 +17,7 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === "true"
 // Google Tag Manager loads only when PUBLIC_GTM_ID is set (not committed). Docs: docs/ANALYTICS.md
 const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined
 const eea = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
-const url = origin + pagePath(locale, slug)
+const url = origin + (path ?? pagePath(locale, slug))
 // Per-page title and description live in i18n `seo` (keyword research: docs/SEO_RESEARCH.md). 404 passes its own title.
 const seo = c.seo[slug]
 const pageTitle = title ?? seo.title
@@ -25,6 +25,20 @@ const pageDesc = description ?? seo.description
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
 const ogUrl = `${origin}/og/${locale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg")
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
+// BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
+const navLabels = c.nav as unknown as Record<string, string>
+const crumbLabel = slug ? (navLabels[slug] ?? pageTitle.split(/ [|–-] /)[0]) : ""
+const breadcrumb =
+  slug && !path
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: navLabels.home, item: origin + pagePath(locale) },
+          { "@type": "ListItem", position: 2, name: crumbLabel, item: url },
+        ],
+      }
+    : null
 const schema = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -72,7 +86,7 @@ const schema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
-    <meta name="robots" content={indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+    <meta name="robots" content={indexable && !noindex ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -88,6 +102,7 @@ const schema = {
     <meta property="og:locale:alternate" content={locale === "id" ? "en_US" : "id_ID"} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
     <link rel="alternate" hreflang={locale} href={origin + pagePath(locale, slug)} />
     <link rel="alternate" hreflang={other} href={origin + pagePath(other, slug)} />

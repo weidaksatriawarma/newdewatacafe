@@ -12,7 +12,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react(), sitemap({ i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US" } } })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes("/review-qr"), i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US" } } })],
   i18n: {
     locales: ["id", "en"],
     defaultLocale: "id",
