@@ -18,15 +18,15 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <div class:list={["reveal", bezel]}>
       <div class={`${core} flex h-full flex-col p-7 md:p-10`}>
         <p class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.6} />{c.ct.waTitle} · {c.ct.fastest}</p>
-        <p class="mt-5 text-4xl font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
-        <div class="mt-auto pt-8"><CtaButton href={whatsappLink(c.wa.general)} label={c.ct.waCta} variant="dark" cta="contact-whatsapp" /></div>
+        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
+        <div class="mt-auto pt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.ct.waCta} variant="dark" cta="contact-whatsapp" /></div>
       </div>
     </div>
     <div class:list={["reveal", bezel]}>
       <div class={`${core} flex h-full flex-col p-7 md:p-10`}>
         <p class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} />{c.ct.callTitle}</p>
-        <p class="mt-5 text-4xl font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
-        <div class="mt-auto pt-8"><CtaButton href={site.phone.tel} label={c.ct.callCta} variant="light" class="border" cta="contact-call" /></div>
+        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
+        <div class="mt-auto pt-8"><CtaButton full href={site.phone.tel} label={c.ct.callCta} variant="light" class="border" cta="contact-call" /></div>
       </div>
     </div>
   </div>

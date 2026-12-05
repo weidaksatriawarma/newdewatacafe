@@ -11,7 +11,7 @@ const styles = {
   ghost: ["border border-white/35 text-white hover:bg-white/10", "bg-white/15"],
 }[variant]
 // full: edge-to-edge on phones (label left, arrow right), natural width from sm up
-const width = full ? "w-full justify-between max-sm:gap-3 max-sm:pl-6 sm:w-auto sm:justify-start" : ""
+const width = full ? "w-full justify-between max-sm:h-auto max-sm:min-h-14 max-sm:gap-3 max-sm:whitespace-normal max-sm:py-2 max-sm:pl-6 sm:w-auto sm:justify-start" : ""
 ---
 
 <a href={href} data-cta={cta} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}

@@ -22,7 +22,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   <div class="reveal overflow-hidden rounded-4xl">
     <Picture src={images.sunsetTables.src} alt={images.sunsetTables.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
   </div>
-  <div class="reveal mt-8"><CtaButton href={whatsappLink(c.wa.group)} label={c.ev.cta} variant="dark" cta="events-hero" /></div>
+  <div class="reveal mt-8"><CtaButton full href={whatsappLink(c.wa.group)} label={c.ev.cta} variant="dark" cta="events-hero" /></div>
 </section>
 
 <section class="mx-auto max-w-7xl px-5 py-24 md:py-36">
@@ -60,7 +60,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
       <h2 class="text-balance text-4xl font-semibold tracking-tighter md:text-6xl">{c.ev.noteTitle}</h2>
       <p class="mt-4 max-w-md text-lg opacity-70">{c.ev.noteText}</p>
     </div>
-    <div class="md:justify-self-end"><CtaButton href={whatsappLink(c.wa.group)} label={c.ev.cta} variant="photo" cta="events-note" /></div>
+    <div class="md:justify-self-end"><CtaButton full href={whatsappLink(c.wa.group)} label={c.ev.cta} variant="photo" cta="events-note" /></div>
   </div>
 </section>
 

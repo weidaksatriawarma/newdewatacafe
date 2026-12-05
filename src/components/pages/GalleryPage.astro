@@ -38,7 +38,7 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getI
     ))}
   </ul>
 
-  <div class="mt-14"><CtaButton href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="gallery" /></div>
+  <div class="mt-14"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="gallery" /></div>
 </section>
 
 <dialog id="lb" aria-label="Gallery" class="m-0 size-full max-h-none max-w-none bg-black/95 p-0 text-white backdrop:bg-black">

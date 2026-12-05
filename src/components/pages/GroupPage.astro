@@ -25,7 +25,7 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
   <div class="reveal overflow-hidden rounded-4xl">
     <Picture src={images.manyDishes.src} alt={images.manyDishes.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[16/7]" />
   </div>
-  <div class="reveal mt-8"><CtaButton href={pagePath(locale, "reserve") + "?type=group"} label={c.gr.cta} variant="dark" cta="group-form" /></div>
+  <div class="reveal mt-8"><CtaButton full href={pagePath(locale, "reserve") + "?type=group"} label={c.gr.cta} variant="dark" cta="group-form" /></div>
 </section>
 
 <!-- Answer-first block: plain facts that search and AI assistants can quote. Confirmed facts only. -->
@@ -70,5 +70,5 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
   <div class="mt-10 flex flex-wrap justify-center gap-8 md:justify-start">
     {vids.map((v) => <VideoFacade id={v.id} title={v.title} label={c.gr.play} note={v.status === "review" ? c.gr.draftNote : undefined} />)}
   </div>
-  <div class="mt-14"><CtaButton href={whatsappLink(c.wa.group)} label={c.group.cta} variant="dark" cta="group-chat" /></div>
+  <div class="mt-14"><CtaButton full href={whatsappLink(c.wa.group)} label={c.group.cta} variant="dark" cta="group-chat" /></div>
 </section>

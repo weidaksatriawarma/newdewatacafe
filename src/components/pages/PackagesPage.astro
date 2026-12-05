@@ -71,7 +71,7 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
               {order.map((k) => <li class="rounded-full border px-3 py-1">{s.items[k]} {c.pk.items[k]}</li>)}
             </ul>
             <p class="mt-4 text-sm text-muted-foreground">{c.pk.includes}: {c.pk.includesText}</p>
-            <div class="mt-auto pt-6"><CtaButton href={whatsappLink(c.wa.set(s.name))} label={c.packages.order} variant="dark" cta="package" /></div>
+            <div class="mt-auto pt-6"><CtaButton full href={whatsappLink(c.wa.set(s.name))} label={c.packages.order} variant="dark" cta="package" /></div>
           </div>
         </article>
       </li>
@@ -119,7 +119,7 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
     <div>
       <h2 class="text-balance text-4xl font-semibold tracking-tighter md:text-6xl">{c.pk.liveTitle}</h2>
       <p class="mt-4 max-w-md text-lg opacity-70">{c.pk.liveSub}</p>
-      <div class="mt-8"><CtaButton href={whatsappLink(c.wa.general)} label={c.pk.liveCta} variant="photo" cta="live-seafood" /></div>
+      <div class="mt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.pk.liveCta} variant="photo" cta="live-seafood" /></div>
     </div>
     <ul class="flex flex-wrap gap-2 md:justify-end">
       {liveSeafood.map((k) => <li class="rounded-full border border-background/25 px-5 py-2.5 text-sm">{c.pk.live[k]}</li>)}

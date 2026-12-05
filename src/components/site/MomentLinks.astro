@@ -8,12 +8,12 @@ const c = t[locale]
 const items = [["romantic", c.nav.romantic, FavouriteIcon], ["events", c.nav.events, Calendar03Icon]] as const
 ---
 
-<ul class={`flex flex-wrap gap-3 ${cls}`}>
+<ul class={`grid gap-3 sm:flex sm:flex-wrap ${cls}`}>
   {items.map(([slug, label, icon]) => (
     <li>
-      <a href={pagePath(locale, slug)} class="group inline-flex h-12 items-center gap-3 rounded-full border px-5 text-base transition-[background-color,color,border-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-foreground hover:bg-foreground hover:text-background">
+      <a href={pagePath(locale, slug)} class="group flex h-12 w-full items-center gap-3 rounded-full border px-5 text-base sm:inline-flex sm:w-auto transition-[background-color,color,border-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-foreground hover:bg-foreground hover:text-background">
         <HugeiconsIcon icon={icon} size={18} strokeWidth={1.6} />{label}
-        <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} className="ml-auto transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </li>
   ))}
