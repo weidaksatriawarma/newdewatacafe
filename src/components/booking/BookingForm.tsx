@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import { t, type Locale } from "@/data/i18n"
@@ -77,12 +78,15 @@ export default function BookingForm({ locale, sets }: Props) {
 
       <div className="grid gap-3">
         <Label htmlFor="pack">{c.pack}</Label>
-        <select id="pack" value={pack} onChange={(e) => setPack(e.target.value)} className="h-12 w-full rounded-full border bg-background px-5 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-          <option value="">—</option>
-          {sets.map((s) => <option key={s.id} value={s.label}>{s.label}</option>)}
-          <option value={c.packOptions.help}>{c.packOptions.help}</option>
-          <option value={c.packOptions.live}>{c.packOptions.live}</option>
-        </select>
+        <Select value={pack || "none"} onValueChange={(v) => setPack(v === "none" ? "" : v)}>
+          <SelectTrigger id="pack" className="h-12 w-full rounded-full border-input bg-background px-5 text-sm data-[size=default]:h-12"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="none">—</SelectItem>
+            {sets.map((s) => <SelectItem key={s.id} value={s.label}>{s.label}</SelectItem>)}
+            <SelectItem value={c.packOptions.help}>{c.packOptions.help}</SelectItem>
+            <SelectItem value={c.packOptions.live}>{c.packOptions.live}</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">

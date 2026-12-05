@@ -3,6 +3,7 @@ import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GridViewIcon, ListViewIcon, Search01Icon, Cancel01Icon, FavouriteIcon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
+import FilterSelect from "@/components/site/FilterSelect"
 import CtaButton from "@/components/site/CtaButton.astro"
 import MomentLinks from "@/components/site/MomentLinks.astro"
 import { t, type Locale } from "@/data/i18n"
@@ -30,14 +31,9 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
         <button type="button" id="pk-clear" hidden aria-label={c.pk.tools.clear} class="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} /></button>
       </label>
       <div class="flex items-center gap-3">
-        <label class="flex-1 md:flex-none">
-          <span class="sr-only">{c.pk.tools.sort}</span>
-          <select id="pk-sort" class="h-12 w-full rounded-full border bg-background px-5 text-sm outline-none focus-visible:border-foreground md:w-auto">
-            <option value="default">{c.pk.tools.sortDefault}</option>
-            <option value="low">{c.pk.tools.sortLow}</option>
-            <option value="high">{c.pk.tools.sortHigh}</option>
-          </select>
-        </label>
+        <div class="flex-1 md:w-64 md:flex-none">
+          <FilterSelect client:only="react" id="pk-sort" label={c.pk.tools.sort} initial="default" options={[{ value: "default", label: c.pk.tools.sortDefault }, { value: "low", label: c.pk.tools.sortLow }, { value: "high", label: c.pk.tools.sortHigh }]} />
+        </div>
         <div role="group" aria-label={c.pk.view.label} class="inline-flex rounded-full border p-1">
           <button type="button" data-view="cards" aria-pressed="true" aria-label={c.pk.view.cards} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={GridViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.cards}</span></button>
           <button type="button" data-view="list" aria-pressed="false" aria-label={c.pk.view.list} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={ListViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.list}</span></button>
@@ -175,7 +171,8 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
   }
   $("pk-q").addEventListener("input", (e) => { state.q = e.target.value.trim(); render() })
   $("pk-clear").addEventListener("click", () => { $("pk-q").value = ""; state.q = ""; render(); $("pk-q").focus() })
-  $("pk-sort").addEventListener("change", (e) => { state.sort = e.target.value; render() })
+  // The sort select is a React island that mounts after this script, so listen on the root.
+  root.addEventListener("change", (e) => { if (e.target.id === "pk-sort") { state.sort = e.target.value; render() } })
   document.querySelectorAll("button[data-price]").forEach((b) => b.addEventListener("click", () => { state.price = b.dataset.price; render() }))
   $("pk-saved").addEventListener("click", () => { state.savedOnly = !state.savedOnly; render() })
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; try { localStorage.setItem("ndc-pk-view", state.view) } catch {} render() }))
@@ -185,6 +182,6 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
     save(); render()
   }))
   $("pk-bar-clear").addEventListener("click", () => { saved = []; state.savedOnly = false; save(); render() })
-  $("pk-reset").addEventListener("click", () => { Object.assign(state, { q: "", price: "all", sort: "default", savedOnly: false }); $("pk-q").value = ""; $("pk-sort").value = "default"; render() })
+  $("pk-reset").addEventListener("click", () => { Object.assign(state, { q: "", price: "all", sort: "default", savedOnly: false }); $("pk-q").value = ""; { const el = $("pk-sort"); if (el) { el.value = "default"; el.dispatchEvent(new Event("change", { bubbles: true })) } } render() })
   render()
 </script>

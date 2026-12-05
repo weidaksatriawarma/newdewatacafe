@@ -2,6 +2,7 @@
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
+import FilterSelect from "@/components/site/FilterSelect"
 import CtaButton from "@/components/site/CtaButton.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
@@ -28,22 +29,8 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
         <input id="mn-q" type="search" autocomplete="off" placeholder={c.mn.search} class={`${field} w-full pl-12 pr-12`} />
         <button type="button" id="mn-clear" hidden aria-label={c.mn.clear} class="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} /></button>
       </label>
-      <label><span class="sr-only">{c.mn.price}</span>
-        <select id="mn-price" class={`${field} w-full`}>
-          <option value="all">{c.mn.anyPrice}</option>
-          <option value="lt100">{c.mn.under} Rp 100.000</option>
-          <option value="mid">Rp 100.000 – 200.000</option>
-          <option value="gt200">{c.mn.over} Rp 200.000</option>
-        </select>
-      </label>
-      <label><span class="sr-only">{c.mn.sort}</span>
-        <select id="mn-sort" class={`${field} w-full`}>
-          <option value="default">{c.mn.sortDefault}</option>
-          <option value="low">{c.mn.sortLow}</option>
-          <option value="high">{c.mn.sortHigh}</option>
-          <option value="name">{c.mn.sortName}</option>
-        </select>
-      </label>
+      <FilterSelect client:only="react" id="mn-price" label={c.mn.price} initial="all" options={[{ value: "all", label: c.mn.anyPrice }, { value: "lt100", label: `${c.mn.under} Rp 100.000` }, { value: "mid", label: "Rp 100.000 – 200.000" }, { value: "gt200", label: `${c.mn.over} Rp 200.000` }]} />
+      <FilterSelect client:only="react" id="mn-sort" label={c.mn.sort} initial="default" options={[{ value: "default", label: c.mn.sortDefault }, { value: "low", label: c.mn.sortLow }, { value: "high", label: c.mn.sortHigh }, { value: "name", label: c.mn.sortName }]} />
       <button type="button" id="mn-veg" aria-pressed="false" class={`${chip} h-12 justify-center`}>{c.mn.vegOnly}</button>
     </div>
   </section>
@@ -90,10 +77,14 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
   // Client-side only: search, category, price band, vegetarian, sort. Nothing is sent anywhere.
   const root = document.getElementById("mn")!
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
-  const q = $<HTMLInputElement>("mn-q"), price = $<HTMLSelectElement>("mn-price"), sort = $<HTMLSelectElement>("mn-sort")
+  const q = $<HTMLInputElement>("mn-q")
+  // The two selects are React islands that mount after this script; read them by id on demand.
+  const price = { get value() { return (document.getElementById("mn-price") as HTMLInputElement | null)?.value ?? "all" } }
+  const sort = { get value() { return (document.getElementById("mn-sort") as HTMLInputElement | null)?.value ?? "default" } }
   const veg = $<HTMLButtonElement>("mn-veg"), clear = $("mn-clear"), count = $("mn-count"), empty = $("mn-empty")
   const chips = [...root.querySelectorAll<HTMLButtonElement>("nav [data-cat]")]
   const groups = [...root.querySelectorAll<HTMLElement>("[data-group]")]
+  const setSel = (id: string, v: string) => { const el = document.getElementById(id) as HTMLInputElement | null; if (el) { el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })) } }
   let cat = "all"
   const band = (p: number, v: string) => v === "all" || (v === "lt100" && p < 100000) || (v === "mid" && p >= 100000 && p <= 200000) || (v === "gt200" && p > 200000)
 
@@ -131,11 +122,10 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
   }
   chips.forEach((b) => b.addEventListener("click", () => setCat(b.dataset.cat ?? "all")))
   q.addEventListener("input", apply)
-  price.addEventListener("change", apply)
-  sort.addEventListener("change", apply)
+  root.addEventListener("change", (e) => { if ((e.target as HTMLElement).id === "mn-price" || (e.target as HTMLElement).id === "mn-sort") apply() })
   veg.addEventListener("click", () => { veg.setAttribute("aria-pressed", String(veg.getAttribute("aria-pressed") !== "true")); apply() })
   clear.addEventListener("click", () => { q.value = ""; q.focus(); apply() })
-  $("mn-reset").addEventListener("click", () => { q.value = ""; price.value = "all"; sort.value = "default"; veg.setAttribute("aria-pressed", "false"); setCat("all") })
+  $("mn-reset").addEventListener("click", () => { q.value = ""; setSel("mn-price", "all"); setSel("mn-sort", "default"); veg.setAttribute("aria-pressed", "false"); setCat("all") })
   const start = location.hash.slice(1)
   setCat(chips.some((b) => b.dataset.cat === start) ? start : "all")
 </script>
