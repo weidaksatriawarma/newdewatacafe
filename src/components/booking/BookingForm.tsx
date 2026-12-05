@@ -60,7 +60,7 @@ export default function BookingForm({ locale, sets }: Props) {
       }}
     >
       <div className="grid content-start gap-9 lg:col-span-7">
-      <fieldset className="grid gap-3"><Label asChild><legend>{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
+      <fieldset className="grid"><Label asChild><legend className="mb-3">{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-12" required /></div>
@@ -74,7 +74,7 @@ export default function BookingForm({ locale, sets }: Props) {
         </div>
       </div>
 
-      <fieldset className="grid gap-3"><Label asChild><legend>{c.time}</legend></Label><Chips label={c.time} options={c.times} value={time} onChange={setTime} /></fieldset>
+      <fieldset className="grid"><Label asChild><legend className="mb-3">{c.time}</legend></Label><Chips label={c.time} options={c.times} value={time} onChange={setTime} /></fieldset>
 
       <div className="grid gap-3">
         <Label htmlFor="pack">{c.pack}</Label>
