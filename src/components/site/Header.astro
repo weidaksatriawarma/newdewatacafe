@@ -45,10 +45,10 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.8} className="transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] [[aria-expanded=true]_&]:rotate-180" />
         </button>
         <div data-dd-panel hidden class="absolute inset-x-0 top-full z-50 mx-auto mt-2 grid w-[min(52rem,calc(100%-2.5rem))] grid-cols-[1fr_16rem] gap-3 rounded-[1.75rem] border bg-background p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/.35)]">
-          <ul class="grid grid-cols-2 content-start gap-1">
+          <ul class="grid grid-cols-2 grid-rows-3 gap-1">
             {info.map((i) => (
-              <li>
-                <a href={i.href} aria-current={i.slug && i.slug === slug ? "page" : undefined} class="group flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-muted aria-[current=page]:bg-muted">
+              <li class="flex">
+                <a href={i.href} aria-current={i.slug && i.slug === slug ? "page" : undefined} class="group flex w-full items-center gap-3 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-muted aria-[current=page]:bg-muted">
                   <span class="grid size-9 shrink-0 place-items-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-foreground group-hover:text-background"><HugeiconsIcon icon={i.icon} size={18} strokeWidth={1.7} /></span>
                   <span class="min-w-0">
                     <span class="block text-sm font-medium">{i.label}</span>
@@ -58,13 +58,12 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
               </li>
             ))}
           </ul>
-          <div class="flex flex-col justify-between rounded-[1.25rem] bg-muted p-5">
+          <div class="flex flex-col justify-between rounded-[1.25rem] bg-muted p-4">
             <div>
               <p class="text-xs text-muted-foreground">{c.footer.hours}</p>
-              <p class="mt-2 text-xl font-semibold leading-tight tracking-tight">{c.hero.title}</p>
-              <p class="mt-2 text-sm text-muted-foreground">{c.hero.sub}</p>
+              <p class="mt-2 text-lg font-semibold leading-snug tracking-tight">{c.hero.title}</p>
             </div>
-            <a href={pagePath(locale, "reserve")} data-cta="header-menu" class="mt-5 inline-flex h-11 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90">{c.hero.cta}</a>
+            <a href={pagePath(locale, "reserve")} data-cta="header-menu" class="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90">{c.hero.cta}</a>
           </div>
         </div>
       </div>
