@@ -28,17 +28,19 @@ export function buildMessage(locale: Locale, ref: string, i: BookingInput): stri
   const dateText = i.date
     ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(i.date + "T12:00:00"))
     : ""
+  // An empty field must drop its whole line; "" is reserved for the intentional blank separators.
+  const opt = (value: unknown, line: string) => (value ? line : false)
   const lines = [
     `${m.head}`,
     `${m.ref}: ${ref}`,
     "",
-    i.name && `${m.name}: ${i.name}`,
-    i.type && `${m.type}: ${i.type}`,
-    dateText && `${m.date}: ${dateText}`,
-    i.time && `${m.time}: ${i.time}`,
-    i.guests > 0 && `${m.guests}: ${i.guests}`,
-    i.pack && `${m.pack}: ${i.pack}`,
-    i.notes && `${m.notes}: ${i.notes.slice(0, 200)}`,
+    opt(i.name, `${m.name}: ${i.name}`),
+    opt(i.type, `${m.type}: ${i.type}`),
+    opt(dateText, `${m.date}: ${dateText}`),
+    opt(i.time, `${m.time}: ${i.time}`),
+    opt(i.guests > 0, `${m.guests}: ${i.guests}`),
+    opt(i.pack, `${m.pack}: ${i.pack}`),
+    opt(i.notes, `${m.notes}: ${i.notes.slice(0, 200)}`),
     `${m.source}: ${m.sourceValue}`,
     "",
     m.close,

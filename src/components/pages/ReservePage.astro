@@ -9,6 +9,6 @@ const sets = visibleSets.map((s) => ({ id: s.id, label: `${s.name} – ${formatI
 ---
 
 <PageHero title={c.rs.title} sub={c.rs.sub} />
-<section class="mx-auto max-w-3xl px-5 pb-28 md:pb-40">
+<section class="mx-auto max-w-7xl px-5 pb-28 md:pb-40">
   <BookingForm client:only="react" locale={locale} sets={sets} />
 </section>

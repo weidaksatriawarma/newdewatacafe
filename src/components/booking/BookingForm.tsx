@@ -44,7 +44,7 @@ export default function BookingForm({ locale, sets }: Props) {
 
   return (
     <form
-      className="grid gap-9"
+      className="grid gap-12 lg:grid-cols-12 lg:gap-16"
       onSubmit={(e) => {
         e.preventDefault()
         setTouched(true)
@@ -58,6 +58,7 @@ export default function BookingForm({ locale, sets }: Props) {
         } else go()
       }}
     >
+      <div className="grid content-start gap-9 lg:col-span-7">
       <fieldset className="grid gap-3"><Label asChild><legend>{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -89,8 +90,11 @@ export default function BookingForm({ locale, sets }: Props) {
       </div>
       <div className="grid gap-3"><Label htmlFor="notes">{c.notes}</Label><Textarea id="notes" rows={3} maxLength={200} value={notes} onChange={(e) => setNotes(e.target.value)} /></div>
 
+      </div>
+
+      <aside className="grid content-start gap-6 lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
       <div className="rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10">
-        <div className="rounded-[calc(2rem-0.375rem)] bg-background p-6">
+        <div className="rounded-[calc(2rem-0.375rem)] bg-background p-6 lg:p-8">
           <p className="text-sm font-medium">{c.preview}</p>
           <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{message}</pre>
         </div>
@@ -105,6 +109,7 @@ export default function BookingForm({ locale, sets }: Props) {
         </button>
         <p className="text-sm text-muted-foreground">{c.note}</p>
       </div>
+      </aside>
     </form>
   )
 }
