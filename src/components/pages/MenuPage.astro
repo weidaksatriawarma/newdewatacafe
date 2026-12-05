@@ -1,52 +1,141 @@
 ---
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
-import { site, whatsappLink } from "@/data/site"
+import { whatsappLink } from "@/data/site"
 import { visibleSets, visibleMenuCategories, formatIdr, showDraft } from "@/data/menu"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-const chip = "inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-sm transition-colors duration-300 hover:bg-muted"
-const row = "flex items-baseline justify-between gap-4 border-b py-4"
+// One shape for sets and a la carte items, so one filter and one sort handle both.
+const groups = [
+  { id: "sets", title: c.mn.sets, veg: false, note: c.mn.setsNote, items: visibleSets.map((s) => ({ name: s.name, desc: undefined as string | undefined, priceIdr: s.priceIdr })) },
+  ...visibleMenuCategories.map((m) => ({ id: m.id, title: m.title[locale], veg: !!m.vegetarian, note: undefined as string | undefined, items: m.items.map((i) => ({ name: i.name, desc: i.desc?.[locale], priceIdr: i.priceIdr })) })),
+]
+const chip = "inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-sm transition-[background-color,color] duration-300 hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none focus-visible:border-foreground"
 ---
 
 <PageHero title={c.mn.title} sub={c.mn.sub} />
 
-<nav aria-label={c.mn.jump} class="sticky top-16 z-30 border-b bg-background">
-  <div class="no-scrollbar mx-auto flex max-w-3xl gap-2 overflow-x-auto px-5 py-3">
-    <a href="#sets" class={chip}>{c.mn.sets}</a>
-    {visibleMenuCategories.map((m) => <a href={"#" + m.id} class={chip}>{m.title[locale]}</a>)}
-  </div>
-</nav>
-
-<div class="mx-auto max-w-3xl px-5 pb-32 pt-10">
-  {showDraft && <p class="mb-8 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
-
-  <section id="sets" class="scroll-mt-36">
-    <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{c.mn.sets}</h2>
-    <p class="mt-2 text-muted-foreground">{c.mn.setsNote}</p>
-    <ul class="mt-4">
-      {visibleSets.map((s) => (
-        <li class={row}><span class="text-lg">{s.name}</span><span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(s.priceIdr)}</span></li>
-      ))}
-    </ul>
-    <a href={pagePath(locale, "packages")} class="mt-5 inline-flex h-11 items-center rounded-full border px-5 text-sm hover:bg-muted">{c.mn.setsLink}</a>
+<div id="mn" data-count={c.mn.count}>
+  <section class="mx-auto max-w-5xl px-5 pb-6">
+    <div class="grid gap-3 md:grid-cols-[1fr_auto_auto_auto] md:items-center">
+      <label class="relative block">
+        <span class="sr-only">{c.mn.search}</span>
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"><HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={1.7} /></span>
+        <input id="mn-q" type="search" autocomplete="off" placeholder={c.mn.search} class={`${field} w-full pl-12 pr-12`} />
+        <button type="button" id="mn-clear" hidden aria-label={c.mn.clear} class="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} /></button>
+      </label>
+      <label><span class="sr-only">{c.mn.price}</span>
+        <select id="mn-price" class={`${field} w-full`}>
+          <option value="all">{c.mn.anyPrice}</option>
+          <option value="lt100">{c.mn.under} Rp 100.000</option>
+          <option value="mid">Rp 100.000 – 200.000</option>
+          <option value="gt200">{c.mn.over} Rp 200.000</option>
+        </select>
+      </label>
+      <label><span class="sr-only">{c.mn.sort}</span>
+        <select id="mn-sort" class={`${field} w-full`}>
+          <option value="default">{c.mn.sortDefault}</option>
+          <option value="low">{c.mn.sortLow}</option>
+          <option value="high">{c.mn.sortHigh}</option>
+          <option value="name">{c.mn.sortName}</option>
+        </select>
+      </label>
+      <button type="button" id="mn-veg" aria-pressed="false" class={`${chip} h-12 justify-center`}>{c.mn.vegOnly}</button>
+    </div>
   </section>
 
-  {visibleMenuCategories.map((m) => (
-    <section id={m.id} class="mt-16 scroll-mt-36">
-      <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{m.title[locale]}</h2>
-      <ul class="mt-4">
-        {m.items.map((i) => (
-          <li class={row}>
-            <span class="min-w-0"><span class="block text-lg">{i.name}</span>{i.desc && <span class="mt-0.5 block text-sm text-muted-foreground">{i.desc[locale]}</span>}</span>
-            <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(i.priceIdr)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  <nav aria-label={c.mn.jump} class="sticky top-16 z-30 border-b bg-background">
+    <div class="no-scrollbar mx-auto flex max-w-5xl gap-2 overflow-x-auto px-5 py-3">
+      <button type="button" data-cat="all" aria-pressed="true" class={chip}>{c.mn.all}</button>
+      {groups.map((g) => <button type="button" data-cat={g.id} aria-pressed="false" class={chip}>{g.title}</button>)}
+    </div>
+  </nav>
 
-  <p class="mt-12 text-muted-foreground">{c.mn.live}</p>
-  <div class="mt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.mn.cta} variant="dark" cta="menu-page" /></div>
+  <div class="mx-auto max-w-5xl px-5 pb-32 pt-8">
+    {showDraft && <p class="mb-6 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
+    <p id="mn-count" class="mb-6 text-sm text-muted-foreground" aria-live="polite"></p>
+
+    <div class="grid gap-x-14 gap-y-14 md:grid-cols-2">
+      {groups.map((g) => (
+        <section id={g.id} data-group={g.id} class="scroll-mt-36">
+          <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{g.title}</h2>
+          {g.note && <p class="mt-2 text-muted-foreground">{g.note} <a href={pagePath(locale, "packages")} class="underline underline-offset-4">{c.mn.setsLink}</a></p>}
+          <ul class="mt-4">
+            {g.items.map((i, n) => (
+              <li class="flex items-baseline justify-between gap-4 border-b py-4" data-cat={g.id} data-price={i.priceIdr} data-order={n} data-veg={g.veg ? "1" : "0"} data-name={i.name.toLowerCase()} data-text={(i.name + " " + (i.desc ?? "")).toLowerCase()}>
+                <span class="min-w-0"><span class="block text-lg">{i.name}</span>{i.desc && <span class="mt-0.5 block text-sm text-muted-foreground">{i.desc}</span>}</span>
+                <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(i.priceIdr)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <div id="mn-empty" hidden class="py-16 text-center">
+      <p class="text-lg text-muted-foreground">{c.mn.empty}</p>
+      <button type="button" id="mn-reset" class={`${chip} mt-5`}>{c.mn.reset}</button>
+    </div>
+
+    <p class="mt-14 text-muted-foreground">{c.mn.live}</p>
+    <div class="mt-8 max-w-md"><CtaButton full href={whatsappLink(c.wa.general)} label={c.mn.cta} variant="dark" cta="menu-page" /></div>
+  </div>
 </div>
+
+<script>
+  // Client-side only: search, category, price band, vegetarian, sort. Nothing is sent anywhere.
+  const root = document.getElementById("mn")!
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
+  const q = $<HTMLInputElement>("mn-q"), price = $<HTMLSelectElement>("mn-price"), sort = $<HTMLSelectElement>("mn-sort")
+  const veg = $<HTMLButtonElement>("mn-veg"), clear = $("mn-clear"), count = $("mn-count"), empty = $("mn-empty")
+  const chips = [...root.querySelectorAll<HTMLButtonElement>("nav [data-cat]")]
+  const groups = [...root.querySelectorAll<HTMLElement>("[data-group]")]
+  let cat = "all"
+  const band = (p: number, v: string) => v === "all" || (v === "lt100" && p < 100000) || (v === "mid" && p >= 100000 && p <= 200000) || (v === "gt200" && p > 200000)
+
+  function apply() {
+    const term = q.value.trim().toLowerCase()
+    let shown = 0
+    groups.forEach((g) => {
+      const ul = g.querySelector("ul")!
+      const lis = [...ul.children] as HTMLElement[]
+      const num = (e: HTMLElement, k: string) => Number(e.dataset[k])
+      lis.sort((a, b) =>
+        sort.value === "low" ? num(a, "price") - num(b, "price")
+        : sort.value === "high" ? num(b, "price") - num(a, "price")
+        : sort.value === "name" ? (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "")
+        : num(a, "order") - num(b, "order"))
+      let n = 0
+      lis.forEach((li) => {
+        ul.appendChild(li)
+        const ok = (cat === "all" || li.dataset.cat === cat) && (!term || (li.dataset.text ?? "").includes(term)) && band(num(li, "price"), price.value) && (!veg.matches('[aria-pressed="true"]') || li.dataset.veg === "1")
+        li.hidden = !ok
+        if (ok) n++
+      })
+      g.hidden = n === 0
+      shown += n
+    })
+    clear.hidden = !q.value
+    count.textContent = shown + " " + root.dataset.count
+    empty.hidden = shown !== 0
+  }
+  function setCat(v: string) {
+    cat = v
+    chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === v)))
+    history.replaceState(null, "", v === "all" ? location.pathname : "#" + v)
+    apply()
+  }
+  chips.forEach((b) => b.addEventListener("click", () => setCat(b.dataset.cat ?? "all")))
+  q.addEventListener("input", apply)
+  price.addEventListener("change", apply)
+  sort.addEventListener("change", apply)
+  veg.addEventListener("click", () => { veg.setAttribute("aria-pressed", String(veg.getAttribute("aria-pressed") !== "true")); apply() })
+  clear.addEventListener("click", () => { q.value = ""; q.focus(); apply() })
+  $("mn-reset").addEventListener("click", () => { q.value = ""; price.value = "all"; sort.value = "default"; veg.setAttribute("aria-pressed", "false"); setCat("all") })
+  const start = location.hash.slice(1)
+  setCat(chips.some((b) => b.dataset.cat === start) ? start : "all")
+</script>
