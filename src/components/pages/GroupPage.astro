@@ -42,7 +42,7 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
   <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.gr.forTitle}</h2>
   <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
     {c.gr.who.map((x) => (
-      <li class:list={["reveal", bezel]}><div class={`${core} flex items-center gap-4 p-5 md:p-6`}><HugeiconsIcon icon={UserGroup02Icon} size={24} strokeWidth={1.5} className="shrink-0" /><p class="text-lg font-medium tracking-tight">{x}</p></div></li>
+      <li class:list={["reveal flex", bezel]}><div class={`${core} flex flex-1 items-center gap-4 p-5 md:p-6`}><HugeiconsIcon icon={UserGroup02Icon} size={24} strokeWidth={1.5} className="shrink-0" /><p class="text-lg font-medium tracking-tight">{x}</p></div></li>
     ))}
   </ul>
 </section>
