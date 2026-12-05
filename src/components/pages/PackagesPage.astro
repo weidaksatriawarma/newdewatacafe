@@ -3,6 +3,8 @@ import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GridViewIcon, ListViewIcon, Search01Icon, Cancel01Icon, FavouriteIcon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
+import FaqList from "@/components/site/FaqList.astro"
+import { priceFaq } from "@/lib/seo"
 import FilterSelect from "@/components/site/FilterSelect"
 import CtaButton from "@/components/site/CtaButton.astro"
 import MomentLinks from "@/components/site/MomentLinks.astro"
@@ -121,6 +123,11 @@ const order: (keyof Counts)[] = ["lobster", "fish", "prawn", "mussel", "calamari
       {liveSeafood.map((k) => <li class="rounded-full border border-background/25 px-5 py-2.5 text-sm">{c.pk.live[k]}</li>)}
     </ul>
   </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36">
+  <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{c.gx.faqTitle}</h2>
+  <div class="mt-8 max-w-3xl"><FaqList items={priceFaq(locale)} /></div>
 </section>
 
 <script define:vars={{ wa: site.whatsappNumber, msgPrefix: c.wa.sets(["@@"]).split("@@")[0].replace(/- $/, ""), msgSuffix: c.wa.sets(["@@"]).split("@@")[1], total: visibleSets.length }}>

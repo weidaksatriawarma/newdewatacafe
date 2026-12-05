@@ -1,6 +1,10 @@
 ---
 import Layout from "@/layouts/main.astro"
 import Page from "@/components/pages/MenuPage.astro"
+import { pagePath } from "@/data/i18n"
+import { faqSchema, menuSchema, priceFaq } from "@/lib/seo"
+const origin = Astro.site?.origin ?? ""
+const menu = menuSchema({ origin, locale: "id", url: origin + pagePath("id", "menu"), full: true })
 ---
 
-<Layout locale="id" slug="menu"><Page locale="id" /></Layout>
+<Layout locale="id" slug="menu" schema={[...(menu ? [menu] : []), faqSchema(priceFaq("id"))]}><Page locale="id" /></Layout>
