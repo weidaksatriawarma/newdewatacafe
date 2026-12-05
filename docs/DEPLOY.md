@@ -1,6 +1,6 @@
 # DEPLOY: Cloudflare Workers (auto-deploy on push to `main`)
 
-Status 2026-12-05: **live as a preview** at https://newdewatacafe.gungdeweida8.workers.dev (still `noindex`, `robots.txt` blocks all). No custom domain yet; Weida connects it later.
+Status 2026-12-05: **live as a preview** at https://newdewatacafe.gungdeweida8.workers.dev (still `noindex`, `robots.txt` blocks all). Domain `dewatacafe.com` bought 2026-12-05 at Hostinger; Cloudflare zone created (pending) and `dewatacafe.com` + `www.dewatacafe.com` attached to the Worker. **Waiting for Weida to switch the nameservers at Hostinger to `blakely.ns.cloudflare.com` and `henrik.ns.cloudflare.com`.**
 
 ## How it works
 - GitHub repo `weidaksatriawarma/newdewatacafe`, branch `main` is connected to the Worker `newdewatacafe` through **Workers Builds** (Cloudflare dashboard, Workers & Pages).
@@ -25,3 +25,11 @@ After changing a variable, push any commit (or retry the build) so the site is r
 ## Troubleshooting
 - Build logs: dashboard, Deployments, or API `GET /accounts/{id}/builds/builds/{uuid}/logs`.
 - A typo in a variable name silently makes it useless: check the name in the build settings.
+
+## Domain connection status (2026-12-05)
+- [x] Zone `dewatacafe.com` added to Cloudflare (id `7a6224ae5ab89d2e781bf517d22b0fcc`).
+- [x] Worker custom domains: `dewatacafe.com`, `www.dewatacafe.com`.
+- [ ] Nameservers at Hostinger changed to the two Cloudflare ones (Weida, registrar login).
+- [ ] Zone status `active`, then set build variable `SITE_URL=https://dewatacafe.com` and rebuild.
+- [ ] Redirect `www` to the apex (Cloudflare redirect rule), after the zone is active.
+- [ ] `PUBLIC_INDEXABLE=true` only at launch.
