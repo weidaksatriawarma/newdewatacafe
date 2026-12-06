@@ -3,6 +3,12 @@ import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 import logo from "@/assets/brand/brand-logo-new-dewata-cafe-300px.jpg"
+import qris from "@/assets/brand/payments/qris.svg"
+import visa from "@/assets/brand/payments/visa.svg"
+import mastercard from "@/assets/brand/payments/mastercard.svg"
+import jcb from "@/assets/brand/payments/jcb.svg"
+import mandiri from "@/assets/brand/payments/mandiri.svg"
+import bri from "@/assets/brand/payments/bri.svg"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
@@ -10,6 +16,8 @@ import { site, whatsappLink } from "@/data/site"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
 const other: Locale = locale === "id" ? "en" : "id"
+// Official marks from Wikimedia Commons (see docs/ASSETS.md). Keys match site.payments; a missing logo falls back to its name as text.
+const payLogos: Record<string, { src: string; width: number; height: number }> = { QRIS: qris, Visa: visa, Mastercard: mastercard, JCB: jcb, Mandiri: mandiri, BRI: bri }
 const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["menu", c.nav.menu], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["about", c.nav.about], ["map", c.nav.map]]
 const socials = [
   ["Instagram", site.social.instagram, InstagramIcon],
@@ -65,9 +73,15 @@ const socials = [
       <div>
         <h2 class="text-sm font-medium">{c.h.payTitle}</h2>
         <ul class="mt-4 flex flex-wrap gap-2">
-          {site.payments.map((p) => <li class="rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground">{p}</li>)}
+          {site.payments.map((p) => payLogos[p]
+            ? <li class="grid h-12 min-w-16 place-items-center rounded-xl border bg-white px-3"><img src={payLogos[p].src} alt={p} height="28" class="h-7 w-auto max-w-24" loading="lazy" decoding="async" /></li>
+            : <li class="rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground">{p}</li>)}
         </ul>
       </div>
+    </div>
+
+    <div class="mt-14 overflow-hidden rounded-3xl border">
+      <iframe src={site.embedUrl} title="New Dewata Cafe on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="block h-64 w-full border-0 md:h-96"></iframe>
     </div>
 
     <div class="mt-16 flex flex-col gap-1 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">

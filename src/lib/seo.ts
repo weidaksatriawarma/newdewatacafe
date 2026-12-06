@@ -1,5 +1,5 @@
 import { t, type Locale } from "@/data/i18n"
-import { visibleSets, visibleMenuCategories } from "@/data/menu"
+import { visibleSets, visibleMenuCategories, setLine } from "@/data/menu"
 
 // FAQPage structured data. Answers must be the same text shown on the page (src/data/i18n.ts faqAll).
 export function faqSchema(items: readonly (readonly [string, string, boolean])[]) {
@@ -15,10 +15,6 @@ export function faqSchema(items: readonly (readonly [string, string, boolean])[]
 export const priceFaq = (locale: Locale) => [5, 6, 8].map((i) => t[locale].faqAll[i]) as unknown as [string, string, boolean][]
 
 const taxNote = { id: "Belum termasuk pajak dan service 17%", en: "Plus 17% tax and service" } as const
-const counts = {
-  id: { lobster: "lobster", fish: "ikan", prawn: "udang", mussel: "kerang", calamari: "calamari", crab: "kepiting" },
-  en: { lobster: "lobster", fish: "fish", prawn: "prawns", mussel: "mussels", calamari: "calamari", crab: "crab" },
-} as const
 
 const offer = (priceIdr: number, locale: Locale) => ({
   "@type": "Offer",
@@ -35,7 +31,7 @@ const setsSection = (locale: Locale) => ({
   hasMenuItem: visibleSets.map((s) => ({
     "@type": "MenuItem",
     name: s.name,
-    description: `${(Object.keys(counts[locale]) as (keyof typeof counts.id)[]).map((k) => `${s.items[k]} ${counts[locale][k]}`).join(", ")}. ${t[locale].pk.includesText}`,
+    description: `${s.lines.map((l) => setLine(l, locale)).join(", ")}. ${s.includes[locale]}`,
     offers: offer(s.priceIdr, locale),
   })),
 })

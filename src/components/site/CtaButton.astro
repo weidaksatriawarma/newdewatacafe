@@ -1,8 +1,8 @@
 ---
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
-interface Props { href: string; label: string; variant?: "dark" | "light" | "ghost" | "photo"; cta?: string; class?: string; external?: boolean; full?: boolean }
-const { href, label, variant = "dark", cta, class: cls = "", external = false, full = false } = Astro.props
+interface Props { href: string; label: string; variant?: "dark" | "light" | "ghost" | "photo"; cta?: string; class?: string; external?: boolean; full?: boolean; large?: boolean }
+const { href, label, variant = "dark", cta, class: cls = "", external = false, full = false, large = false } = Astro.props
 const styles = {
   dark: ["bg-foreground text-background hover:bg-foreground/90", "bg-background/15"],
   light: ["bg-background text-foreground hover:bg-background/90", "bg-foreground/10"],
@@ -15,9 +15,9 @@ const width = full ? "w-full justify-between max-sm:h-auto max-sm:min-h-14 max-s
 ---
 
 <a href={href} data-cta={cta} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}
-  class={`group inline-flex h-14 items-center gap-4 rounded-full pl-7 pr-2 text-base font-medium whitespace-nowrap outline-none transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] ${styles[0]} ${width} ${cls}`}>
+  class={`group inline-flex ${large ? "h-16 text-xl" : "h-14 text-base"} items-center gap-4 rounded-full pl-7 pr-2 font-medium whitespace-nowrap outline-none transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] ${styles[0]} ${width} ${cls}`}>
   {label}
-  <span class={`grid size-10 place-items-center rounded-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-1 group-hover:scale-105 ${styles[1]}`}>
-    <HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.8} />
+  <span class={`grid ${large ? "size-12" : "size-10"} place-items-center rounded-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-1 group-hover:scale-105 ${styles[1]}`}>
+    <HugeiconsIcon icon={ArrowUpRight01Icon} size={large ? 24 : 20} strokeWidth={1.8} />
   </span>
 </a>

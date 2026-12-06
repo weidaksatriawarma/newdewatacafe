@@ -1,0 +1,60 @@
+---
+// Photo slideshow layer for a hero. Put it inside a <section data-hero class="relative isolate overflow-hidden">.
+// Click or tap the hero, use the arrows or dots, or swipe. It advances by itself every 5 s unless motion is reduced.
+import { Picture } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { t, type Locale } from "@/data/i18n"
+import type { ImageMetadata } from "astro"
+interface Props { slides: { src: ImageMetadata; alt: Record<Locale, string> }[]; locale: Locale; gradient?: string }
+const { slides, locale, gradient = "from-black via-black/35 to-black/25" } = Astro.props
+const c = t[locale]
+---
+
+<div class="absolute inset-0 -z-10">
+  {slides.map((h, i) => (
+    <div class="hero-slide absolute inset-0" data-active={i === 0 ? "true" : "false"} aria-hidden={i === 0 ? "false" : "true"}>
+      <Picture src={h.src} alt={h.alt[locale]} formats={["avif", "webp"]} widths={[640, 1080]} sizes="100vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} class="size-full object-cover" />
+    </div>
+  ))}
+  <div class={`absolute inset-0 bg-gradient-to-t ${gradient}`}></div>
+</div>
+<button type="button" data-hero-prev aria-label={c.hero.prev} class="absolute left-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/30 text-white transition-colors hover:bg-black/50 md:grid"><HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={1.8} /></button>
+<button type="button" data-hero-next aria-label={c.hero.next} class="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/30 text-white transition-colors hover:bg-black/50 md:grid"><HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={1.8} /></button>
+<div class="absolute inset-x-0 bottom-3 z-10 flex justify-center">
+  {slides.map((_, i) => (
+    <button type="button" data-hero-dot={i} aria-label={`${c.hero.photo} ${i + 1} / ${slides.length}`} aria-current={i === 0 ? "true" : undefined} class="group grid h-11 w-5 place-items-center md:w-8"><span class="size-2 rounded-full bg-white/45 transition-colors group-aria-[current=true]:bg-white"></span></button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-hero]").forEach((hero) => {
+    const slides = [...hero.querySelectorAll<HTMLElement>(".hero-slide")]
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>("[data-hero-dot]")]
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    let i = 0, timer = 0, startX = 0, swiped = false
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length
+      slides.forEach((s, k) => { s.dataset.active = String(k === i); s.setAttribute("aria-hidden", String(k !== i)) })
+      dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")))
+    }
+    const stop = () => clearInterval(timer)
+    const play = () => { stop(); if (!reduce && !document.hidden) timer = window.setInterval(() => show(i + 1), 5000) }
+    const go = (n: number) => { show(n); play() }
+    hero.addEventListener("click", (e) => {
+      if (swiped) { swiped = false; return }
+      if ((e.target as Element).closest("a, button")) return
+      go(i + 1)
+    })
+    hero.querySelector("[data-hero-prev]")?.addEventListener("click", () => go(i - 1))
+    hero.querySelector("[data-hero-next]")?.addEventListener("click", () => go(i + 1))
+    dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.heroDot))))
+    hero.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; swiped = false }, { passive: true })
+    hero.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - startX
+      if (Math.abs(dx) > 50) { swiped = true; go(i + (dx < 0 ? 1 : -1)) }
+    })
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()))
+    play()
+  })
+</script>

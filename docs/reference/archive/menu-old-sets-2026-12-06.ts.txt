@@ -1,0 +1,34 @@
+// Placeholder sets replaced on 2026-12-06 by the 10 sets from the owner's posters ("dewata paket").
+export const sets: MenuSet[] = [
+  { id: "hawaii-b", name: "Set Hawaii B", priceIdr: 900_000, verified: true, lines: [
+    { name: fish, qty: 1, unit: "pcs" },
+    { name: { id: "Udang king bakar", en: "Grilled king prawn" }, qty: 4, unit: "pcs" },
+    { name: mussel, qty: 10, unit: "pcs" },
+    { name: calamari, qty: 1, unit: "portion" },
+    { name: crab, qty: 1, unit: "pcs" },
+  ] },
+  { id: "hawaii-a", name: "Set Hawaii A", priceIdr: 1_000_000, verified: true, lines: [
+    { name: fish, qty: 2, unit: "pcs" },
+    { name: { id: "Udang asam manis", en: "Sweet sour prawn" }, qty: 10, unit: "pcs" },
+    { name: mussel, qty: 20, unit: "pcs" },
+    { name: calamari, qty: 1, unit: "portion" },
+    { name: { id: "Ayam ketumbar", en: "Coriander chicken" }, qty: 8, unit: "pcs" },
+  ] },
+  { id: "family-b", name: "Set Family B", priceIdr: 2_000_000, verified: true, lines: [
+    { name: lobster, qty: 1, unit: "pcs" },
+    { name: fish, qty: 2, unit: "pcs" },
+    { name: prawn, qty: 15, unit: "pcs" },
+    { name: mussel, qty: 15, unit: "pcs" },
+    { name: calamari, qty: 1, unit: "portion" },
+    { name: crab, qty: 1, unit: "pcs" },
+  ] },
+  { id: "family-a", name: "Set Family A", priceIdr: 2_500_000, verified: true, lines: [
+    { name: lobster, qty: 2, unit: "pcs" },
+    { name: fish, qty: 2, unit: "pcs" },
+    { name: prawn, qty: 20, unit: "pcs" },
+    { name: mussel, qty: 20, unit: "pcs" },
+    { name: calamari, qty: 2, unit: "portion" },
+    { name: crab, qty: 2, unit: "pcs" },
+  ] },
+]
+

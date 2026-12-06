@@ -12,7 +12,7 @@ export const site = {
   reviewUrl: null as string | null,
   // Snapshot 2026-12-05 (docs/reference/business-facts.md). Refresh at launch; never round up.
   google: { rating: 4.1, count: 68, snapshot: "2026-12-05" },
-  payments: ["QRIS", "Visa", "Mastercard", "JCB", "BNI", "BRI"],
+  payments: ["QRIS", "Visa", "Mastercard", "JCB", "Mandiri", "BRI"],
   plusCode: "65Q9+8W Kedonganan",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=-8.761704,115.169840",
   embedUrl:

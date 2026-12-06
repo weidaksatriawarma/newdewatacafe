@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Calendar03Icon } from "@hugeicons/core-free-icons"
+import { id as idLocale, enUS } from "react-day-picker/locale"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
@@ -39,11 +45,12 @@ export default function BookingForm({ locale, sets }: Props) {
   const [notes, setNotes] = useState("")
   const [touched, setTouched] = useState(false)
 
-  // Local date (not UTC) so "today" is correct in Bali.
-  const today = useMemo(() => {
-    const d = new Date()
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
-  }, [])
+  // Local dates (not UTC) so "today" is correct in Bali.
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d }, [])
+  const selected = date ? new Date(`${date}T00:00:00`) : undefined
+  const [dateOpen, setDateOpen] = useState(false)
+  const dateLabel = selected ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selected) : ""
   const message = useMemo(() => buildMessage(locale, ref || "NDC-…", { type, date, time, guests, pack, name, notes }), [locale, ref, type, date, time, guests, pack, name, notes])
   const valid = name.trim().length > 0 && date.length > 0
 
@@ -67,7 +74,17 @@ export default function BookingForm({ locale, sets }: Props) {
       <fieldset className="grid"><Label asChild><legend className="mb-3">{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} onClick={(e) => { try { e.currentTarget.showPicker() } catch { /* picker unsupported or already open */ } }} className="h-12" required /></div>
+        <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Popover open={dateOpen} onOpenChange={setDateOpen}>
+          <PopoverTrigger asChild>
+            <Button id="date" type="button" variant="outline" data-empty={!date} aria-invalid={touched && !date} className="h-12 w-full justify-start gap-3 rounded-full px-5 text-left text-base font-normal data-[empty=true]:text-muted-foreground">
+              <HugeiconsIcon icon={Calendar03Icon} size={18} strokeWidth={1.7} />
+              {date ? dateLabel : c.pickDate}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-auto p-0">
+            <Calendar mode="single" locale={locale === "id" ? idLocale : enUS} selected={selected} defaultMonth={selected ?? today} disabled={{ before: today }} onSelect={(d) => { if (d) { setDate(iso(d)); setDateOpen(false) } }} />
+          </PopoverContent>
+        </Popover></div>
         <div className="grid gap-3">
           <Label htmlFor="guests">{c.guests}</Label>
           <div className="flex h-12 items-center justify-between rounded-full border px-2">

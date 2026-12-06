@@ -1,30 +1,34 @@
 ---
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Search01Icon, Cancel01Icon } from "@hugeicons/core-free-icons"
-import { Picture } from "astro:assets"
+import { Search01Icon, Cancel01Icon, Package01Icon, FishFoodIcon, RiceBowl01Icon, FrenchFries01Icon, Dish01Icon, Restaurant02Icon, ChickenThighsIcon, Leaf01Icon, DrinkIcon, Apple01Icon, Coffee01Icon, MilkBottleIcon, BubbleTea01Icon, SparklesIcon, BeerIcon, Fire02Icon, IceCream01Icon, FireworksIcon } from "@hugeicons/core-free-icons"
 import { images } from "@/data/gallery"
 import FaqList from "@/components/site/FaqList.astro"
 import { priceFaq } from "@/lib/seo"
 import FilterSelect from "@/components/site/FilterSelect"
 import CtaButton from "@/components/site/CtaButton.astro"
+import HeroSlides from "@/components/site/HeroSlides.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { visibleSets, visibleMenuCategories, formatIdr, showDraft } from "@/data/menu"
+import { visibleSets, setGroups, setsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine } from "@/data/menu"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
+const menuSlides = [images.platterA, images.crabOrange, images.lobsterDisplay, images.heroSpread, images.prawnsChicken, images.soupSpread, images.manyDishes, images.heroBlackPepper, images.heroCrab, images.platterC]
 // One shape for sets and a la carte items, so one filter and one sort handle both.
 const groups = [
-  { id: "sets", title: c.mn.sets, veg: false, note: c.mn.setsNote, items: visibleSets.map((s) => ({ name: s.name, desc: undefined as string | undefined, priceIdr: s.priceIdr })) },
-  ...visibleMenuCategories.map((m) => ({ id: m.id, title: m.title[locale], veg: !!m.vegetarian, note: undefined as string | undefined, items: m.items.map((i) => ({ name: i.name, desc: i.desc?.[locale], priceIdr: i.priceIdr })) })),
+  ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: g.title[locale], veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: setsInGroup(g.id).map((s) => ({ name: s.name, desc: s.lines.map((l) => setLine(l, locale)).join(" · ") as string | undefined, priceIdr: s.priceIdr, unit: s.basis?.[locale].slice(1) as string | undefined })) })),
+  ...visibleMenuCategories.map((m) => ({ id: m.id, section: sectionOf(m.id), title: m.title[locale], veg: !!m.vegetarian, note: m.note?.[locale], items: m.items.map((i) => ({ name: i.name, desc: i.desc?.[locale], priceIdr: i.priceIdr, unit: i.unit })) })),
 ]
+// Filter chips = the sets plus the sections that have dishes (same ids as the header dropdown links).
+const chips = [{ id: "sets", title: c.mn.sets }, ...menuSections.filter((x) => groups.some((g) => g.section === x.id)).map((x) => ({ id: x.id, title: x.title[locale] }))]
+// One icon per category heading.
+const icons: Record<string, typeof Package01Icon> = { sets: Package01Icon, "seafood-kg": FishFoodIcon, extra: RiceBowl01Icon, fries: FrenchFries01Icon, "soup-veg": Dish01Icon, "rice-noodle": Restaurant02Icon, meat: ChickenThighsIcon, vegetarian: Leaf01Icon, "soft-drink": DrinkIcon, juice: Apple01Icon, "tea-coffee": Coffee01Icon, milkshake: MilkBottleIcon, mocktail: BubbleTea01Icon, cocktail: SparklesIcon, "beer-wine": BeerIcon, spirits: Fire02Icon, dessert: IceCream01Icon, "shisha-firework": FireworksIcon }
 const chip = "inline-flex h-11 shrink-0 items-center rounded-full border px-5 text-sm transition-[background-color,color] duration-300 hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
 const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none focus-visible:border-foreground"
 ---
 
 <!-- Hero: photo-led, always dark like the closing band on Home. Numbers come from the data, never typed. -->
-<section class="relative isolate overflow-hidden bg-black text-white">
-  <Picture src={images.platterA.src} alt={images.platterA.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" loading="eager" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
-  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/40 to-black/10"></div>
+<section data-hero class="relative isolate cursor-pointer overflow-hidden bg-black text-white">
+  <HeroSlides slides={menuSlides} locale={locale} gradient="from-black via-black/50 to-black/20" />
   <div class="mx-auto flex min-h-[26rem] max-w-5xl flex-col justify-end px-5 pb-10 pt-24 md:min-h-[34rem] md:pb-14 md:pt-32">
     <h1 class="max-w-3xl text-balance text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[.92] tracking-tighter">{c.mn.title}</h1>
     <p class="mt-5 max-w-xl text-lg text-white/75 md:text-2xl">{c.mn.sub}</p>
@@ -38,7 +42,7 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
 </section>
 
 <div id="mn" data-count={c.mn.count}>
-  <section class="mx-auto max-w-5xl px-5 pb-6">
+  <section class="mx-auto max-w-5xl px-5 pb-6 pt-10 md:pt-14">
     <div class="grid gap-3 md:grid-cols-[1fr_auto_auto_auto] md:items-center">
       <label class="relative block">
         <span class="sr-only">{c.mn.search}</span>
@@ -55,24 +59,24 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
   <nav aria-label={c.mn.jump} class="sticky top-16 z-30 border-b bg-background">
     <div class="no-scrollbar mx-auto flex max-w-5xl gap-2 overflow-x-auto px-5 py-3">
       <button type="button" data-cat="all" aria-pressed="true" class={chip}>{c.mn.all}</button>
-      {groups.map((g) => <button type="button" data-cat={g.id} aria-pressed="false" class={chip}>{g.title}</button>)}
+      {chips.map((x) => <button type="button" data-cat={x.id} aria-pressed="false" class={chip}>{x.title}</button>)}
     </div>
   </nav>
 
   <div class="mx-auto max-w-5xl px-5 pb-32 pt-8">
-    {showDraft && <p class="mb-6 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
+    {hasDraft && <p class="mb-6 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
     <p id="mn-count" class="mb-6 text-sm text-muted-foreground" aria-live="polite"></p>
 
     <div class="grid gap-x-14 gap-y-14 md:grid-cols-2">
       {groups.map((g) => (
         <section id={g.id} data-group={g.id} class="scroll-mt-36">
-          <h2 class="text-3xl font-semibold tracking-tighter md:text-4xl">{g.title}</h2>
-          {g.note && <p class="mt-2 text-muted-foreground">{g.note} <a href={pagePath(locale, "packages")} class="underline underline-offset-4">{c.mn.setsLink}</a></p>}
+          <h2 class="flex items-center gap-4 text-3xl font-semibold tracking-tighter md:text-4xl"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={icons[g.id] ?? (g.id.startsWith("sets-") ? Package01Icon : Dish01Icon)} size={24} strokeWidth={1.6} /></span>{g.title}</h2>
+          {g.note && <p class="mt-2 text-muted-foreground">{g.note}{g.id === "sets" && <> <a href={pagePath(locale, "packages")} class="underline underline-offset-4">{c.mn.setsLink}</a></>}</p>}
           <ul class="mt-4">
             {g.items.map((i, n) => (
-              <li class="flex items-baseline justify-between gap-4 border-b py-4" data-cat={g.id} data-price={i.priceIdr} data-order={n} data-veg={g.veg ? "1" : "0"} data-name={i.name.toLowerCase()} data-text={(i.name + " " + (i.desc ?? "")).toLowerCase()}>
+              <li class="flex items-baseline justify-between gap-4 border-b py-4" data-cat={g.section} data-price={i.priceIdr} data-order={n} data-veg={g.veg ? "1" : "0"} data-name={i.name.toLowerCase()} data-text={(i.name + " " + (i.desc ?? "")).toLowerCase()}>
                 <span class="min-w-0"><span class="block text-lg">{i.name}</span>{i.desc && <span class="mt-0.5 block text-sm text-muted-foreground">{i.desc}</span>}</span>
-                <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(i.priceIdr)}</span>
+                <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(i.priceIdr)}{i.unit && <span class="text-sm font-normal text-muted-foreground">/{i.unit}</span>}</span>
               </li>
             ))}
           </ul>
@@ -154,6 +158,12 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
   veg.addEventListener("click", () => { veg.setAttribute("aria-pressed", String(veg.getAttribute("aria-pressed") !== "true")); apply() })
   clear.addEventListener("click", () => { q.value = ""; q.focus(); apply() })
   $("mn-reset").addEventListener("click", () => { q.value = ""; setSel("mn-price", "all"); setSel("mn-sort", "default"); veg.setAttribute("aria-pressed", "false"); setCat("all") })
-  const start = location.hash.slice(1)
-  setCat(chips.some((b) => b.dataset.cat === start) ? start : "all")
+  const fromHash = () => {
+    const h = location.hash.slice(1)
+    const known = chips.some((b) => b.dataset.cat === h)
+    setCat(known ? h : "all")
+    return known
+  }
+  window.addEventListener("hashchange", () => { if (fromHash()) root.scrollIntoView() })
+  if (fromHash()) root.scrollIntoView()
 </script>

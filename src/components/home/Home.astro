@@ -1,22 +1,36 @@
 ---
 import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { StarIcon, Clock01Icon, UserGroup02Icon, Tick02Icon, Sun03Icon, Money03Icon, Calendar01Icon, Restaurant01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import { StarIcon, Clock01Icon, UserGroup02Icon, Tick02Icon, Sun03Icon, Money03Icon, Calendar01Icon, Restaurant01Icon, FishFoodIcon, Dish01Icon, SparklesIcon, IceCream01Icon, DrinkIcon } from "@hugeicons/core-free-icons"
 import CtaButton from "@/components/site/CtaButton.astro"
+import HeroSlides from "@/components/site/HeroSlides.astro"
 import MomentLinks from "@/components/site/MomentLinks.astro"
 import VideoFacade from "@/components/site/VideoFacade.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
-import { images } from "@/data/gallery"
-import { visibleSets, featuredIds, formatIdr } from "@/data/menu"
-import { visibleReviews, localizeReview } from "@/data/reviews"
+import { images, heroSlides } from "@/data/gallery"
+import { setGroups, setsInGroup, formatIdr, menuCategories, menuSections } from "@/data/menu"
+import { homeReviews, localizeReview } from "@/data/reviews"
 import { videos } from "@/data/videos"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-const featured = featuredIds.map((id) => visibleSets.find((s) => s.id === id)).filter((s) => s !== undefined)
-const setImages = [images.platterA, images.setSpread, images.romantic, images.platterB]
-const words = c.arrive.title.split(" ")
-const story = [images.sunsetTables, images.platterA, images.manyDishes]
+const groupImages = { favorit: images.platterA, menu: images.setSpread, special: images.lobsterDisplay }
+const packGroups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id), img: groupImages[g.id] })).filter((g) => g.sets.length > 0)
+// Menu highlights: dishes taken straight from the menu data (never typed here), so name, detail and price always match the menu page.
+const picks: { section: string; icon: typeof FishFoodIcon; take: [string, number][] }[] = [
+  { section: "seafood", icon: FishFoodIcon, take: [["seafood-kg", 8]] },
+  { section: "food", icon: Dish01Icon, take: [["rice-noodle", 3], ["soup-veg", 2], ["meat", 3]] },
+  { section: "drinks", icon: DrinkIcon, take: [["mocktail", 3], ["milkshake", 2], ["tea-coffee", 3]] },
+  { section: "cocktails", icon: SparklesIcon, take: [["cocktail", 6], ["beer-wine", 2]] },
+  { section: "dessert", icon: IceCream01Icon, take: [["dessert", 6]] },
+]
+const menuPicks = picks.map((p) => ({
+  ...p,
+  title: menuSections.find((x) => x.id === p.section)?.title[locale] ?? "",
+  note: p.section === "seafood" ? menuCategories.find((m) => m.id === "seafood-kg")?.note?.[locale] : undefined,
+  rows: p.take.flatMap(([cat, n]) => (menuCategories.find((m) => m.id === cat)?.items ?? []).slice(0, n)),
+})).filter((p) => p.rows.length > 0)
+const story = [images.sunsetTables, images.crabOrange, images.manyDishes]
 const whyIcons = [Money03Icon, Restaurant01Icon, Clock01Icon, Sun03Icon, UserGroup02Icon]
 const howIcons = [Restaurant01Icon, Calendar01Icon, Tick02Icon, Sun03Icon]
 const show = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SHOW_DRAFT !== "false").slice(0, 2)
@@ -25,110 +39,140 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 ---
 
 <!-- 1. HERO: full-bleed photo, giant type, live status, one action -->
-<section data-hero class="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-black text-white">
-  <div class="hero-media absolute inset-0 -z-10">
-    <Picture src={images.hero.src} alt={images.hero.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-img size-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/25"></div>
-  </div>
-  <div class="hero-copy mx-auto w-full max-w-7xl px-5 py-14 md:py-20"> <!-- vertically centred; the sticky bar stays hidden while the hero is in view -->
-    <p class="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm">
+<section data-hero class="relative isolate flex min-h-[calc(100svh-4rem)] cursor-pointer items-center overflow-hidden bg-black text-white">
+  <HeroSlides slides={heroSlides} locale={locale} />
+  <div class="mx-auto w-full max-w-7xl px-5 py-14 md:py-20"> <!-- vertically centred; the sticky bar stays hidden while the hero is in view -->
+    <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-base">
       <span class="size-2 rounded-full bg-white"></span>
       <span id="status" data-open={c.status.open} data-closed={c.status.closed}>{c.status.open}</span>
     </p>
-    <h1 class="reveal max-w-5xl text-balance text-[clamp(2.6rem,10vw,9rem)] font-semibold leading-[.92] tracking-tighter">{c.hero.title}</h1>
-    <p class="reveal mt-5 text-lg text-white/75 md:text-2xl">{c.hero.sub}</p>
-    <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
-      <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" />
-      <CtaButton full href="#packages" label={c.hero.more} variant="ghost" />
+    <h1 class="max-w-5xl text-balance text-[clamp(2.6rem,10vw,9rem)] font-semibold leading-[.92] tracking-tighter">{c.hero.title}</h1>
+    <p class="mt-5 text-lg text-white/75 md:text-2xl">{c.hero.sub}</p>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
+      <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" large />
+      <CtaButton full href="#packages" label={c.hero.more} variant="ghost" large />
     </div>
   </div>
 </section>
 
-<!-- 2. PROOF STRIP: honest Google rating (4.1 from 68), hours, dance, price clarity -->
+<!-- 2. PROOF STRIP: honest Google rating (4.1 from 68), hours, dance, price clarity. Same icon circle and vertical centring on every item. -->
 <section class="border-b">
-  <ul class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 md:grid-cols-4 md:py-12">
-    <li class="flex items-start gap-3">
-      <HugeiconsIcon icon={StarIcon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" />
+  <ul class="mx-auto grid max-w-7xl grid-cols-1 gap-x-6 gap-y-6 px-5 py-10 sm:grid-cols-2 md:grid-cols-4 md:py-14">
+    <li class="flex items-center gap-4">
+      <span class="grid size-14 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={StarIcon} size={28} strokeWidth={1.6} /></span>
       <a href={site.mapsUrl} target="_blank" rel="noopener" class="group">
-        <p class="text-3xl font-semibold tracking-tighter">{site.google.rating.toString()}<span class="text-base font-normal text-muted-foreground"> / 5</span></p>
-        <p class="text-sm text-muted-foreground group-hover:text-foreground">{site.google.count} {c.h.proof.reviews} {c.h.proof.rating}</p>
+        <p class="text-3xl font-semibold leading-none tracking-tighter">{site.google.rating.toString()}<span class="text-base font-normal text-muted-foreground"> / 5</span></p>
+        <p class="mt-1 text-base text-muted-foreground group-hover:text-foreground">{site.google.count} {c.h.proof.reviews} {c.h.proof.rating}</p>
       </a>
     </li>
-    <li class="flex items-start gap-3"><HugeiconsIcon icon={Clock01Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.hours}</p></li>
-    <li class="flex items-start gap-3"><HugeiconsIcon icon={Sun03Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.dance}</p></li>
-    <li class="flex items-start gap-3"><HugeiconsIcon icon={Money03Icon} size={22} strokeWidth={1.6} className="mt-1 shrink-0" /><p class="text-sm leading-snug">{c.h.proof.price}</p></li>
+    <li class="flex items-center gap-4"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={Clock01Icon} size={28} strokeWidth={1.6} /></span><p class="text-base leading-snug">{c.h.proof.hours}</p></li>
+    <li class="flex items-center gap-4"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={Sun03Icon} size={28} strokeWidth={1.6} /></span><p class="text-base leading-snug">{c.h.proof.dance}</p></li>
+    <li class="flex items-center gap-4"><span class="grid size-14 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={Money03Icon} size={28} strokeWidth={1.6} /></span><p class="text-base leading-snug">{c.h.proof.price}</p></li>
   </ul>
 </section>
 
-<!-- 3. STATEMENT: big line left, practical note and action right -->
+<!-- 3. ARRIVE: the statement and action, then three photos laid out side by side with captions underneath -->
 <section class="mx-auto max-w-7xl px-5 py-20 md:py-32">
-  <div class="grid gap-12 border-t pt-12 md:grid-cols-12 md:items-end md:gap-8 md:pt-16">
-    <p class="text-balance text-[clamp(2.25rem,6.2vw,5.75rem)] font-semibold leading-[1] tracking-tighter md:col-span-8" aria-label={c.arrive.title}>
-      {words.map((word, i) => <Fragment><span class="w inline-block" style={`--i:${i}`} aria-hidden="true">{word}</span>{i < words.length - 1 ? " " : ""}</Fragment>)}
-    </p>
+  <div class="grid gap-12 md:grid-cols-12 md:items-end md:gap-8">
+    <h2 class="text-balance text-[clamp(2.25rem,6.2vw,5.75rem)] font-semibold leading-[1] tracking-tighter md:col-span-8">{c.arrive.title}</h2>
     <div class="reveal flex flex-col items-start gap-6 md:col-span-4 md:pb-2">
       <p class="max-w-xs text-lg text-muted-foreground">{c.arrive.note}</p>
-      <CtaButton full href={pagePath(locale, "reserve")} label={c.arrive.cta} variant="dark" cta="arrive" />
+      <CtaButton full href={pagePath(locale, "reserve")} label={c.arrive.cta} variant="dark" cta="arrive" large />
     </div>
   </div>
-</section>
-
-<!-- 4. STORY: photo panels stack and tuck away as you scroll -->
-<section class="px-3 pb-24 md:px-5 md:pb-40">
-  <div class="mx-auto max-w-7xl">
+  <ul class="mt-14 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:mt-20 md:grid-cols-12 md:grid-rows-2 md:gap-x-6">
     {story.map((img, i) => (
-      <div class="sticky top-20 pb-6 md:top-24">
-        <div class="panel relative aspect-[4/5] overflow-hidden rounded-4xl bg-black sm:aspect-[16/10] md:aspect-[16/8]">
-          <Picture src={img.src} alt={img.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" class="size-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-          <p class="absolute bottom-6 left-6 text-4xl font-semibold tracking-tight text-white md:bottom-10 md:left-10 md:text-7xl">{c.story[i]}</p>
+      <li class:list={["reveal flex flex-col", i === 0 ? "sm:col-span-2 md:col-span-6 md:row-span-2" : "md:col-span-6"]}>
+        <div class:list={["relative overflow-hidden rounded-4xl", i === 0 ? "aspect-[4/3] md:aspect-auto md:grow" : "aspect-[4/3] md:aspect-[16/10]"]}>
+          <Picture src={img.src} alt={img.alt[locale]} formats={["avif", "webp"]} widths={[480, 768, 1240]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
         </div>
-      </div>
-    ))}
-  </div>
-</section>
-
-<!-- 5. PACKAGES: dark, big prices from src/data/menu.ts, link to all -->
-<section id="packages" class="bg-foreground py-24 text-background md:py-40">
-  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between">
-    <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.packages.title}</h2>
-    <a href={pagePath(locale, "packages")} class="group inline-flex min-h-11 items-center gap-2 text-lg underline-offset-8 hover:underline">{c.packages.all}<HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.6} className="transition-transform duration-500 group-hover:translate-x-1" /></a>
-  </div>
-  <ul class="no-scrollbar mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 after:w-1 after:shrink-0 md:mx-auto md:grid md:max-w-7xl md:grid-cols-4 md:overflow-visible md:after:hidden">
-    {featured.map((s, i) => (
-      <li class="reveal w-[78vw] shrink-0 snap-start sm:w-[46vw] md:w-auto">
-        <a href={whatsappLink(c.wa.set(s.name))} data-cta="package" data-set={s.id} class="group flex h-full flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5 transition-[transform,background-color,border-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 hover:border-background/40 hover:bg-background/10">
-          <div class="overflow-hidden">
-            <Picture src={setImages[i % setImages.length].src} alt={setImages[i % setImages.length].alt[locale]} formats={["avif", "webp"]} widths={[360, 640]} sizes="(min-width: 768px) 300px, 78vw" class="aspect-[4/5] w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105" />
-          </div>
-          <div class="mt-auto p-6">
-            <p class="text-lg font-medium">{s.name}</p>
-            <p class="mt-3 text-3xl font-semibold tracking-tight">{formatIdr(s.priceIdr)}</p>
-            <p class="mt-1 text-sm opacity-60">{c.packages.tax}</p>
-          </div>
-        </a>
+        <p class="mt-4 text-xl font-medium tracking-tight md:text-2xl">{c.story[i]}</p>
       </li>
     ))}
   </ul>
 </section>
 
+<!-- 5. PACKAGES: dark, big prices from src/data/menu.ts, link to all -->
+<section id="packages" class="bg-foreground py-24 text-background md:py-40">
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between">
+    <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.packages.title}</h2>
+    <CtaButton full href={pagePath(locale, "packages")} label={c.packages.all} variant="light" cta="packages-all" large />
+  </div>
+  <!-- All ten sets, grouped like the packages page: one tall card per group, one price row per set. -->
+  <ul class="mx-auto mt-14 grid max-w-7xl gap-4 px-5 md:grid-cols-3">
+    {packGroups.map((g) => (
+      <li class="reveal flex flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5">
+        <div class="relative aspect-[16/9] overflow-hidden md:aspect-[4/3]">
+          <Picture src={g.img.src} alt={g.img.alt[locale]} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+          <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{g.title[locale]}</h3>
+        </div>
+        <ul class="grid divide-y divide-background/15 px-4 pb-5 pt-3">
+          {g.sets.map((s) => (
+            <li>
+              <a href={whatsappLink(c.wa.set(s.name))} data-cta="package" data-set={s.id} class="group flex min-h-16 items-center justify-between gap-4 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-background/10">
+                <span class="min-w-0 text-base font-medium">{s.name}</span>
+                <span class="shrink-0 text-right text-lg font-semibold tracking-tight"><span class="whitespace-nowrap">{formatIdr(s.priceIdr)}</span>{s.basis && <span class="ml-1 whitespace-nowrap text-base font-normal opacity-60">{s.basis[locale]}</span>}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 5b. MENU HIGHLIGHTS: a few dishes per section; full detail lives on the menu page -->
+<section id="menu" class="mx-auto max-w-7xl px-5 py-24 md:py-40">
+  <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.h.menuTitle}</h2>
+    <CtaButton full href={pagePath(locale, "menu")} label={c.h.menuAll} variant="dark" cta="menu-all" large />
+  </div>
+  <!-- Tabs: one panel per menu section, each with a button to the full detail on the menu page -->
+  <div id="mh" class="mt-12">
+    <div role="tablist" aria-label={c.h.menuTitle} class="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
+      {menuPicks.map((p, i) => (
+        <button type="button" role="tab" id={"mh-tab-" + p.section} aria-controls={"mh-" + p.section} aria-selected={i === 0 ? "true" : "false"} data-tab={p.section} class="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border px-5 text-base transition-[background-color,color] duration-300 hover:bg-muted aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-background">
+          <HugeiconsIcon icon={p.icon} size={20} strokeWidth={1.6} />{p.title}
+        </button>
+      ))}
+    </div>
+    {menuPicks.map((p, i) => (
+      <div role="tabpanel" id={"mh-" + p.section} aria-labelledby={"mh-tab-" + p.section} hidden={i !== 0} data-panel={p.section} class="mt-8">
+        <div class="rounded-[2rem] bg-foreground p-6 text-background md:p-10">
+        {p.note && <p class="mb-6 max-w-3xl opacity-75">{p.note}</p>}
+        <ul class="grid gap-x-12 md:grid-cols-2">
+          {p.rows.map((it) => (
+            <li class="flex items-baseline justify-between gap-4 border-b border-background/20 py-4">
+              <div class="min-w-0"><p class="text-lg font-medium tracking-tight">{it.name}</p>{it.desc && <p class="mt-0.5 text-base opacity-75">{it.desc[locale]}</p>}</div>
+              <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(it.priceIdr)}{it.unit && <span class="text-base font-normal opacity-65">/{it.unit}</span>}</span>
+            </li>
+          ))}
+        </ul>
+        </div>
+        <div class="mt-8"><CtaButton full href={pagePath(locale, "menu") + "#" + p.section} label={`${c.h.menuDetail}: ${p.title}`} variant="light" class="border" cta="menu-detail" large /></div>
+      </div>
+    ))}
+  </div>
+</section>
+
 <!-- 6. TESTIMONIALS: verbatim guest words, with source and translation -->
 <section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
-  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
     <h2 class="reveal text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.h.revTitle}</h2>
-    <a href={site.mapsUrl} target="_blank" rel="noopener" class="group inline-flex min-h-11 items-center gap-2 text-lg underline-offset-8 hover:underline">{c.h.revAll}<HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={1.6} className="transition-transform duration-500 group-hover:translate-x-1" /></a>
+    <CtaButton full href={site.mapsUrl} label={c.h.revAll} variant="dark" cta="reviews-all" large external />
   </div>
   <ul class="mt-12 grid gap-4 md:grid-cols-6">
-    {visibleReviews.map((r, i) => {
+    {homeReviews.map((r, i) => {
       const v = localizeReview(r, locale)
       return (
       <li class:list={["reveal", i < 2 ? "md:col-span-3" : "md:col-span-2", bezel]}>
         <figure class={`${core} flex h-full flex-col p-7 md:p-9`}>
           <blockquote lang={r.lang} class:list={["text-balance font-medium leading-snug tracking-tight", i < 2 ? "text-2xl md:text-3xl" : "text-xl"]}>“{v.text}”</blockquote>
-          {v.original && <p lang={v.original.lang} class="mt-4 text-sm text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
-          <figcaption class="mt-auto pt-8 text-sm text-muted-foreground">
+          {v.original && <p lang={v.original.lang} class="mt-4 text-base text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
+          <figcaption class="mt-auto pt-8 text-base text-muted-foreground">
             {r.source[locale]}
-            {!r.permission && <span class="mt-1 block text-xs">[{c.h.revDraft}]</span>}
+            {!r.permission && <span class="mt-1 block text-sm">[{c.h.revDraft}]</span>}
           </figcaption>
         </figure>
       </li>
@@ -140,7 +184,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 <!-- 7. WHY US: the owner's five points (docs/reference/client-content.md) -->
 <section class="border-y bg-muted/40">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:gap-8 md:py-36">
-    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:col-span-2">{c.h.whyTitle}</h2>
+    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:sticky md:top-32 md:col-span-2 md:self-start">{c.h.whyTitle}</h2>
     <ul class="grid gap-7 md:col-span-3">
       {c.h.why.map((item, i) => (
         <li class="reveal flex items-center gap-5 border-b pb-7 last:border-0">
@@ -166,7 +210,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     ))}
   </ol>
   <p class="reveal mt-8 text-muted-foreground">{c.h.season}</p>
-  <div class="reveal mt-8"><CtaButton full href={pagePath(locale, "reserve")} label={c.nav.book} variant="dark" cta="how-to-book" /></div>
+  <div class="reveal mt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="how-to-book" external large /></div>
 </section>
 
 <!-- 9. SHOW: dark band, copy on the left, two aligned phone videos on the right (status ok only in production) -->
@@ -175,7 +219,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <div class="md:col-span-5">
       <h2 class="reveal text-balance text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[.95] tracking-tighter">{c.h.showTitle}</h2>
       <p class="reveal mt-6 max-w-sm text-lg opacity-70 md:text-xl">{c.h.showSub}</p>
-      <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="light" cta="show" /></div>
+      <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="light" cta="show" large /></div>
     </div>
     <div class="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 after:w-1 after:shrink-0 md:col-span-7 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:after:hidden">
       {show.map((v) => (
@@ -192,7 +236,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 <!-- 10. FAQ: confirmed facts only -->
 <section class="bg-muted/40">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
-    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:col-span-2">{c.h.faqTitle}</h2>
+    <h2 class="reveal text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[.95] tracking-tighter md:sticky md:top-32 md:col-span-2 md:self-start">{c.h.faqTitle}</h2>
     <div class="md:col-span-3">
       {c.h.faq.map(([q, a]) => (
         <details class="group border-b py-6 first:border-t">
@@ -209,9 +253,9 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 
 <!-- 11. GROUPS: the main market -->
 <section class="mx-auto max-w-7xl px-5 py-24 md:py-40">
-  <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
     <h2 class="reveal max-w-3xl text-balance text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-[.95] tracking-tighter">{c.group.title}</h2>
-    <CtaButton full href={pagePath(locale, "group")} label={c.nav.group} variant="dark" cta="group" />
+    <CtaButton full href={pagePath(locale, "group")} label={c.nav.group} variant="dark" cta="group" large />
   </div>
   <MomentLinks locale={locale} class="reveal mt-10" />
 </section>
@@ -221,6 +265,16 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   <Picture src={images.hero.src} alt="" formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
   <div class="mx-auto max-w-7xl px-5 py-32 text-center md:py-56">
     <h2 class="reveal mx-auto max-w-4xl text-balance text-[clamp(2.6rem,9vw,8rem)] font-semibold leading-[.95] tracking-tighter">{c.final.title}</h2>
-    <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" /></div>
+    <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" large /></div>
   </div>
 </section>
+
+<script>
+  // Menu highlight tabs (plain DOM, no framework).
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("#mh [data-tab]")]
+  const panels = [...document.querySelectorAll<HTMLElement>("#mh [data-panel]")]
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    tabs.forEach((x) => x.setAttribute("aria-selected", String(x === tab)))
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== tab.dataset.tab })
+  }))
+</script>

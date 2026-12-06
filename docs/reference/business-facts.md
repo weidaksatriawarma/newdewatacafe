@@ -49,7 +49,7 @@ Rules: show the local format `0819-9911-7551` on Indonesian pages and the intern
 - Maps short link: https://maps.app.goo.gl/VY3VTxLD8ndKQjbY9
 - Coordinates (from the embed): **lat -8.761704, lng 115.169840**
 - Google feature ID: `0x2dd2450030ecb33d:0x54c06969529a564b` (not the `ChIJ` place ID; get that from the Places API or GBP if schema or reviews need it)
-- Payments accepted (**confirmed by owner image 2026-12-05**): QRIS, BNI, BRI, JCB, Visa, Mastercard. Cash, bank transfer and deposit rules for groups [TBD]
+- Payments accepted (**confirmed by owner image 2026-12-05**): QRIS, Mandiri, BRI, JCB, Visa, Mastercard. Cash, bank transfer and deposit rules for groups [TBD]
 
 **What the site is:** the official marketing and reservation-lead site. It exists to turn searchers ("jimbaran seafood dinner", "paket makan malam jimbaran") into WhatsApp reservations.
 
@@ -124,3 +124,21 @@ Provided by the owner 2026-12-05. Use as an Astro component with lazy loading an
 ## E. Hours (confirmed)
 
 **Daily 10:00 to 23:00** (owner, 2026-12-05). Use in the footer, `/maps`, JSON-LD `openingHoursSpecification` (all 7 days) and the GBP. Note: dinner and sunset arrival guidance (before 17:30) is separate from opening hours.
+
+## F. Place & facilities (confirmed by the owner in chat, 2026-12-06)
+
+- Capacity: up to **800 guests**.
+- Parking: **20 large buses** (owner corrected from 2, 2026-12-06), **100+ cars**.
+- Toilets: **11**. Prayer room (musala): **yes**.
+- **Halal** (owner statement; ask whether there is a certificate before writing "certified").
+- Alcohol: **yes** (bar; beer, wine, cocktails are on the menu).
+- Wi-Fi: **yes**.
+- Seating: **room near the beach and outdoor on the beach**; **group areas both outdoors and indoors**.
+- Entertainment: **Balinese dance every day**.
+- Baby chairs: **yes**. Pets: **allowed**.
+- Accessibility: owner wrote "tanggal only aksebilitas", read as "tangga only" (stairs only). **Not published**; never claim wheelchair access. Confirm the wording.
+- Shown on the About page via `src/data/facilities.ts`. Still [TBD]: dance time and any fee, deposit and cancellation for groups, rain plan.
+- **Reservation terms (owner, 2026-12-06):** **50% down payment**; cancellation and rescheduling at least **1 day before** (H-1), handled **by WhatsApp**.
+- **Delivery (owner, 2026-12-06):** delivery zones are available; ordering via WhatsApp with **Gojek or an online driver**; **delivery fee depends on the area**. Zone list and fee amounts are [TBD]. Shown in `src/data/facilities.ts` (`policies`).
+- **Added by the owner, 2026-12-06:** Balinese dance **every day at 19:00 WITA**; kitchen closes at **23:00**; outside **cake and light snacks allowed**, **outside drinks are charged** (amount [TBD]); **birthday decoration by WhatsApp**; accessibility confirmed as **stairs only** (shown as "Stairs only"; never claim wheelchair access).
+- **Opened in 2010** (owner, 2026-12-06). Shown on the About page as "Sejak 2010". Other history (who founded it, any move or rename) is still [TBD].

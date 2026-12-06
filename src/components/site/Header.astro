@@ -1,20 +1,25 @@
 ---
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Menu02Icon, Cancel01Icon, ArrowDown01Icon, InformationCircleIcon, Location01Icon, Call02Icon, Shield01Icon, HelpCircleIcon, Tick02Icon, Sun03Icon, Moon02Icon, ComputerDesk01Icon, Restaurant01Icon } from "@hugeicons/core-free-icons"
+import { Menu02Icon, Cancel01Icon, ArrowDown01Icon, InformationCircleIcon, Location01Icon, Call02Icon, Shield01Icon, HelpCircleIcon, Tick02Icon, Sun03Icon, Moon02Icon, ComputerDesk01Icon, Restaurant01Icon, Package01Icon, UserMultiple02Icon, FishFoodIcon, Dish01Icon, DrinkIcon, BeerIcon, IceCream01Icon } from "@hugeicons/core-free-icons"
 import logo from "@/assets/brand/brand-logo-new-dewata-cafe-300px.jpg"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
+import { menuSections, setGroups } from "@/data/menu"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
 const langs: { l: Locale; name: string }[] = [{ l: "id", name: "Bahasa Indonesia" }, { l: "en", name: "English" }]
 
-// Five top-level items: four links + one "Info" dropdown.
-const main: [Slug, string][] = [["packages", c.nav.packages], ["group", c.nav.group], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews]]
+// Top level: Paket, Menu (dropdown), then three links, then the "Info" dropdown.
+const rest: [Slug, string][] = [["group", c.nav.group], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews]]
+const main = rest
+const sectionIcons: Record<string, typeof Restaurant01Icon> = { seafood: FishFoodIcon, food: Dish01Icon, drinks: DrinkIcon, cocktails: BeerIcon, dessert: IceCream01Icon }
+const groupIcons: Record<string, typeof Package01Icon> = { favorit: FishFoodIcon, menu: Dish01Icon, special: UserMultiple02Icon }
+const packLinks = [{ href: pagePath(locale, "packages"), label: c.packages.all, icon: Package01Icon }, ...setGroups.map((g) => ({ href: pagePath(locale, "packages") + "#g-" + g.id, label: g.title[locale], icon: groupIcons[g.id] ?? Package01Icon }))]
+const menuLinks = [{ href: pagePath(locale, "menu"), label: c.nav.menuAll, icon: Restaurant01Icon }, ...menuSections.map((x) => ({ href: pagePath(locale, "menu") + "#" + x.id, label: x.title[locale], icon: sectionIcons[x.id] ?? Restaurant01Icon }))]
 const info = [
-  { href: pagePath(locale, "menu"), slug: "menu", label: c.nav.menu, desc: c.nav.infoDesc.menu, icon: Restaurant01Icon },
   { href: pagePath(locale, "faq"), slug: "faq", label: c.nav.faqLabel, desc: c.nav.infoDesc.faq, icon: HelpCircleIcon },
   { href: pagePath(locale, "about"), slug: "about", label: c.nav.about, desc: c.nav.infoDesc.about, icon: InformationCircleIcon },
   { href: pagePath(locale, "map"), slug: "map", label: c.nav.mapFull, desc: c.nav.infoDesc.map, icon: Location01Icon },
@@ -22,6 +27,7 @@ const info = [
   { href: pagePath(locale, "privacy"), slug: "privacy", label: c.nav.privacy, desc: c.nav.infoDesc.privacy, icon: Shield01Icon },
 ]
 const themes = [["light", c.nav.theme.light, Sun03Icon], ["dark", c.nav.theme.dark, Moon02Icon], ["system", c.nav.theme.system, ComputerDesk01Icon]] as const
+const dropdowns = [{ label: c.nav.packages, links: packLinks, current: slug === "packages" }, { label: c.nav.menu, links: menuLinks, current: slug === "menu" }]
 const infoActive = info.some((i) => i.slug && i.slug === slug)
 const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
 ---
@@ -35,7 +41,28 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
-      {main.map(([s, label]) => <a href={pagePath(locale, s)} aria-current={s === slug ? "page" : undefined} class={link}>{label}</a>)}
+      {dropdowns.map((d) => (
+      <div class="relative" data-dd>
+        <button type="button" data-dd-btn aria-expanded="false" aria-current={d.current ? "page" : undefined} class={`${link} inline-flex items-center gap-1.5`}>
+          {d.label}
+          <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.8} className="transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] [[aria-expanded=true]_&]:rotate-180" />
+        </button>
+        <div data-dd-panel hidden class="absolute left-0 top-full z-50 mt-2 w-64 rounded-[1.5rem] border bg-background p-2 shadow-[0_24px_60px_-24px_rgb(0_0_0/.35)]">
+          <ul class="grid">
+            {d.links.map((m) => (
+              <li>
+                <a href={m.href} class="group flex min-h-12 items-center gap-3 rounded-2xl px-3 text-sm font-medium transition-colors duration-300 hover:bg-muted">
+                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-muted transition-colors duration-300 group-hover:bg-foreground group-hover:text-background"><HugeiconsIcon icon={m.icon} size={18} strokeWidth={1.7} /></span>
+                  {m.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      ))}
+
+      {rest.map(([s, label]) => <a href={pagePath(locale, s)} aria-current={s === slug ? "page" : undefined} class={link}>{label}</a>)}
 
       <!-- Not "relative": the panel anchors to the sticky header so it is centred under the whole bar (mega panel). -->
       <div data-dd>
@@ -45,7 +72,7 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.8} className="transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] [[aria-expanded=true]_&]:rotate-180" />
         </button>
         <div data-dd-panel hidden class="absolute inset-x-0 top-full z-50 mx-auto mt-2 grid w-[min(52rem,calc(100%-2.5rem))] grid-cols-[1fr_16rem] gap-3 rounded-[1.75rem] border bg-background p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/.35)]">
-          <ul class="grid grid-cols-2 grid-rows-3 gap-1">
+          <ul class="grid grid-cols-2 gap-1 [&>li:last-child:nth-child(odd)]:col-span-2">
             {info.map((i) => (
               <li class="flex">
                 <a href={i.href} aria-current={i.slug && i.slug === slug ? "page" : undefined} class="group flex w-full items-center gap-3 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-muted aria-[current=page]:bg-muted">
@@ -119,9 +146,26 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
   <div id="menu-panel" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-background md:hidden">
     <nav class="flex-1 overflow-y-auto overscroll-contain" aria-label="Mobile">
       <div class="mx-auto flex max-w-7xl flex-col px-5 pb-6 pt-1">
-        {main.map(([s, label], i) => (
-          <a href={pagePath(locale, s)} style={`--d:${i * 50}ms`} aria-current={s === slug ? "page" : undefined} class="menu-link flex min-h-14 items-center border-b text-[1.75rem] font-semibold tracking-tighter transition-opacity active:opacity-60 aria-[current=page]:text-muted-foreground">{label}</a>
+        {dropdowns.map((d, di) => (
+          <>
+            <p class:list={["text-sm font-medium text-muted-foreground", di === 0 ? "mt-3" : "mt-6"]}>{d.label}</p>
+            <ul class="menu-link mt-1 grid" style={`--d:${di * 50}ms`}>
+              {d.links.map((m) => (
+                <li>
+                  <a href={m.href} class="flex min-h-14 items-center gap-4 rounded-2xl px-2 text-lg font-medium transition-colors active:bg-muted">
+                    <span class="grid size-10 shrink-0 place-items-center rounded-full border"><HugeiconsIcon icon={m.icon} size={20} strokeWidth={1.6} /></span>
+                    {m.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
         ))}
+        <div class="mt-6 flex flex-col">
+          {main.map(([s, label], i) => (
+            <a href={pagePath(locale, s)} style={`--d:${i * 50}ms`} aria-current={s === slug ? "page" : undefined} class="menu-link flex min-h-14 items-center border-b text-[1.75rem] font-semibold tracking-tighter transition-opacity active:opacity-60 aria-[current=page]:text-muted-foreground">{label}</a>
+          ))}
+        </div>
         <p class="mt-6 text-sm font-medium text-muted-foreground">{c.nav.info}</p>
         <ul class="mt-2 grid">
           {info.map((i, n) => (

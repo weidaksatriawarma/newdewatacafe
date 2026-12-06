@@ -1,22 +1,31 @@
 ---
 import { Picture, getImage } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Cancel01Icon, ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { Cancel01Icon, ArrowLeft01Icon, ArrowRight01Icon, PlayIcon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
 import { t, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { images } from "@/data/gallery"
+import { images, videos } from "@/data/gallery"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-// No-face photos only until guest consent is confirmed (docs/reference/image-inventory.md).
-// cat: 1 sunset & beach, 2 food, 3 for two (index into c.gl.cats)
-const list = [
-  { img: images.sunsetTables, cat: 1 }, { img: images.platterA, cat: 2 }, { img: images.aisle, cat: 1 },
-  { img: images.romantic, cat: 3 }, { img: images.platterB, cat: 2 }, { img: images.hero, cat: 1 },
-  { img: images.setSpread, cat: 2 }, { img: images.manyDishes, cat: 2 },
+// cat: 1 sunset & beach, 2 food, 3 for two, 4 groups, 5 video (index into c.gl.cats). Photos with guests are included on the owner's request (2026-12-06); confirm guest consent before launch.
+const I = images
+const order: (keyof typeof I | `v:${number}`)[] = [
+  "sunsetTables", "platterA", "heroGroup", "v:3", "crabOrange", "aisle", "romantic", "heroLights", "platterB", "v:0", "hero", "lobsterDisplay",
+  "heroCouple", "setSpread", "flagDusk", "groupHeart1", "prawnsChicken", "pinkSea", "v:2", "manyDishes", "redBows", "platterC", "groupCorp1", "heartSign",
+  "heroSpread", "swing", "heroServing", "groupFamily1", "heroFish", "soupSpread", "overcastDusk", "v:1", "heroLobster", "groupTable12", "heroUmbrellas", "heroCrab",
+  "groupFive", "heroTable23", "groupHeart2", "heroBlackPepper", "groupSix", "heroClams", "groupFamily2", "heroPlates", "groupCorp2", "crabBlackPepper", "groupCoconut", "heroTray",
+  "groupLong", "groupIndoor1", "groupIndoor2",
 ]
-const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getImage({ src: s.img.src, width: 1600, format: "webp" })).src })))
+const foodKeys = new Set(["platterA", "platterB", "platterC", "setSpread", "manyDishes", "crabOrange", "prawnsChicken", "lobsterDisplay", "soupSpread", "heroSpread", "heroFish", "heroLobster", "heroClams", "heroBlackPepper", "heroCrab", "heroTable23", "heroPlates", "heroTray", "heroServing", "crabBlackPepper"])
+const list = order.map((k) => {
+  if (k.startsWith("v:")) { const v = videos[Number(k.slice(2))]; return { video: v, img: undefined, cat: 5 } }
+  const key = k as keyof typeof I
+  const cat = key === "romantic" ? 3 : key.startsWith("group") ? 4 : foodKeys.has(key) ? 2 : 1
+  return { video: undefined, img: I[key], cat }
+})
+const shots = await Promise.all(list.map(async (s) => ({ ...s, full: s.img ? (await getImage({ src: s.img.src, width: 1600, format: "webp" })).src : "" })))
 ---
 
 <PageHero title={c.gl.title} sub={c.gl.sub} />
@@ -29,13 +38,20 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getI
   </div>
 
   <ul id="grid" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
-    {shots.map((s, i) => (
+    {shots.map((s, i) => {
+      const alt = (s.img ?? s.video!).alt[locale]
+      return (
       <li data-cat={s.cat} class="mb-4 break-inside-avoid">
-        <button type="button" data-open={i} data-full={s.full} data-alt={s.img.alt[locale]} aria-label={`${c.gl.open}: ${s.img.alt[locale]}`} class="group block w-full overflow-hidden rounded-3xl bg-muted outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-          <Picture src={s.img.src} alt={s.img.alt[locale]} formats={["avif", "webp"]} widths={[360, 640, 1024]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" loading={i < 3 ? "eager" : "lazy"} class="h-auto w-full transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]" />
+        <button type="button" data-open={i} data-full={s.full} data-video={s.video?.src} data-alt={alt} aria-label={`${s.video ? c.gl.play : c.gl.open}: ${alt}`} class="group relative block w-full overflow-hidden rounded-3xl bg-muted outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          {s.img
+            ? <Picture src={s.img.src} alt={alt} formats={["avif", "webp"]} widths={[360, 640, 1024]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 45vw, 100vw" loading={i < 3 ? "eager" : "lazy"} class="h-auto w-full transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]" />
+            : <>
+                <img src={s.video!.poster} alt={alt} loading="lazy" decoding="async" class="h-auto w-full transition-transform duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]" />
+                <span class="absolute inset-0 grid place-items-center bg-black/20"><span class="grid size-16 place-items-center rounded-full bg-white/90 text-black"><HugeiconsIcon icon={PlayIcon} size={26} strokeWidth={1.8} /></span></span>
+              </>}
         </button>
       </li>
-    ))}
+    )})}
   </ul>
 
   <div class="mt-14"><CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="gallery" /></div>
@@ -44,6 +60,7 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getI
 <dialog id="lb" aria-label="Gallery" class="m-0 size-full max-h-none max-w-none bg-black/95 p-0 text-white backdrop:bg-black">
   <div class="relative grid size-full place-items-center p-4 md:p-12">
     <img id="lb-img" alt="" class="max-h-full max-w-full rounded-2xl object-contain" />
+    <video id="lb-video" controls playsinline preload="none" hidden class="max-h-full max-w-full rounded-2xl"></video>
     <button type="button" id="lb-close" aria-label={c.gl.close} class="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25"><HugeiconsIcon icon={Cancel01Icon} size={22} strokeWidth={1.8} /></button>
     <button type="button" id="lb-prev" aria-label={c.gl.prev} class="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 md:left-6"><HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={1.8} /></button>
     <button type="button" id="lb-next" aria-label={c.gl.next} class="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 md:right-6"><HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={1.8} /></button>
@@ -61,12 +78,17 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getI
 
   const dlg = document.getElementById("lb") as HTMLDialogElement
   const img = document.getElementById("lb-img") as HTMLImageElement
+  const vid = document.getElementById("lb-video") as HTMLVideoElement
   let visible: HTMLButtonElement[] = []
   let cur = 0
   const show = (n: number) => {
     cur = (n + visible.length) % visible.length
-    img.src = visible[cur].dataset.full ?? ""
-    img.alt = visible[cur].dataset.alt ?? ""
+    const v = visible[cur].dataset.video
+    vid.pause()
+    vid.hidden = !v
+    img.hidden = !!v
+    if (v) { vid.src = v; vid.setAttribute("aria-label", visible[cur].dataset.alt ?? ""); void vid.play().catch(() => {}) }
+    else { vid.removeAttribute("src"); img.src = visible[cur].dataset.full ?? ""; img.alt = visible[cur].dataset.alt ?? "" }
   }
   document.querySelectorAll<HTMLButtonElement>("[data-open]").forEach((b) => b.addEventListener("click", () => {
     visible = [...document.querySelectorAll<HTMLButtonElement>("#grid li:not([hidden]) [data-open]")]
@@ -77,5 +99,6 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: (await getI
   document.getElementById("lb-prev")?.addEventListener("click", () => show(cur - 1))
   document.getElementById("lb-next")?.addEventListener("click", () => show(cur + 1))
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close() })
+  dlg.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src") })
   dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1) })
 </script>
