@@ -39,7 +39,11 @@ export default function BookingForm({ locale, sets }: Props) {
   const [notes, setNotes] = useState("")
   const [touched, setTouched] = useState(false)
 
-  const today = useMemo(() => new Date().toISOString().slice(0, 10), [])
+  // Local date (not UTC) so "today" is correct in Bali.
+  const today = useMemo(() => {
+    const d = new Date()
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  }, [])
   const message = useMemo(() => buildMessage(locale, ref || "NDC-…", { type, date, time, guests, pack, name, notes }), [locale, ref, type, date, time, guests, pack, name, notes])
   const valid = name.trim().length > 0 && date.length > 0
 
@@ -63,7 +67,7 @@ export default function BookingForm({ locale, sets }: Props) {
       <fieldset className="grid"><Label asChild><legend className="mb-3">{c.type}</legend></Label><Chips label={c.type} options={c.types} value={type} onChange={setType} /></fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-12" required /></div>
+        <div className="grid gap-3"><Label htmlFor="date">{c.date}</Label><Input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} onClick={(e) => { try { e.currentTarget.showPicker() } catch { /* picker unsupported or already open */ } }} className="h-12" required /></div>
         <div className="grid gap-3">
           <Label htmlFor="guests">{c.guests}</Label>
           <div className="flex h-12 items-center justify-between rounded-full border px-2">

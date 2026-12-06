@@ -64,7 +64,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 <section class="mx-auto max-w-7xl px-5 py-20 md:py-32">
   <div class="grid gap-12 border-t pt-12 md:grid-cols-12 md:items-end md:gap-8 md:pt-16">
     <p class="text-balance text-[clamp(2.25rem,6.2vw,5.75rem)] font-semibold leading-[1] tracking-tighter md:col-span-8" aria-label={c.arrive.title}>
-      {words.map((word, i) => <span class="w inline-block pr-[.25em]" style={`--i:${i}`} aria-hidden="true">{word}</span>)}
+      {words.map((word, i) => <Fragment><span class="w inline-block" style={`--i:${i}`} aria-hidden="true">{word}</span>{i < words.length - 1 ? " " : ""}</Fragment>)}
     </p>
     <div class="reveal flex flex-col items-start gap-6 md:col-span-4 md:pb-2">
       <p class="max-w-xs text-lg text-muted-foreground">{c.arrive.note}</p>
