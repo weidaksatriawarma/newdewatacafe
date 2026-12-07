@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (night, keyword gaps)
+
+Titles and descriptions: `/en/romantic/` now carries "Bali" ("bali candle light dinner", India market), `/romantic/` carries "dinner romantis", `/fr/` title carries "restaurant". *Why:* gaps found when checking built pages against the Keyword Planner notes. Check in Search Console after 4 weeks.
+
 ## 2026-12-08 (night, link page photos)
 
 `/links/` photo is now a slideshow of 13 newer photos (Menu slideshow and Home hero): changes every 4 s, swipe, arrows, dots. Older food shots removed from this page. *Why:* Weida asked for brighter, newer photos. Open: consent for photos with recognisable guests.

@@ -357,7 +357,7 @@ export const ui: LocaleUI = {
  },
  "seo": {
   "": {
-   "title": "Jimbaran : dîner de fruits de mer au coucher du soleil | New Dewata Cafe",
+   "title": "Restaurant à Jimbaran : fruits de mer au coucher du soleil | New Dewata Cafe",
    "description": "Restaurant de fruits de mer à Jimbaran, Bali : grillades au coucher du soleil sur la plage de Kedonganan. 10:00–23:00. Réservation sur WhatsApp."
   },
   "packages": {
