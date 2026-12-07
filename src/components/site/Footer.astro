@@ -70,7 +70,7 @@ const socials = [
         <h2 class="text-sm font-medium">{c.h.payTitle}</h2>
         <ul class="mt-4 flex flex-wrap gap-2">
           {site.payments.map((p) => payLogos[p]
-            ? <li class="grid h-12 min-w-16 place-items-center rounded-xl border bg-white px-3"><img src={payLogos[p].src} alt={p} height="28" class="h-7 w-auto max-w-24" loading="lazy" decoding="async" /></li>
+            ? <li class="grid h-12 min-w-16 place-items-center rounded-xl border bg-white px-3"><img src={payLogos[p].src} alt={p} width={Math.round((28 * payLogos[p].width) / payLogos[p].height)} height="28" class="h-7 w-auto max-w-24" loading="lazy" decoding="async" /></li>
             : <li class="rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground">{p}</li>)}
         </ul>
       </div>

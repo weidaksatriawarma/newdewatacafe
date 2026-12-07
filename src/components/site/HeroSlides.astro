@@ -24,7 +24,7 @@ const c = t[locale]
 <button type="button" data-hero-next aria-label={c.hero.next} class="absolute right-4 top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/30 text-white transition-colors hover:bg-black/50 md:grid"><HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={1.8} /></button>
 <div class="absolute inset-x-0 bottom-3 z-10 flex justify-center">
   {slides.map((_, i) => (
-    <button type="button" data-hero-dot={i} aria-label={`${c.hero.photo} ${i + 1} / ${slides.length}`} aria-current={i === 0 ? "true" : undefined} class="group grid h-11 w-5 place-items-center md:w-8"><span class="size-2 rounded-full bg-white/45 transition-colors group-aria-[current=true]:bg-white"></span></button>
+    <button type="button" data-hero-dot={i} aria-label={`${c.hero.photo} ${i + 1} / ${slides.length}`} aria-current={i === 0 ? "true" : undefined} class="group grid h-11 w-6 place-items-center md:w-8"><span class="size-2 rounded-full bg-white/45 transition-colors group-aria-[current=true]:bg-white"></span></button>
   ))}
 </div>
 

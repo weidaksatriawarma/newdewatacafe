@@ -6,6 +6,14 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (night): Bing, AI search, favicon, speed check
+
+**Done:** deployed `03adf96` (`/links/`, Bing tag, IndexNow, longer descriptions) and `7bdbf09` (logo favicon, image alt text). Bing Webmaster Tools set up for `dewatacafe.com`; Cloudflare Crawler Hints on; PageSpeed mobile 99/93/100/100, then contrast, tap-target and logo-size fixes (deployed). Details in `BING_AI_SEARCH.md`.
+
+**Found:** Bing's stored record had a DNS failure, its live test says the home page can be indexed; 0 AI citations; Edge is not signed in to Cloudflare (Brave is).
+
+**Decisions:** no Microsoft Clarity for now; Crawler Hints terms accepted by Weida.
+
 ## 2026-12-08 (evening): deploy, Search Console, link page
 
 **Done:** deployed `6c19f8a` (verified live). Search Console: sitemap resubmitted (was "Couldn't fetch" since 5 Dec, now Success), indexing requested for `/` and `/en/`; 0 pages indexed at that moment. Built `/links/` in 8 languages (WhatsApp first, pages, social accounts), footer link, tagged bio addresses (`ANALYTICS.md` §8). Link page not yet deployed. GA4 property `dewatacafe.com`: `generate_lead` key event, retention 14 months, signals off.

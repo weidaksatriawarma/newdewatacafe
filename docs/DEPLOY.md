@@ -36,3 +36,6 @@ After changing a variable, push any commit (or retry the build) so the site is r
 
 ## Indexing (2026-12-07)
 Build variable `PUBLIC_INDEXABLE=true` on the `main` trigger makes the site crawlable. To hide it again, delete the variable and redeploy.
+
+## After a deploy that changes content
+Run `node scripts/indexnow.mjs` once the new version is live (see `BING_AI_SEARCH.md`).
