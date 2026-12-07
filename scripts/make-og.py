@@ -4,14 +4,15 @@ Outputs: public/og/{locale}-{page}.jpg (1200x630, link previews for WhatsApp/Ins
 Only no-face photos from src/assets (see docs/reference/image-inventory.md). Black/white text over photography.
 Text below mirrors src/data/i18n.ts: update both when copy changes. Needs: pip install pillow fonttools brotli."""
 import io, os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = lambda *p: os.path.join(ROOT, "src", "assets", *p)
 FONT_SRC = os.path.join(ROOT, "node_modules", "@fontsource-variable", "inter", "files", "inter-latin-wght-normal.woff2")
-LOGO = A("brand", "brand-logo-new-dewata-cafe-300px.jpg")
+LOGO = A("brand", "logo-mark-dark.png")        # transparent, white hut: for dark photo backgrounds
+LOGO_LIGHT = A("brand", "logo-mark.png")       # for the white app icon
 
 def font(weight, size):
     f = TTFont(FONT_SRC); f.flavor = None
@@ -19,20 +20,23 @@ def font(weight, size):
     buf = io.BytesIO(); inst.save(buf); buf.seek(0)
     return ImageFont.truetype(buf, size)
 
+# Sharpest available photos, no close-up faces. (photo, vertical focus 0..1)
+H = lambda n: A("hero", f"hero-{n}.jpg")
+V = lambda n: A("venue", f"venue-{n}.jpg")
 PHOTOS = {
-    "home": A("venue", "venue-sunset-pink-sky-flag-beach.jpg"),
-    "packages": A("food", "food-grilled-seafood-platter-styled-01.jpg"),
-    "group": A("venue", "venue-sunset-dinner-tables-golden-sky.jpg"),
-    "agent": A("venue", "venue-sunset-long-table-aisle-portrait.jpg"),
-    "reserve": A("romantic", "romantic-table-neon-heart-candle-night.jpg"),
-    "faq": A("venue", "venue-sunset-pink-sky-flag-beach.jpg"),
-    "about": A("venue", "venue-sunset-dinner-tables-golden-sky.jpg"),
-    "map": A("venue", "venue-sunset-pink-sky-flag-beach.jpg"),
-    "gallery": A("food", "food-set-spread-satay-fish-red-cloth-02.jpg"),
-    "reviews": A("food", "food-grilled-seafood-platter-crab-prawn-03.jpg"),
-    "contact": A("venue", "venue-sunset-long-table-aisle-portrait.jpg"),
-    "romantic": A("romantic", "romantic-table-neon-heart-candle-night.jpg"),
-    "events": A("venue", "venue-sunset-dinner-tables-golden-sky.jpg"),
+    "home": (H("table-23-seafood-dishes"), 0.35),
+    "packages": (H("grilled-fish-plate"), 0.62),
+    "group": (H("waiter-holding-plates"), 0.5),
+    "agent": (H("waiter-grilled-fish-tray"), 0.5),
+    "reserve": (V("sunset-pink-sky-flag-beach"), 0.55),
+    "faq": (H("grilled-clams-plate"), 0.4),
+    "about": (V("sunset-pink-sky-flag-beach"), 0.55),
+    "map": (V("sunset-pink-sky-flag-beach"), 0.55),
+    "gallery": (H("grilled-lobster-plate"), 0.45),
+    "reviews": (H("signature-crab"), 0.5),
+    "contact": (H("chicken-black-pepper"), 0.6),
+    "romantic": (V("sunset-swing-beach-edited"), 0.55),
+    "events": (V("sunset-dinner-tables-golden-sky"), 0.6),
 }
 TEXT = {
  "id": {
@@ -88,26 +92,42 @@ def wrap(draw, text, fnt, maxw):
         else: lines.append(cur); cur = wd
     return lines + [cur]
 
-def logo_circle(size):
-    lg = Image.open(LOGO).convert("RGB").resize((size, size), Image.LANCZOS)
-    m = Image.new("L", (size, size), 0); ImageDraw.Draw(m).ellipse((0, 0, size - 1, size - 1), fill=255)
-    out = Image.new("RGBA", (size, size)); out.paste(lg, (0, 0), m); return out
+def shade(w, h):
+    """Black overlay: strong on the left and bottom (where the text sits), light on the rest of the photo."""
+    xs = Image.new("L", (w, 1)); ys = Image.new("L", (1, h))
+    for x in range(w): xs.putpixel((x, 0), round(150 * max(0, 1 - x / (w * 0.75)) ** 1.2))
+    for y in range(h): ys.putpixel((0, y), round(max(205 * max(0, (y / h - 0.42) / 0.58) ** 1.15, 105 * max(0, 1 - y / (h * 0.38)))))
+    a, b = xs.resize((w, h)), ys.resize((w, h))
+    base = Image.new("L", (w, h), 6)
+    from PIL import ImageChops
+    return ImageChops.lighter(ImageChops.lighter(a, b), base)
+
+def brand(im, pad, px):
+    """New logo with the name beside it."""
+    lg = Image.open(LOGO).convert("RGBA").resize((px, px), Image.LANCZOS)
+    im.paste(lg, (pad, pad - px // 10), lg)
+    d = ImageDraw.Draw(im); x = pad + px + round(px * 0.16); mid = pad - px // 10 + px // 2
+    d.text((x, mid + 2), "New Dewata Cafe", font=font(700, round(px * 0.30)), fill="white", anchor="ls")
+    d.text((x, mid + round(px * 0.09)), "Seafood Restaurant & Bar", font=font(500, round(px * 0.17)), fill=(232, 232, 232), anchor="la")
 
 def make(path_photo, title, sub, w, h, big, pad, logo_px, cta=None, focus=0.5):
     im = cover(Image.open(path_photo).convert("RGB"), w, h, focus)
-    black = Image.new("RGB", (w, h), (0, 0, 0))
-    im = Image.composite(black, im, gradient(w, h, 10, 215, int(h * 0.30)))
+    im = im.filter(ImageFilter.UnsharpMask(radius=1.4, percent=60, threshold=2))
+    im = Image.composite(Image.new("RGB", (w, h), (0, 0, 0)), im, shade(w, h))
+    brand(im, pad, logo_px)
     d = ImageDraw.Draw(im)
-    lg = logo_circle(logo_px); im.paste(lg, (pad, pad), lg)
-    d.text((pad + logo_px + 18, pad + logo_px // 2), "New Dewata Cafe", font=font(600, round(logo_px * 0.46)), fill="white", anchor="lm")
-    ft, fs = font(700, big), font(400, round(big * 0.36))
+    ft, fs = font(750, big), font(450, round(big * 0.38))
     lines = wrap(d, title, ft, w - pad * 2)
+    # balance: narrow the measure while the line count stays the same, so no word sits alone
+    maxw = w - pad * 2
+    while len(lines) > 1 and maxw > w * 0.35 and len(wrap(d, title, ft, maxw - 20)) == len(lines):
+        maxw -= 20; lines = wrap(d, title, ft, maxw)
     bh = round(big * 0.38) * 2 + 8
-    sub_h = round(big * 0.36) + 30
-    y = h - pad - (bh + round(big * 0.5) if cta else 0) - sub_h - len(lines) * round(big * 1.06)
+    sub_h = round(big * 0.38) + 28
+    y = h - pad - (bh + round(big * 0.5) if cta else 0) - sub_h - len(lines) * round(big * 1.04)
     for ln in lines:
-        d.text((pad, y), ln, font=ft, fill="white"); y += round(big * 1.06)
-    d.text((pad, y + 26), sub, font=fs, fill=(228, 228, 228))
+        d.text((pad, y), ln, font=ft, fill="white"); y += round(big * 1.04)
+    d.text((pad, y + 22), sub, font=fs, fill=(244, 244, 244))
     if cta:
         fc = font(600, round(big * 0.38)); tw = d.textlength(cta, font=fc)
         bx = pad; by = h - pad - bh
@@ -119,18 +139,20 @@ os.makedirs(os.path.join(ROOT, "public", "og"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "share-kit"), exist_ok=True)
 for loc in ("id", "en"):
     for page, (title, sub) in TEXT[loc].items():
-        im = make(PHOTOS[page], title, sub, 1200, 630, 70, 60, 56)
+        im = make(PHOTOS[page][0], title, sub, 1200, 630, 78, 60, 150, focus=PHOTOS[page][1])
         out = os.path.join(ROOT, "public", "og", f"{loc}-{page}.jpg")
-        im.save(out, "JPEG", quality=84, optimize=True, progressive=True)
+        im.save(out, "JPEG", quality=90, subsampling=0, optimize=True, progressive=True)
         print(out, os.path.getsize(out) // 1024, "KB")
 CTA = {"id": "WhatsApp 0819-9911-7551", "en": "WhatsApp +62 819 9911 7551"}
 for loc in ("id", "en"):
     for page in ("home", "packages", "group", "romantic", "events"):
         title, sub = TEXT[loc][page]
-        story = make(PHOTOS[page], title, sub, 1080, 1920, 100, 90, 76, cta=CTA[loc], focus=0.5)
+        story = make(PHOTOS[page][0], title, sub, 1080, 1920, 100, 90, 190, cta=CTA[loc])
         story.save(os.path.join(ROOT, "share-kit", f"instagram-story-{page}-{loc}.jpg"), "JPEG", quality=88, optimize=True)
-        post = make(PHOTOS[page], title, sub, 1080, 1350, 96, 72, 76, cta=CTA[loc])
+        post = make(PHOTOS[page][0], title, sub, 1080, 1350, 96, 72, 180, cta=CTA[loc])
         post.save(os.path.join(ROOT, "share-kit", f"instagram-post-{page}-{loc}.jpg"), "JPEG", quality=88, optimize=True)
-lg = Image.open(LOGO).convert("RGB").resize((180, 180), Image.LANCZOS)
-lg.save(os.path.join(ROOT, "public", "apple-touch-icon.png"), "PNG")
+icon = Image.new("RGB", (180, 180), "white")
+mark = Image.open(LOGO_LIGHT).convert("RGBA").resize((164, 164), Image.LANCZOS)
+icon.paste(mark, (8, 8), mark)
+icon.save(os.path.join(ROOT, "public", "apple-touch-icon.png"), "PNG")
 print("done")

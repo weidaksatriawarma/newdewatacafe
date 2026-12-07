@@ -164,3 +164,7 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 ## 2026-12-07. Packages page on phones
 
 - Filters are an even grid on phones and tablets; list view rows no longer overflow. Checked at 320 to 1280 px. Not committed.
+
+## 2026-12-07. New share images
+
+- Redesigned `public/og/` (26) and `share-kit/` with the new logo and sharper photos (`scripts/make-og.py`). OG links carry `?v=2` so previews refresh. Not committed.
