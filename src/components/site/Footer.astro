@@ -2,7 +2,8 @@
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
-import logo from "@/assets/brand/brand-logo-new-dewata-cafe-300px.jpg"
+import logo from "@/assets/brand/logo-full.png"
+import logoDark from "@/assets/brand/logo-full-dark.png"
 import qris from "@/assets/brand/payments/qris.svg"
 import visa from "@/assets/brand/payments/visa.svg"
 import mastercard from "@/assets/brand/payments/mastercard.svg"
@@ -31,13 +32,8 @@ const socials = [
   <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
     <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div class="max-w-xl">
-        <div class="flex items-center gap-3">
-          <Image src={logo} alt="" width={96} height={96} class="size-12 rounded-full ring-1 ring-border" />
-          <div>
-            <p class="font-semibold tracking-tight">{site.name}</p>
-            <p class="text-sm text-muted-foreground">{site.descriptor}</p>
-          </div>
-        </div>
+        <Image src={logo} alt={`${site.name}, ${site.descriptor}`} widths={[288, 576]} sizes="288px" class="h-auto w-72 dark:hidden" />
+        <Image src={logoDark} alt={`${site.name}, ${site.descriptor}`} widths={[288, 576]} sizes="288px" class="hidden h-auto w-72 dark:block" />
         <p class="mt-8 text-balance text-3xl font-semibold leading-[1] tracking-tighter md:text-6xl">{c.footer.tagline}</p>
       </div>
       <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="footer" />

@@ -12,10 +12,10 @@ const c = t[locale]
 // cat: 1 sunset & beach, 2 food, 3 for two, 4 groups, 5 video (index into c.gl.cats). Photos with guests are included on the owner's request (2026-12-06); confirm guest consent before launch.
 const I = images
 const order: (keyof typeof I | `v:${number}`)[] = [
-  "sunsetTables", "platterA", "heroGroup", "v:3", "crabOrange", "aisle", "romantic", "heroLights", "platterB", "v:0", "hero", "lobsterDisplay",
-  "heroCouple", "setSpread", "flagDusk", "groupHeart1", "prawnsChicken", "pinkSea", "v:2", "manyDishes", "redBows", "platterC", "groupCorp1", "heartSign",
-  "heroSpread", "swing", "heroServing", "groupFamily1", "heroFish", "soupSpread", "overcastDusk", "v:1", "heroLobster", "groupTable12", "heroUmbrellas", "heroCrab",
-  "groupFive", "heroTable23", "groupHeart2", "heroBlackPepper", "groupSix", "heroClams", "groupFamily2", "heroPlates", "groupCorp2", "crabBlackPepper", "groupCoconut", "heroTray",
+  "sunsetTables", "platterA", "v:4", "heroGroup", "v:3", "crabOrange", "aisle", "romantic", "v:5", "heroLights", "platterB", "v:0", "hero", "lobsterDisplay", "v:6",
+  "heroCouple", "setSpread", "flagDusk", "groupHeart1", "v:7", "prawnsChicken", "pinkSea", "v:2", "manyDishes", "redBows", "platterC", "groupCorp1", "heartSign",
+  "heroSpread", "swing", "v:8", "heroServing", "groupFamily1", "heroFish", "soupSpread", "v:9", "overcastDusk", "v:1", "heroLobster", "groupTable12", "heroUmbrellas", "heroCrab",
+  "groupFive", "heroTable23", "groupHeart2", "heroBlackPepper", "groupSix", "v:10", "heroClams", "groupFamily2", "heroPlates", "groupCorp2", "crabBlackPepper", "groupCoconut", "heroTray",
   "groupLong", "groupIndoor1", "groupIndoor2",
 ]
 const foodKeys = new Set(["platterA", "platterB", "platterC", "setSpread", "manyDishes", "crabOrange", "prawnsChicken", "lobsterDisplay", "soupSpread", "heroSpread", "heroFish", "heroLobster", "heroClams", "heroBlackPepper", "heroCrab", "heroTable23", "heroPlates", "heroTray", "heroServing", "crabBlackPepper"])

@@ -142,10 +142,17 @@ export const images = {
   groupCoconut: { src: groupCoconut, alt: { id: "Tamu makan malam dengan kelapa muda dekat hiasan hati neon", en: "A guest at dinner with young coconuts by the neon heart" } },
 } as const
 
-/** Videos shown in the gallery. Files live in public/video (compressed from the owner's clips, 2026-12-06). */
+/** Videos shown in the gallery. Files live in public/video (compressed, sound removed, from the owner's clips, 2026-12-06 and 2026-12-07). */
 export const videos = [
   { id: "grill-fish", src: "/video/reel-grill-fish.mp4", poster: "/video/reel-grill-fish.jpg", alt: { id: "Video: ikan dibakar di atas bara", en: "Video: fish grilling over the coals" } },
   { id: "group-long-table", src: "/video/reel-group-long-table.mp4", poster: "/video/reel-group-long-table.jpg", alt: { id: "Video: rombongan makan di meja panjang", en: "Video: a group dining at a long table" } },
   { id: "serving-dishes", src: "/video/reel-serving-dishes.mp4", poster: "/video/reel-serving-dishes.jpg", alt: { id: "Video: hidangan disajikan ke meja", en: "Video: dishes being served to the table" } },
   { id: "sunset-dinner", src: "/video/reel-sunset-dinner.mp4", poster: "/video/reel-sunset-dinner.jpg", alt: { id: "Video: makan malam saat sunset di pantai", en: "Video: sunset dinner on the beach" } },
+  { id: "balinese-dance", src: "/video/reel-balinese-dance.mp4", poster: "/video/reel-balinese-dance.jpg", alt: { id: "Video: tarian Bali di Dewata Cafe", en: "Video: Balinese dance at the cafe" } },
+  { id: "live-music", src: "/video/reel-live-music.mp4", poster: "/video/reel-live-music.jpg", alt: { id: "Video: musik live di meja tamu", en: "Video: live music at the tables" } },
+  { id: "beach-sunset-friends", src: "/video/reel-beach-sunset-friends.mp4", poster: "/video/reel-beach-sunset-friends.jpg", alt: { id: "Video: tamu menari di pantai saat sunset", en: "Video: guests dancing on the beach at sunset" } },
+  { id: "guests-dancing", src: "/video/reel-guests-dancing.mp4", poster: "/video/reel-guests-dancing.jpg", alt: { id: "Video: tamu berdansa di samping meja", en: "Video: guests dancing beside their table" } },
+  { id: "couple-coconuts", src: "/video/reel-couple-coconuts.mp4", poster: "/video/reel-couple-coconuts.jpg", alt: { id: "Video: tamu menikmati kelapa muda di meja pantai", en: "Video: guests enjoying young coconuts at a beach table" } },
+  { id: "sunset-table", src: "/video/reel-sunset-table.mp4", poster: "/video/reel-sunset-table.jpg", alt: { id: "Video: meja makan menghadap matahari terbenam", en: "Video: a dinner table facing the sunset" } },
+  { id: "group-event-night", src: "/video/reel-group-event-night.mp4", poster: "/video/reel-group-event-night.jpg", alt: { id: "Video: acara rombongan besar di malam hari", en: "Video: a large group event at night" } },
 ]

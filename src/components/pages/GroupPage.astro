@@ -23,7 +23,7 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
 
 <section class="mx-auto max-w-7xl px-5">
   <div class="reveal overflow-hidden rounded-4xl">
-    <Picture src={images.manyDishes.src} alt={images.manyDishes.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[16/7]" />
+    <Picture src={images.heroGroup.src} alt={images.heroGroup.alt[locale]} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover object-[50%_55%] md:aspect-[16/8]" />
   </div>
   <div class="reveal mt-8"><CtaButton full href={pagePath(locale, "reserve") + "?type=group"} label={c.gr.cta} variant="dark" cta="group-form" /></div>
 </section>

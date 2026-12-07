@@ -152,3 +152,11 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 - Home "arrive before 17:30" section: new photos (couple by the sea, lobster, table 23). Confirm consent for the people in the first one.
 - FAQ: Packages and Menu now show 5 questions each; Packages FAQ uses a two-column desktop layout. Not yet checked on screen.
+
+## 2026-12-07. New logo, 7 new videos, Group and About updates
+
+- Logo from the owner's new file: transparent light and dark versions (dark: white text and hut). Header, footer, tab icon.
+- Gallery: 7 more clips (compressed, sound removed). Held back: the celebrity visit clip and the birthday setup with a guest's name in petals, until consent is confirmed.
+- New lead photo on Group and About (identifiable guests: confirm consent). About fact cards rearranged.
+
+**Follow-up:** header controls overflow at 768 px.
