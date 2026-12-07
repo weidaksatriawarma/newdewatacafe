@@ -6,6 +6,14 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (night, link page photos)
+
+`/links/` photo is now a slideshow of 13 newer photos (Menu slideshow and Home hero): changes every 4 s, swipe, arrows, dots. Older food shots removed from this page. *Why:* Weida asked for brighter, newer photos. Open: consent for photos with recognisable guests.
+
+## 2026-12-08 (night, later): phone speed
+
+Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; accessibility 100. Trade-off: analytics starts after page load, so a visitor who leaves before that may not be counted. Numbers in `BING_AI_SEARCH.md`.
+
 ## 2026-12-08 (night): Bing, AI search, favicon, speed check
 
 **Done:** deployed `03adf96` (`/links/`, Bing tag, IndexNow, longer descriptions) and `7bdbf09` (logo favicon, image alt text). Bing Webmaster Tools set up for `dewatacafe.com`; Cloudflare Crawler Hints on; PageSpeed mobile 99/93/100/100, then contrast, tap-target and logo-size fixes (deployed). Details in `BING_AI_SEARCH.md`.

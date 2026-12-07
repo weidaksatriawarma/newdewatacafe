@@ -38,6 +38,16 @@ Bing account: the one signed in on Microsoft Edge (`warmaenergy8@gmail.com`), pr
 Performance 99 · Accessibility 93 · Best Practices 100 · SEO 100. FCP 1.1 s, LCP 2.0 s, TBT 70 ms, CLS 0.
 Then fixed: faint text in the home menu panel, narrow photo dots, payment logos without width.
 
+A later mobile run by Weida scored 75 (FCP 3.4 s, LCP 4.7 s), so the load was cut (commit `580f2b1`): slideshow photos load just before they show, 828 px photo size, CSS inlined, Google Tag Manager starts after page load or first touch.
+
+| After (2026-12-08) | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` mobile, 3 runs | 99, 99, 99 | 100 | 100 | 100 |
+| `/packages/` mobile | 98 | 100 | 100 | 100 |
+| `/menu/` mobile / desktop | 96 / 100 | 100 | 100 | 100 |
+
+Keep it that way: no extra photos on first load, no new third-party scripts before page load.
+
 ## Next, in order of likely effect
 1. **Bing Places** listing with the same name, address, phone, hours and website (owner).
 2. **Get listed where the answers come from:** claim Tripadvisor; ask the listicle sites above to include the cafe (owner).

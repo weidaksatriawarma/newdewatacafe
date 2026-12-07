@@ -4,10 +4,11 @@
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  ArrowRight01Icon, UserGroupIcon, FavouriteIcon, Calendar03Icon, ServingFoodIcon, Menu01Icon, Image01Icon, StarIcon,
+  ArrowLeft01Icon, ArrowRight01Icon, UserGroupIcon, FavouriteIcon, Calendar03Icon, ServingFoodIcon, Menu01Icon, Image01Icon, StarIcon,
   Location01Icon, Call02Icon, InstagramIcon, TiktokIcon, YoutubeIcon, Facebook01Icon, Home01Icon,
 } from "@hugeicons/core-free-icons"
-import photo from "@/assets/venue/venue-sunset-pink-sky-flag-beach.jpg"
+import { heroSlides, images } from "@/data/gallery"
+import { tr } from "@/data/tr"
 import logo from "@/assets/brand/logo-mark.png"
 import logoDark from "@/assets/brand/logo-mark-dark.png"
 import CtaButton from "@/components/site/CtaButton.astro"
@@ -42,6 +43,9 @@ const socials = [
 ] as const
 const row = "flex min-h-14 items-center gap-4 rounded-full border bg-background py-1.5 pl-2 pr-5 font-medium outline-none transition-[transform,background-color] duration-300 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]"
 const dot = "grid size-11 shrink-0 place-items-center rounded-full bg-muted"
+// The same newer photos as the Menu slideshow and the Home hero (not the older food shots). Bright table first.
+const photos = [...new Set([images.heroTable23, images.heroLobster, images.heroCrab, images.heroFish, images.heroClams, images.heroBlackPepper, images.heroSpread, images.heroTray, images.heroPlates, ...heroSlides].map((p) => p.src))]
+  .map((src) => [...heroSlides, ...Object.values(images)].find((p) => p.src === src)!)
 ---
 
 <div class="mx-auto max-w-md px-4 pb-12 pt-3">
@@ -52,8 +56,23 @@ const dot = "grid size-11 shrink-0 place-items-center rounded-full bg-muted"
   </nav>
 
   <header class="mt-4 text-center">
-    <div class="overflow-hidden rounded-[2rem]">
-      <Image src={photo} alt="" widths={[420, 840]} sizes="(min-width: 28rem) 26rem, 100vw" class="aspect-[16/9] w-full object-cover" loading="eager" fetchpriority="high" />
+    {/* Bright photos that fade into each other; guests can swipe, tap the arrows or the dots. Only the first is on the page at load (phone speed). */}
+    <div class="relative aspect-[4/3] touch-pan-y select-none overflow-hidden rounded-[2rem]" data-link-slides>
+      {photos.map((p, i) => (
+        <div class="hero-slide absolute inset-0" data-active={i === 0 ? "true" : "false"} aria-hidden={i === 0 ? "false" : "true"}>
+          {i === 0
+            ? <Image src={p.src} alt={tr(p.alt, locale)} widths={[420, 640, 840]} sizes="(min-width: 28rem) 26rem, 100vw" class="size-full object-cover" loading="eager" fetchpriority="high" draggable="false" />
+            : <template><Image src={p.src} alt={tr(p.alt, locale)} widths={[420, 640, 840]} sizes="(min-width: 28rem) 26rem, 100vw" class="size-full object-cover" loading="eager" fetchpriority="low" draggable="false" /></template>}
+        </div>
+      ))}
+      <button type="button" data-prev aria-label={c.hero.prev} class="absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/35 text-white outline-none transition-colors hover:bg-black/55 focus-visible:ring-[3px] focus-visible:ring-white/70 left-2"><HugeiconsIcon icon={ArrowLeft01Icon} size={20} strokeWidth={1.8} /></button>
+      <button type="button" data-next aria-label={c.hero.next} class="absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/35 text-white outline-none transition-colors hover:bg-black/55 focus-visible:ring-[3px] focus-visible:ring-white/70 right-2"><HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={1.8} /></button>
+      {/* Dots sit above the part the round logo covers. */}
+      <div class="absolute inset-x-0 bottom-9 z-10 flex justify-center">
+        {photos.map((_, i) => (
+          <button type="button" data-dot={i} aria-label={`${c.hero.photo} ${i + 1} / ${photos.length}`} aria-current={i === 0 ? "true" : undefined} class="group grid h-8 w-6 place-items-center"><span class="size-2 rounded-full bg-white/55 shadow-[0_0_3px_rgb(0_0_0/0.7)] transition-colors group-aria-[current=true]:bg-white group-aria-[current=true]:scale-125"></span></button>
+        ))}
+      </div>
     </div>
     <Image src={logo} alt="" width={128} height={128} class="relative mx-auto -mt-10 size-20 rounded-full border bg-background p-2 dark:hidden" />
     <Image src={logoDark} alt="" width={128} height={128} class="relative mx-auto -mt-10 hidden size-20 rounded-full border bg-background p-2 dark:block" />
@@ -91,3 +110,40 @@ const dot = "grid size-11 shrink-0 place-items-center rounded-full bg-muted"
     <a href={pagePath(locale, "privacy")} class="inline-flex min-h-11 items-center underline underline-offset-4">{c.footer.privacy}</a>
   </address>
 </div>
+
+<script>
+  // Photos change every 4 s (not with reduced motion). Swipe, arrows and dots work for everyone.
+  const box = document.querySelector<HTMLElement>("[data-link-slides]")
+  if (box) {
+    const slides = [...box.querySelectorAll<HTMLElement>(".hero-slide")]
+    const dots = [...box.querySelectorAll<HTMLButtonElement>("[data-dot]")]
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    let i = 0, timer = 0, startX = 0
+    const wrap = (n: number) => (n + slides.length) % slides.length
+    const load = (n: number) => {
+      const tpl = slides[wrap(n)].querySelector<HTMLTemplateElement>(":scope > template")
+      tpl?.replaceWith(tpl.content)
+    }
+    const show = (n: number) => {
+      i = wrap(n)
+      load(i)
+      load(i + 1)
+      load(i - 1)
+      slides.forEach((s, k) => { s.dataset.active = String(k === i); s.setAttribute("aria-hidden", String(k !== i)) })
+      dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")))
+    }
+    const play = () => { clearInterval(timer); if (!reduce) timer = window.setInterval(() => { if (!document.hidden) show(i + 1) }, 4000) }
+    const go = (n: number) => { show(n); play() } // after a tap or swipe the 4 s start again
+    box.querySelector("[data-prev]")?.addEventListener("click", () => go(i - 1))
+    box.querySelector("[data-next]")?.addEventListener("click", () => go(i + 1))
+    dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.dot))))
+    box.addEventListener("pointerdown", (e) => { startX = e.clientX })
+    box.addEventListener("pointerup", (e) => {
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1))
+    })
+    const start = () => { load(1); play() }
+    if (document.readyState === "complete") start()
+    else window.addEventListener("load", start, { once: true })
+  }
+</script>
