@@ -1,12 +1,13 @@
 ---
 // Photo slideshow layer for a hero. Put it inside a <section data-hero class="relative isolate overflow-hidden">.
 // Click or tap the hero, use the arrows or dots, or swipe. It advances by itself every 5 s unless motion is reduced.
+import { tr } from "@/data/tr"
 import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import { t, type Locale } from "@/data/i18n"
 import type { ImageMetadata } from "astro"
-interface Props { slides: { src: ImageMetadata; alt: Record<Locale, string> }[]; locale: Locale; gradient?: string }
+interface Props { slides: { src: ImageMetadata; alt: { id: string; en: string } }[]; locale: Locale; gradient?: string }
 const { slides, locale, gradient = "from-black via-black/35 to-black/25" } = Astro.props
 const c = t[locale]
 ---
@@ -14,7 +15,7 @@ const c = t[locale]
 <div class="absolute inset-0 -z-10">
   {slides.map((h, i) => (
     <div class="hero-slide absolute inset-0" data-active={i === 0 ? "true" : "false"} aria-hidden={i === 0 ? "false" : "true"}>
-      <Picture src={h.src} alt={h.alt[locale]} formats={["avif", "webp"]} widths={[640, 1080]} sizes="100vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} class="size-full object-cover" />
+      <Picture src={h.src} alt={tr(h.alt, locale)} formats={["avif", "webp"]} widths={[640, 1080]} sizes="100vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} class="size-full object-cover" />
     </div>
   ))}
   <div class={`absolute inset-0 bg-gradient-to-t ${gradient}`}></div>

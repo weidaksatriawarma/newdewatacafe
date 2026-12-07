@@ -1,0 +1,52 @@
+---
+// Simplified Chinese, Russian and Korean. Indonesian (root) and English (/en/) keep their own files,
+// which take priority over this route.
+import Layout from "@/layouts/main.astro"
+import Home from "@/components/home/Home.astro"
+import AboutPage from "@/components/pages/AboutPage.astro"
+import AgentPage from "@/components/pages/AgentPage.astro"
+import ContactPage from "@/components/pages/ContactPage.astro"
+import EventsPage from "@/components/pages/EventsPage.astro"
+import FaqPage from "@/components/pages/FaqPage.astro"
+import GalleryPage from "@/components/pages/GalleryPage.astro"
+import GroupPage from "@/components/pages/GroupPage.astro"
+import MapPage from "@/components/pages/MapPage.astro"
+import MenuPage from "@/components/pages/MenuPage.astro"
+import PackagesPage from "@/components/pages/PackagesPage.astro"
+import PrivacyPage from "@/components/pages/PrivacyPage.astro"
+import ReservePage from "@/components/pages/ReservePage.astro"
+import ReviewsPage from "@/components/pages/ReviewsPage.astro"
+import RomanticPage from "@/components/pages/RomanticPage.astro"
+import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { faqList, faqSchema, menuSchema, packagesFaq, priceFaq } from "@/lib/seo"
+
+export function getStaticPaths() {
+  const slugs = ["", "about", "agent", "contact", "events", "faq", "gallery", "group", "map", "menu", "packages", "privacy", "reserve", "reviews", "romantic"]
+  return ["zh", "ru", "ko"].flatMap((lang) => slugs.map((slug) => ({ params: { lang, page: slug || undefined } })))
+}
+
+const locale = Astro.params.lang as Locale
+const slug = (Astro.params.page ?? "") as Slug
+const c = t[locale]
+const origin = Astro.site?.origin ?? ""
+const url = origin + pagePath(locale, slug)
+const pages = {
+  "": Home, about: AboutPage, agent: AgentPage, contact: ContactPage, events: EventsPage, faq: FaqPage, gallery: GalleryPage,
+  group: GroupPage, map: MapPage, menu: MenuPage, packages: PackagesPage, privacy: PrivacyPage, reserve: ReservePage, reviews: ReviewsPage, romantic: RomanticPage,
+}
+const Page = pages[slug]
+
+// Same structured data as the Indonesian and English page files.
+const menu = slug === "menu" || slug === "packages" ? menuSchema({ origin, locale, url, full: slug === "menu" }) : null
+const faq =
+  slug === "menu" ? priceFaq(locale)
+  : slug === "packages" ? packagesFaq(locale)
+  : slug === "faq" ? faqList(locale)
+  : slug === "group" ? c.faqAll.filter((x) => x[2])
+  : slug === "events" ? c.ev.faqIx.map((i) => c.faqAll[i])
+  : slug === "romantic" ? c.rm.faqIx.map((i) => c.faqAll[i])
+  : null
+const schema = [...(menu ? [menu] : []), ...(faq ? [faqSchema(faq)] : [])]
+---
+
+<Layout locale={locale} slug={slug} schema={schema}><Page locale={locale} /></Layout>

@@ -10,7 +10,7 @@ You are building a **lead-generation website for a beachfront seafood restaurant
 - **Goal:** more qualified WhatsApp leads, more closings, more profit and free cash flow for the owner. The site is a sales tool, not a brochure.
 - **Main market:** **domestic Indonesian tour groups visiting Bali, especially from Java**; then agents and guides, domestic couples and families, then international guests. Bahasa Indonesia and English, **adaptive to the visitor's device language**.
 - **Biggest risk:** trust. Google rating is **4.1 from 68 reviews**, with recurring low-star complaints (hygiene, food quality, driver-steered guests, generic owner replies). See `docs/reference/google-reviews-analysis.md` §11.
-- **Domains:** `dewatacafe.com` (bought 2026-12-05 at Hostinger, DNS on Cloudflare, attached to the Worker `newdewatacafe`; see `docs/DEPLOY.md`). Site stays `noindex` until launch. Old site `thenewdewatacafe.com` is still controlled by the previous developer.
+- **Domains:** `dewatacafe.com` (bought 2026-12-05 at Hostinger, DNS on Cloudflare, attached to the Worker `newdewatacafe`; see `docs/DEPLOY.md`). Indexing is on since 2026-12-07 (`PUBLIC_INDEXABLE=true` in Cloudflare). Old site `thenewdewatacafe.com` is still controlled by the previous developer.
 
 ## 2. Reading order (do this before building anything)
 

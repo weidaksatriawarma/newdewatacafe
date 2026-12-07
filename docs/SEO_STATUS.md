@@ -3,6 +3,7 @@
 Legend: DONE built and checked in the repo. TODO not started. OWNER needs the owner or Weida. BLOCKED waiting on a fact or decision. Details and data: `docs/SEO_RESEARCH.md`.
 
 ## DONE
+- **2026-12-07:** Simplified Chinese, Russian and Korean pages with keyword titles; Keyword Planner data in `seo-research/keyword-planner-2026-12-07.md`; GEO facts, price FAQ and `llms.txt` update. Plan and open items: `MULTILINGUAL_SEO_GEO.md`.
 - Keyword research (Autocomplete ID and EN, Keyword Planner, Trends, SERP, Maps competitors), saved in `docs/seo-research/` and `docs/SEO_RESEARCH.md`.
 - Per-page title and description, ID and EN, keyword-matched (`src/data/i18n.ts` `seo`).
 - Canonical, hreflang (page and sitemap), Open Graph and Twitter tags, `og:image` per page and language, apple-touch-icon.

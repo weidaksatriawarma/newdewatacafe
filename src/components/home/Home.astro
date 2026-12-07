@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/data/tr"
 import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { StarIcon, Clock01Icon, UserGroup02Icon, Tick02Icon, Sun03Icon, Money03Icon, Calendar01Icon, Restaurant01Icon, FishFoodIcon, Dish01Icon, SparklesIcon, IceCream01Icon, DrinkIcon } from "@hugeicons/core-free-icons"
@@ -26,8 +27,8 @@ const picks: { section: string; icon: typeof FishFoodIcon; take: [string, number
 ]
 const menuPicks = picks.map((p) => ({
   ...p,
-  title: menuSections.find((x) => x.id === p.section)?.title[locale] ?? "",
-  note: p.section === "seafood" ? menuCategories.find((m) => m.id === "seafood-kg")?.note?.[locale] : undefined,
+  title: tr(menuSections.find((x) => x.id === p.section)?.title, locale) ?? "",
+  note: p.section === "seafood" ? tr(menuCategories.find((m) => m.id === "seafood-kg")?.note, locale) : undefined,
   rows: p.take.flatMap(([cat, n]) => (menuCategories.find((m) => m.id === cat)?.items ?? []).slice(0, n)),
 })).filter((p) => p.rows.length > 0)
 const story = [images.heroCouple, images.heroLobster, images.heroTable23]
@@ -84,7 +85,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     {story.map((img, i) => (
       <li class:list={["reveal flex flex-col", i === 0 ? "sm:col-span-2 md:col-span-6 md:row-span-2" : "md:col-span-6"]}>
         <div class:list={["relative overflow-hidden rounded-4xl", i === 0 ? "aspect-[4/3] md:aspect-auto md:grow" : "aspect-[4/3] md:aspect-[16/10]"]}>
-          <Picture src={img.src} alt={img.alt[locale]} formats={["avif", "webp"]} widths={[480, 768, 1240]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
+          <Picture src={img.src} alt={tr(img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1240]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
         </div>
         <p class="mt-4 text-xl font-medium tracking-tight md:text-2xl">{c.story[i]}</p>
       </li>
@@ -103,16 +104,16 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     {packGroups.map((g) => (
       <li class="reveal flex flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5">
         <div class="relative aspect-[4/3] overflow-hidden">
-          <Picture src={g.img.src} alt={g.img.alt[locale]} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
+          <Picture src={g.img.src} alt={tr(g.img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
-          <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{g.title[locale]}</h3>
+          <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{tr(g.title, locale)}</h3>
         </div>
         <ul class="grid divide-y divide-background/15 px-4 pb-5 pt-3">
           {g.sets.map((s) => (
             <li>
               <a href={whatsappLink(c.wa.set(s.name))} data-cta="package" data-set={s.id} class="group flex min-h-16 items-center justify-between gap-4 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-background/10">
                 <span class="min-w-0 text-base font-medium">{s.name}</span>
-                <span class="shrink-0 text-right text-lg font-semibold tracking-tight"><span class="whitespace-nowrap">{formatIdr(s.priceIdr)}</span>{s.basis && <span class="ml-1 whitespace-nowrap text-base font-normal opacity-60">{s.basis[locale]}</span>}</span>
+                <span class="shrink-0 text-right text-lg font-semibold tracking-tight"><span class="whitespace-nowrap">{formatIdr(s.priceIdr)}</span>{s.basis && <span class="ml-1 whitespace-nowrap text-base font-normal opacity-60">{tr(s.basis, locale)}</span>}</span>
               </a>
             </li>
           ))}
@@ -144,7 +145,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
         <ul class="grid gap-x-12 md:grid-cols-2">
           {p.rows.map((it) => (
             <li class="flex items-baseline justify-between gap-4 border-b border-background/20 py-4">
-              <div class="min-w-0"><p class="text-lg font-medium tracking-tight">{it.name}</p>{it.desc && <p class="mt-0.5 text-base opacity-75">{it.desc[locale]}</p>}</div>
+              <div class="min-w-0"><p class="text-lg font-medium tracking-tight">{it.name}</p>{it.desc && <p class="mt-0.5 text-base opacity-75">{tr(it.desc, locale)}</p>}</div>
               <span class="shrink-0 text-lg font-semibold tabular-nums">{formatIdr(it.priceIdr)}{it.unit && <span class="text-base font-normal opacity-65">/{it.unit}</span>}</span>
             </li>
           ))}
@@ -171,7 +172,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
           <blockquote lang={r.lang} class:list={["text-balance font-medium leading-snug tracking-tight", i < 2 ? "text-2xl md:text-3xl" : "text-xl"]}>“{v.text}”</blockquote>
           {v.original && <p lang={v.original.lang} class="mt-4 text-base text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
           <figcaption class="mt-auto pt-8 text-base text-muted-foreground">
-            {r.source[locale]}
+            {tr(r.source, locale)}
             {!r.permission && <span class="mt-1 block text-sm">[{c.h.revDraft}]</span>}
           </figcaption>
         </figure>

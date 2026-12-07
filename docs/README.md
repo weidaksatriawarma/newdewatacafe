@@ -53,3 +53,5 @@ Start here. All project context lives in these files so any person or AI session
 ## Next action
 
 Weida reviews these docs and answers the blocking open questions (see `EXECUTION_PLAN.md` "Blockers"). Then **Step 1: design direction**.
+
+- `MULTILINGUAL_SEO_GEO.md`: the five languages, SEO and GEO built, lead actions and open items.

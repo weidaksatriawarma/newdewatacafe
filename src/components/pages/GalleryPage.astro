@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/data/tr"
 import { Picture, getImage } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon, ArrowLeft01Icon, ArrowRight01Icon, PlayIcon } from "@hugeicons/core-free-icons"
@@ -39,7 +40,7 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: s.img ? (aw
 
   <ul id="grid" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
     {shots.map((s, i) => {
-      const alt = (s.img ?? s.video!).alt[locale]
+      const alt = tr((s.img ?? s.video!).alt, locale)
       return (
       <li data-cat={s.cat} class="mb-4 break-inside-avoid">
         <button type="button" data-open={i} data-full={s.full} data-video={s.video?.src} data-alt={alt} aria-label={`${s.video ? c.gl.play : c.gl.open}: ${alt}`} class="group relative block w-full overflow-hidden rounded-3xl bg-muted outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">

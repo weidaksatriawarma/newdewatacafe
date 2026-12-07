@@ -12,9 +12,9 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react(), sitemap({ filter: (page) => !page.includes("/review-qr"), i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US" } } })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes("/review-qr") && !page.includes("/privacy"), i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US", zh: "zh-Hans", ru: "ru", ko: "ko" } } })],
   i18n: {
-    locales: ["id", "en"],
+    locales: ["id", "en", "zh", "ru", "ko"],
     defaultLocale: "id",
     routing: { prefixDefaultLocale: false },
   },

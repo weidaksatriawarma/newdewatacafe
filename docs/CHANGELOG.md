@@ -6,6 +6,14 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-07: five languages, keyword research, GEO
+
+**Done:** Simplified Chinese, Russian and Korean (all 15 pages each, 77 pages built); language menu with 5 flags; Keyword Planner research (`docs/seo-research/keyword-planner-2026-12-07.md`); keyword titles per language; price range and facilities in JSON-LD; price FAQ computed from menu data; `llms.txt` refreshed; booking script no longer ships every language (68 KB to 35 KB gzipped); header fixed at 768 and 1024 px (tablets now use the menu button).
+
+**Decisions:** WhatsApp messages from zh, ru, ko pages are written in English with a Guest language line so staff can read them. Korean 맛집 not used (quality claim). zh, ru, ko share images reuse the English ones.
+
+**Open:** native proofreading; mainland China cannot use WhatsApp without roaming or VPN; indexing switched on the same day (`PUBLIC_INDEXABLE=true`); privacy, 404 and QR pages stay noindex; Search Console not set up yet. Details: `docs/MULTILINGUAL_SEO_GEO.md`.
+
 ## 2026-12-05. Documentation phase (v0.2 docs set)
 
 **Done**

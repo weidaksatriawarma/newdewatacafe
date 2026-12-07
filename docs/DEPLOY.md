@@ -33,3 +33,6 @@ After changing a variable, push any commit (or retry the build) so the site is r
 - [x] Build variable `SITE_URL=https://dewatacafe.com`.
 - [ ] `PUBLIC_INDEXABLE=true` only at launch.
 - [ ] Search Console domain property (DNS TXT can be added in Cloudflare DNS).
+
+## Indexing (2026-12-07)
+Build variable `PUBLIC_INDEXABLE=true` on the `main` trigger makes the site crawlable. To hide it again, delete the variable and redeploy.

@@ -1,17 +1,34 @@
 // All visible UI text. Short on purpose: the design is photo-led.
-export type Locale = "id" | "en"
+import { ui as zh } from "./locales/zh"
+import { ui as ru } from "./locales/ru"
+import { ui as ko } from "./locales/ko"
+
+export type Locale = "id" | "en" | "zh" | "ru" | "ko"
+
+// One row per language: URL prefix is the key, except Indonesian at the root.
+// `intl` formats dates; `og` is the Open Graph locale; `message` is the language of the WhatsApp text.
+export const locales = [
+  { code: "id", name: "Bahasa Indonesia", short: "ID", hreflang: "id", og: "id_ID", intl: "id-ID", message: "id", english: "Indonesian" },
+  { code: "en", name: "English", short: "EN", hreflang: "en", og: "en_US", intl: "en-GB", message: "en", english: "English" },
+  { code: "zh", name: "简体中文", short: "中文", hreflang: "zh-Hans", og: "zh_CN", intl: "zh-CN", message: "en", english: "Chinese (简体中文)" },
+  { code: "ru", name: "Русский", short: "RU", hreflang: "ru", og: "ru_RU", intl: "ru-RU", message: "en", english: "Russian (Русский)" },
+  { code: "ko", name: "한국어", short: "KO", hreflang: "ko", og: "ko_KR", intl: "ko-KR", message: "en", english: "Korean (한국어)" },
+] as const satisfies readonly { code: Locale; [k: string]: string }[]
+export const localeInfo = (l: Locale) => locales.find((x) => x.code === l) ?? locales[0]
+/** Language of the WhatsApp message the restaurant receives: Indonesian or English only, so the team can read it. */
+export const messageLocale = (l: Locale): "id" | "en" => localeInfo(l).message
 export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "gallery" | "reviews" | "privacy" | "contact" | "faq" | "agent" | "romantic" | "events" | "menu"
 
-export const pagePath = (l: Locale, slug: Slug = "") => (l === "id" ? "/" : "/en/") + (slug ? slug + "/" : "")
+export const pagePath = (l: Locale, slug: Slug = "") => (l === "id" ? "/" : `/${l}/`) + (slug ? slug + "/" : "")
 export const homePath = (l: Locale) => pagePath(l)
 
-export const t = {
+const base = {
   id: {
     htmlLang: "id",
     title: "New Dewata Cafe | Makan malam seafood di pantai Jimbaran",
     description: "Restoran seafood di pinggir pantai Kedonganan, Jimbaran Bay. Makan malam sunset, buka setiap hari 10.00–23.00. Pesan lewat WhatsApp.",
     nav: { home: "Beranda", packages: "Paket", group: "Rombongan", gallery: "Galeri", reviews: "Ulasan", about: "Tentang", map: "Peta", book: "Pesan", menu: "Menu", close: "Tutup", switchTo: "EN", switchLabel: "Switch to English", info: "Info", faqLabel: "Pertanyaan umum", romantic: "Candle light", events: "Acara", menuAll: "Semua menu", infoDesc: { faq: "Jawaban singkat dan jelas", about: "Tentang pantai dan restoran kami", map: "Alamat, jam buka, petunjuk arah", call: "Hubungi kami langsung", privacy: "Data Anda tidak kami simpan" }, call: "Telepon", privacy: "Privasi", mapFull: "Peta & arah", theme: { label: "Tema", light: "Terang", dark: "Gelap", system: "Sistem" } },
-    hero: { prev: "Foto sebelumnya", next: "Foto berikutnya", photo: "Foto", title: "Sunset di depan meja Anda.", sub: "Seafood bakar, kaki di pasir, tarian Bali.", cta: "Pesan meja sunset saya", more: "Lihat paket & harga" },
+    hero: { prev: "Foto sebelumnya", next: "Foto berikutnya", photo: "Foto", title: "Sunset di depan meja Anda.", sub: "Seafood bakar Jimbaran, kaki di pasir, tarian Bali.", cta: "Pesan meja sunset saya", more: "Lihat paket & harga" },
     arrive: { title: "Tiba sebelum 17.30. Sunset dulu.", note: "Musim ramai (Jun–Agu, Des): pesan 2–3 hari sebelumnya.", cta: "Pesan meja" },
     story: ["Sunset di depan Anda", "Seafood bakar", "Satu meja, semua kenyang"],
     status: { open: "Buka sekarang · sampai 23.00", closed: "Tutup · buka 10.00" },
@@ -91,7 +108,7 @@ export const t = {
     rv: { title: "Kata tamu kami.", sub: "Kutipan asli dari ulasan tamu, dengan sumbernya.", rating: "di Google", count: "ulasan", note: "Rating Google per 5 Des 2026.", cta: "Baca semua di Google", orig: "Ulasan asli", langs: { id: "Indonesia", en: "Inggris" } },
     seo: {
       "": { title: "Sunset Dinner Seafood di Pantai Jimbaran | New Dewata Cafe", description: "Resto seafood di Jimbaran Bay: makan malam seafood bakar saat sunset di pinggir Pantai Kedonganan. Buka 10.00–23.00. Pesan lewat WhatsApp." },
-      packages: { title: "Paket Makan Malam Jimbaran & Harga | New Dewata Cafe", description: "Paket seafood Jimbaran untuk makan malam, harga dalam Rupiah (+17% pajak & service). Lihat isi tiap paket. Pesan lewat WhatsApp." },
+      packages: { title: "Paket Dinner Jimbaran & Harga | New Dewata Cafe", description: "Paket seafood Jimbaran untuk makan malam, harga dalam Rupiah (+17% pajak & service). Lihat isi tiap paket. Pesan lewat WhatsApp." },
       group: { title: "Makan Malam Rombongan & Gala Dinner Jimbaran | New Dewata Cafe", description: "Makan malam rombongan dan gala dinner di pinggir pantai Jimbaran untuk tour, kantor, dan keluarga besar. Kirim tanggal dan jumlah tamu lewat WhatsApp." },
       agent: { title: "Untuk Agen & Pemandu Wisata Bali | New Dewata Cafe", description: "Kerja sama makan malam rombongan di Jimbaran untuk agen dan pemandu. Kirim jadwal dan jumlah tamu, kami balas lewat WhatsApp." },
       romantic: { title: "Candle Light Dinner Jimbaran di Pantai | New Dewata Cafe", description: "Candle light dinner di pinggir pantai Kedonganan, Jimbaran. Meja dengan lilin saat sunset, harga Rupiah (+17% pajak & service). Pesan lewat WhatsApp." },
@@ -103,13 +120,13 @@ export const t = {
       gallery: { title: "Foto Makan Malam Pantai Jimbaran | New Dewata Cafe", description: "Foto sunset, meja di pantai, dan seafood bakar di New Dewata Cafe, Kedonganan, Jimbaran." },
       reviews: { title: "Ulasan New Dewata Cafe Jimbaran", description: "Kutipan ulasan tamu dengan sumber aslinya, dan rating Google kami apa adanya." },
       contact: { title: "Kontak & Telepon New Dewata Cafe Jimbaran", description: "Hubungi lewat WhatsApp 0819-9911-7551 atau telepon. Buka setiap hari 10.00–23.00 di Kedonganan, Jimbaran." },
-      menu: { title: "Menu & Harga New Dewata Cafe Jimbaran", description: "Menu lengkap New Dewata Cafe di Kedonganan, Jimbaran: paket seafood, nasi, mi, ayam, dan menu vegetarian. Harga Rupiah, +17% pajak & service." },
+      menu: { title: "Harga Seafood Jimbaran & Menu | New Dewata Cafe", description: "Menu lengkap New Dewata Cafe di Kedonganan, Jimbaran: paket seafood, nasi, mi, ayam, dan menu vegetarian. Harga Rupiah, +17% pajak & service." },
       privacy: { title: "Privasi | New Dewata Cafe", description: "Kami tidak menyimpan data Anda. Pesan dikirim langsung lewat WhatsApp Anda." },
     },
     faqAll: [
         ["Jam berapa sebaiknya datang?", "Tiba sebelum 17.30 untuk sunset.", true],
         ["Jam buka?", "Setiap hari 10.00–23.00.", false],
-        ["Di mana lokasinya?", "Jl. Pantai Kedonganan No.1100, Kedonganan, Bali. Pinggir pantai.", false],
+        ["Di mana lokasinya?", "New Dewata Cafe adalah restoran seafood di pinggir Pantai Kedonganan, Jimbaran Bay, Bali. Alamat: Jl. Pantai Kedonganan No.1100.", false],
         ["Perlu reservasi?", "Disarankan. Musim ramai (Jun–Agu, Des): pesan 2–3 hari sebelumnya.", true],
         ["Bagaimana memesan untuk rombongan?", "Kirim tanggal dan jumlah tamu via WhatsApp. Kami konfirmasi.", true],
         ["Apakah harganya final?", "Belum termasuk pajak & service 17%. Semua harga Rupiah.", true],
@@ -128,6 +145,7 @@ export const t = {
       ],
     rm: { title: "Candle light dinner di pantai.", sub: "Lilin, laut, dan sunset di depan meja.", cta: "Pesan meja romantis", factsTitle: "Fakta singkat", facts: [["Tiba", "Sebelum 17.30 untuk sunset"], ["Pesan", "WhatsApp. Musim ramai: 2–3 hari lebih awal"], ["Dekorasi", "Permintaan dekorasi diterima"]], noteTitle: "Ingin sesuatu khusus?", noteText: "Kirim permintaan menu atau dekorasi lewat WhatsApp.", stepsTitle: "Caranya", steps: ["Pilih tanggal dan jam tiba.", "Kirim lewat WhatsApp.", "Kami konfirmasi meja."], faqTitle: "Pertanyaan", faqIx: [0, 3, 5, 6, 9, 7] },
     ev: { title: "Acara di pantai.", sub: "Ulang tahun, welcome dinner, gala dinner, gathering.", cta: "Ceritakan acara Anda", listTitle: "Acara yang kami layani", items: [["Ulang tahun", "Makan malam di pantai untuk keluarga atau teman."], ["Welcome dinner", "Sambut tamu dengan sunset dan tarian Bali."], ["Gala dinner", "Makan malam bersama untuk perusahaan atau komunitas."], ["Gathering kantor", "Satu meja panjang untuk tim Anda."], ["Keluarga besar", "Kumpul bersama, cukup satu pesan WhatsApp."]], noteTitle: "Atur sesuai acara", noteText: "Menu dan dekorasi bisa diminta. Tarian via WhatsApp.", stepsTitle: "Caranya", steps: ["Kirim jenis acara, tanggal, dan jumlah tamu.", "Kami konfirmasi meja dan paket.", "Tamu tiba sebelum 17.30."], faqTitle: "Pertanyaan", faqIx: [3, 4, 5, 9, 7, 11], more: "Rombongan tur?", moreCta: "Halaman rombongan" },
+    fp: { q: "Berapa harga makan malam seafood di Jimbaran?", a: "Di New Dewata Cafe, paket seafood per orang mulai {min} sampai {max}, belum termasuk pajak & service 17%." },
     fq: { title: "Pertanyaan umum.", sub: "Jawaban singkat. Sisanya lewat WhatsApp.", cta: "Tanya lewat WhatsApp" },
     ag: { title: "Untuk agen & pemandu.", sub: "Kirim jadwal dan jumlah tamu. Kami balas lewat WhatsApp.", cta: "Kirim detail rombongan", needTitle: "Kirim lewat WhatsApp", need: ["Tanggal dan jam tiba", "Jumlah tamu", "Paket atau budget", "Permintaan khusus"], stepsTitle: "Caranya", steps: ["Kirim jadwal dan jumlah tamu.", "Kami konfirmasi meja dan paket.", "Tamu tiba sebelum 17.30."], priceTitle: "Harga jelas.", priceText: "Semua harga dalam Rupiah, +17% pajak & service.", priceCta: "Lihat paket & harga", termsTitle: "Kerja sama", termsText: "Skema kerja sama agen dibahas langsung lewat WhatsApp." },
     gx: { factsTitle: "Fakta singkat", facts: [["Cocok untuk", "Tour, study tour, kantor, keluarga besar, komunitas"], ["Tiba", "Sebelum 17.30"], ["Buka", "Setiap hari 10.00–23.00"], ["Pesan", "WhatsApp. Musim ramai: 2–3 hari lebih awal"], ["Bayar", "QRIS, Visa, Mastercard, JCB, Mandiri, BRI"], ["Acara", "Tarian Bali saat makan malam"], ["Lokasi", "Jl. Pantai Kedonganan No.1100, Kedonganan, Kec. Kuta, Kabupaten Badung, Bali 80361"]], faqTitle: "Pertanyaan rombongan", agent: "Agen atau pemandu?", agentCta: "Lihat halaman agen" },
@@ -140,7 +158,7 @@ export const t = {
     title: "New Dewata Cafe | Beachfront seafood dinner in Jimbaran Bay",
     description: "Seafood restaurant on Kedonganan beach, Jimbaran Bay. Sunset dinner, open daily 10:00–23:00. Book on WhatsApp.",
     nav: { home: "Home", packages: "Packages", group: "Groups", gallery: "Gallery", reviews: "Reviews", about: "About", map: "Map", book: "Book", menu: "Menu", close: "Close", switchTo: "ID", switchLabel: "Ganti ke Bahasa Indonesia", info: "Info", faqLabel: "FAQ", romantic: "Candle light", events: "Events", menuAll: "Full menu", infoDesc: { faq: "Short, clear answers", about: "The beach and the restaurant", map: "Address, hours, directions", call: "Talk to us directly", privacy: "We store none of your data" }, call: "Call", privacy: "Privacy", mapFull: "Map & directions", theme: { label: "Theme", light: "Light", dark: "Dark", system: "System" } },
-    hero: { prev: "Previous photo", next: "Next photo", photo: "Photo", title: "Sunset at your table.", sub: "Grilled seafood, feet in the sand, Balinese dance.", cta: "Book my sunset table", more: "See packages & prices" },
+    hero: { prev: "Previous photo", next: "Next photo", photo: "Photo", title: "Sunset at your table.", sub: "Jimbaran grilled seafood, feet in the sand, Balinese dance.", cta: "Book my sunset table", more: "See packages & prices" },
     arrive: { title: "Arrive before 17:30. Sunset first.", note: "Busy season (Jun–Aug, Dec): book 2–3 days ahead.", cta: "Book a table" },
     story: ["Sunset in front of you", "Grilled seafood", "One table, everyone fed"],
     status: { open: "Open now · until 23:00", closed: "Closed · opens 10:00" },
@@ -219,7 +237,7 @@ export const t = {
     gl: { title: "Our evenings.", sub: "Real photos and videos from our beach and our tables.", cats: ["All", "Sunset & beach", "Food", "For two", "Groups", "Video"], close: "Close", prev: "Previous", next: "Next", open: "Enlarge photo", play: "Play video" },
     rv: { title: "What our guests say.", sub: "Real quotes from guest reviews, with their source.", rating: "on Google", count: "reviews", note: "Google rating as of 5 Dec 2026.", cta: "Read all on Google", orig: "Original review", langs: { id: "Indonesian", en: "English" } },
     seo: {
-      "": { title: "Sunset Seafood Dinner on Jimbaran Beach | New Dewata Cafe", description: "Seafood restaurant in Jimbaran Bay: grilled seafood dinner at sunset on Kedonganan beach. Open 10:00–23:00. Book on WhatsApp." },
+      "": { title: "Jimbaran Bay Seafood & Sunset Dinner | New Dewata Cafe", description: "Seafood restaurant in Jimbaran Bay: grilled seafood dinner at sunset on Kedonganan beach. Open 10:00–23:00. Book on WhatsApp." },
       packages: { title: "Jimbaran Seafood Dinner Packages & Prices | New Dewata Cafe", description: "Seafood dinner packages in Jimbaran, priced in Rupiah. See what each package includes and the price (+17% tax & service). Book on WhatsApp." },
       group: { title: "Group Dinner & Gala Dinner in Jimbaran | New Dewata Cafe", description: "Group and gala dinner on the beach in Jimbaran for tours, companies and big families. Send the date and number of guests on WhatsApp." },
       agent: { title: "For Bali Tour Agents & Guides | New Dewata Cafe", description: "Group dinner partnership in Jimbaran for agents and guides. Send your schedule and group size, we reply on WhatsApp." },
@@ -227,7 +245,7 @@ export const t = {
       events: { title: "Gala, Welcome & Birthday Dinner in Jimbaran | New Dewata Cafe", description: "Birthday, welcome dinner, gala dinner and office gathering on Jimbaran beach. Send the event type, date and number of guests on WhatsApp." },
       reserve: { title: "Reserve a Jimbaran Beach Dinner | New Dewata Cafe", description: "Book a dinner table on Jimbaran beach. Add the date, guests and package. The message goes to our WhatsApp." },
       faq: { title: "Jimbaran Seafood Dinner FAQ | New Dewata Cafe", description: "Opening hours, arrival time for sunset, reservations, prices, payment and groups. Short answers for New Dewata Cafe, Kedonganan." },
-      about: { title: "About New Dewata Cafe, Kedonganan Seafood", description: "Seafood restaurant & bar on Kedonganan beach, Jimbaran Bay. Dinner with the sunset, feet in the sand and Balinese dance." },
+      about: { title: "About New Dewata Cafe, a Jimbaran Seafood Restaurant", description: "Seafood restaurant & bar on Kedonganan beach, Jimbaran Bay. Dinner with the sunset, feet in the sand and Balinese dance." },
       map: { title: "Address & Map: Kedonganan Seafood | New Dewata Cafe", description: "Jl. Pantai Kedonganan No.1100, Kedonganan, Bali. Open daily 10:00–23:00. Map and directions. Arrive before 17:30 for the sunset." },
       gallery: { title: "Jimbaran Beach Dinner Photos | New Dewata Cafe", description: "Photos of the sunset, beach tables and grilled seafood at New Dewata Cafe, Kedonganan, Jimbaran." },
       reviews: { title: "New Dewata Cafe Jimbaran Reviews", description: "Guest review quotes with their original sources, and our Google rating as it is." },
@@ -238,7 +256,7 @@ export const t = {
     faqAll: [
         ["What time should we arrive?", "Arrive before 17:30 for the sunset.", true],
         ["Opening hours?", "Daily 10:00–23:00.", false],
-        ["Where are you?", "Jl. Pantai Kedonganan No.1100, Kedonganan, Bali. On the beach.", false],
+        ["Where are you?", "New Dewata Cafe is a seafood restaurant on Kedonganan beach, Jimbaran Bay, Bali, at Jl. Pantai Kedonganan No.1100.", false],
         ["Do I need a reservation?", "Recommended. Busy season (Jun–Aug, Dec): book 2–3 days ahead.", true],
         ["How do we book for a group?", "Send date and guest count on WhatsApp. We confirm.", true],
         ["Is the price final?", "17% tax & service is added. All prices in Rupiah.", true],
@@ -257,6 +275,7 @@ export const t = {
       ],
     rm: { title: "Candle light dinner on the beach.", sub: "Candles, sea and sunset at your table.", cta: "Book a romantic table", factsTitle: "Quick facts", facts: [["Arrive", "Before 17:30 for the sunset"], ["Price", "Rupiah, +17% tax & service"], ["Book", "WhatsApp. Busy season: 2–3 days ahead"], ["Decoration", "Decoration requests welcome"]], noteTitle: "Want something special?", noteText: "Send menu or decoration requests on WhatsApp.", stepsTitle: "How it works", steps: ["Pick the date and arrival time.", "Send it on WhatsApp.", "We confirm the table."], faqTitle: "Questions", faqIx: [0, 3, 5, 6, 9, 7] },
     ev: { title: "Events on the beach.", sub: "Birthdays, welcome dinners, gala dinners, gatherings.", cta: "Tell us about your event", listTitle: "Events we host", items: [["Birthday", "Dinner on the beach for family or friends."], ["Welcome dinner", "Greet guests with the sunset and Balinese dance."], ["Gala dinner", "A shared dinner for a company or community."], ["Office gathering", "One long table for your team."], ["Big family", "Get together with one WhatsApp message."]], noteTitle: "Shaped to your event", noteText: "Menu and decoration requests welcome. Dance via WhatsApp.", stepsTitle: "How it works", steps: ["Send the event type, date and number of guests.", "We confirm the table and package.", "Guests arrive before 17:30."], faqTitle: "Questions", faqIx: [3, 4, 5, 9, 7, 11], more: "Touring group?", moreCta: "Group page" },
+    fp: { q: "How much is a seafood dinner in Jimbaran?", a: "At New Dewata Cafe, seafood sets per person run from {min} to {max}, plus 17% tax & service." },
     fq: { title: "Good to know.", sub: "Short answers. The rest on WhatsApp.", cta: "Ask on WhatsApp" },
     ag: { title: "For agents & guides.", sub: "Send your schedule and group size. We reply on WhatsApp.", cta: "Send group details", needTitle: "Send on WhatsApp", need: ["Date and arrival time", "Number of guests", "Package or budget", "Special requests"], stepsTitle: "How it works", steps: ["Send your schedule and group size.", "We confirm the table and package.", "Guests arrive before 17:30."], priceTitle: "Clear prices.", priceText: "All prices in Rupiah, +17% tax & service.", priceCta: "See packages & prices", termsTitle: "Partnership", termsText: "Agent terms are discussed directly on WhatsApp." },
     gx: { factsTitle: "Quick facts", facts: [["Great for", "Tours, study tours, companies, families"], ["Arrive", "Before 17:30"], ["Open", "Daily 10:00–23:00"], ["Book", "On WhatsApp. Busy season: 2–3 days ahead"], ["Pay", "QRIS, Visa, Mastercard, JCB, Mandiri, BRI"], ["Show", "Balinese dance during dinner"], ["Location", "Jl. Pantai Kedonganan No.1100, Kedonganan, Kec. Kuta, Kabupaten Badung, Bali 80361"]], faqTitle: "Group questions", agent: "Agent or guide?", agentCta: "See the agent page" },
@@ -265,3 +284,36 @@ export const t = {
     nf: { title: "Page not found.", cta: "Back home" },
   },
 } as const
+
+// Shape of one language, with literal strings widened, so a missing key in a new language fails the type check.
+type Widen<T> = T extends string ? string
+  : T extends number ? number
+  : T extends boolean ? boolean
+  : T extends (...args: infer A) => string ? (...args: A) => string
+  : T extends readonly (readonly unknown[])[] ? readonly Widen<T[number]>[] // lists of rows may differ in length per language
+  : { [K in keyof T]: Widen<T[K]> }
+export type UI = Widen<typeof base.en>
+/** The added languages do not write their own WhatsApp text: it is sent in English (see messageLocale). */
+export type LocaleUI = Omit<UI, "wa" | "msg">
+
+// English WhatsApp text plus the guest's language, so staff know how to reply.
+const forGuest = (l: Locale, ui: LocaleUI): UI => {
+  const note = `\nGuest language: ${localeInfo(l).english}`
+  const w = base.en.wa
+  return {
+    ...ui,
+    wa: {
+      general: w.general + note,
+      group: w.group + note,
+      romantic: w.romantic + note,
+      agent: w.agent + note,
+      live: w.live + note,
+      set: (name: string) => w.set(name) + note,
+      event: (name: string) => w.event(name) + note,
+      sets: (names: string[]) => w.sets(names) + note,
+    },
+    msg: { ...base.en.msg, source: base.en.msg.source, sourceValue: `${base.en.msg.sourceValue}. Guest language: ${localeInfo(l).english}` },
+  }
+}
+
+export const t: Record<Locale, UI> = { id: base.id, en: base.en, zh: forGuest("zh", zh), ru: forGuest("ru", ru), ko: forGuest("ko", ko) }

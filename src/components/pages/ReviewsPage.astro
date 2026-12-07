@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/data/tr"
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
 import { t, type Locale } from "@/data/i18n"
@@ -26,7 +27,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
         <figure class={`${core} flex h-full flex-col p-8 md:p-10`}>
           <blockquote lang={v.lang} class="text-balance text-2xl font-medium leading-snug tracking-tight">“{v.text}”</blockquote>
           {v.original && <p lang={v.original.lang} class="mt-4 text-sm text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
-          <figcaption class="mt-auto pt-8 text-sm text-muted-foreground">{r.source[locale]}</figcaption>
+          <figcaption class="mt-auto pt-8 text-sm text-muted-foreground">{tr(r.source, locale)}</figcaption>
         </figure>
       </li>
       )

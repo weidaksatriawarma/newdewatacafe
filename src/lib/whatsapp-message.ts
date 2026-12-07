@@ -1,4 +1,4 @@
-import { t, type Locale } from "@/data/i18n"
+import type { UI } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
 
 export type BookingInput = {
@@ -23,10 +23,10 @@ export function makeRef(now = new Date()): string {
 }
 
 /** Lines with empty values are dropped (no "N/A" noise). Stays well under 800 characters. */
-export function buildMessage(locale: Locale, ref: string, i: BookingInput): string {
-  const m = t[locale].msg
+// Text is passed in: importing the language file here would put every language into the browser bundle.
+export function buildMessage(m: UI["msg"], intl: string, ref: string, i: BookingInput): string {
   const dateText = i.date
-    ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(i.date + "T12:00:00"))
+    ? new Intl.DateTimeFormat(intl, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(i.date + "T12:00:00"))
     : ""
   // An empty field must drop its whole line; "" is reserved for the intentional blank separators.
   const opt = (value: unknown, line: string) => (value ? line : false)

@@ -18,3 +18,10 @@
   .menu-link { animation: none; }
   .hero-slide { transition: none; }
 }
+
+/* Chinese and Korean: the tight Latin tracking collides, and Korean must not break inside a word. */
+html:lang(zh-CN) :is(h1, h2, h3, p, a, span, button), html:lang(ko) :is(h1, h2, h3, p, a, span, button) { letter-spacing: normal; }
+html:lang(zh-CN) :is(h1, h2), html:lang(ko) :is(h1, h2) { line-height: 1.2; }
+html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* Russian words are long: let headlines break rather than overflow on phones. */
+html:lang(ru) :is(h1, h2, h3) { overflow-wrap: break-word; hyphens: auto; }

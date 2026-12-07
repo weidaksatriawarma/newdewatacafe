@@ -1,19 +1,41 @@
 ---
 // Tiny inline SVG flags (not emoji). Round, decorative: the language name always sits next to it.
-interface Props { locale: "id" | "en"; class?: string }
+import type { Locale } from "@/data/i18n"
+interface Props { locale: Locale; class?: string }
 const { locale, class: cls = "size-6" } = Astro.props
+const svg = "size-full"
 ---
 
 <span class={`inline-block shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 ${cls}`} aria-hidden="true">
-  {locale === "id" ? (
-    <svg viewBox="0 0 24 24" class="size-full" preserveAspectRatio="xMidYMid slice"><rect width="24" height="12" fill="#E70011" /><rect y="12" width="24" height="12" fill="#FFFFFF" /></svg>
-  ) : (
-    <svg viewBox="0 0 60 40" class="size-full" preserveAspectRatio="xMidYMid slice">
+  {locale === "id" && (
+    <svg viewBox="0 0 24 24" class={svg} preserveAspectRatio="xMidYMid slice"><rect width="24" height="12" fill="#E70011" /><rect y="12" width="24" height="12" fill="#FFFFFF" /></svg>
+  )}
+  {locale === "en" && (
+    <svg viewBox="0 0 60 40" class={svg} preserveAspectRatio="xMidYMid slice">
       <rect width="60" height="40" fill="#012169" />
       <path d="M0 0l60 40M60 0L0 40" stroke="#FFFFFF" stroke-width="8" />
       <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3" />
       <path d="M30 0v40M0 20h60" stroke="#FFFFFF" stroke-width="12" />
       <path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7" />
+    </svg>
+  )}
+  {locale === "zh" && (
+    <svg viewBox="0 0 24 24" class={svg}>
+      <rect width="24" height="24" fill="#DE2910" />
+      <path fill="#FFDE00" d="M8 4l1.18 3.38h3.57l-2.88 2.16 1.04 3.43L8 10.9l-2.91 2.07 1.04-3.43-2.88-2.16h3.57z" />
+      <circle cx="14.5" cy="5" r="1" fill="#FFDE00" /><circle cx="16.5" cy="7.8" r="1" fill="#FFDE00" /><circle cx="16.5" cy="11.2" r="1" fill="#FFDE00" /><circle cx="14.5" cy="14" r="1" fill="#FFDE00" />
+    </svg>
+  )}
+  {locale === "ru" && (
+    <svg viewBox="0 0 24 24" class={svg}><rect width="24" height="8" fill="#FFFFFF" /><rect y="8" width="24" height="8" fill="#0039A6" /><rect y="16" width="24" height="8" fill="#D52B1E" /></svg>
+  )}
+  {locale === "ko" && (
+    <svg viewBox="0 0 24 24" class={svg}>
+      <rect width="24" height="24" fill="#FFFFFF" />
+      <path d="M6 12a6 6 0 0 1 12 0z" fill="#CD2E3A" />
+      <path d="M6 12a6 6 0 0 0 12 0z" fill="#0047A0" />
+      <circle cx="9" cy="12" r="3" fill="#CD2E3A" /><circle cx="15" cy="12" r="3" fill="#0047A0" />
+      <path d="M3 6l3-3M4.5 7.5l3-3M18 3l3 3M16.5 4.5l3 3M3 18l3 3M4.5 16.5l3 3M18 21l3-3M16.5 19.5l3-3" stroke="#000000" stroke-width="1" />
     </svg>
   )}
 </span>

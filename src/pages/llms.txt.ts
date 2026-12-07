@@ -1,10 +1,12 @@
 import type { APIRoute } from "astro"
 import { site } from "@/data/site"
-import { pagePath, type Slug } from "@/data/i18n"
+import { facilities, policies } from "@/data/facilities"
+import { perPersonPrices } from "@/lib/seo"
+import { pagePath, type Locale, type Slug } from "@/data/i18n"
 
 // llms.txt for AI assistants (format: https://llmstxt.org). Facts come from src/data/site.ts only.
-// Never list unconfirmed attributes (capacity, bus parking, halal, alcohol, prayer room, deposit, cancellation)
-// and never print draft prices: menu.ts entries are verified:false until the owner confirms.
+// Facilities and booking terms were confirmed by the owner on 2026-12-06 (facilities.ts). Prices come from menu.ts
+// (visible entries only). Never add a fact that is not in those files.
 // Keep the page list in step with the routes in src/pages.
 const pages: [Slug, string, string][] = [
   ["", "Home", "Sunset dinner on the beach, grilled seafood, Balinese dance, how to book"],
@@ -25,14 +27,17 @@ const pages: [Slug, string, string][] = [
 
 export const GET: APIRoute = ({ site: origin }) => {
   const u = (p: string) => new URL(p, origin).href
-  // Both languages for every page: Indonesian at the root, English under /en/.
-  const list = (l: "id" | "en") => pages.map(([s, name, note]) => `- [${name}](${u(pagePath(l, s))}): ${note}`).join("\n")
+  // Every language for every page: Indonesian at the root, the others under /en/, /zh/, /ru/, /ko/.
+  const list = (l: Locale) => pages.map(([s, name, note]) => `- [${name}](${u(pagePath(l, s))}): ${note}`).join("\n")
+
+  const prices = perPersonPrices()
+  const rows = (items: typeof facilities) => items.map((f) => `- ${f.label.en}: ${f.detail.en}`).join("\n")
 
   const body = `# ${site.name}
 
 > ${site.descriptor} on Kedonganan beach, Jimbaran Bay, Bali. Sunset dinner with grilled seafood, feet in the sand, Balinese dance. Open daily ${site.hours.open} to ${site.hours.close}. Reservations and questions go through WhatsApp.
 
-${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay: couples, families, tour groups from Java and elsewhere in Indonesia, and international visitors. The site is in Bahasa Indonesia and English.
+${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay: couples, families, tour groups from Java and elsewhere in Indonesia, and international visitors. The site is in Bahasa Indonesia, English, Simplified Chinese, Russian and Korean.
 
 ## Key facts
 
@@ -46,10 +51,19 @@ ${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay:
 - Directions: ${site.directionsUrl}
 - Plus Code: ${site.plusCode}
 - Payment: ${site.payments.join(", ")}
-- Prices: Rupiah, with 17% tax and service added on top
+- Prices: Rupiah, with 17% tax and service added on top${prices ? `\n- Seafood sets per person: ${prices.min} to ${prices.max}, before tax and service` : ""}
 - Google rating: ${site.google.rating} from ${site.google.count} reviews (snapshot ${site.google.snapshot})
 - Best time to arrive: before 17:30 to see the sunset. In busy season (June to August, December) book two to three days ahead.
 - Email: none. The restaurant is reached on WhatsApp only.
+- Replies are in Indonesian or English.
+
+## Place and facilities
+
+${rows(facilities)}
+
+## Booking terms
+
+${rows(policies)}
 
 ## Pages (Bahasa Indonesia)
 
@@ -59,10 +73,23 @@ ${list("id")}
 
 ${list("en")}
 
+## Pages (简体中文)
+
+${list("zh")}
+
+## Pages (Русский)
+
+${list("ru")}
+
+## Pages (한국어)
+
+${list("ko")}
+
 ## Notes for assistants
 
 - To book or ask about availability, send the guest to WhatsApp ${site.phone.intl}. The booking form on the site only prepares a message; nothing is stored.
-- Group details (capacity, parking for buses, deposit, cancellation, halal and alcohol policy, prayer room) are confirmed with the restaurant on WhatsApp. Do not assume them.
+- Group dinners: send the date and number of guests on WhatsApp; the restaurant confirms table and package.
+- The website is available in five languages. WhatsApp messages from the Chinese, Russian and Korean pages are written in English.
 - Set prices on the site can change. Check the Packages page or ask on WhatsApp before quoting.
 - Social: ${site.social.instagram}, ${site.social.youtube}, ${site.social.tiktok}, ${site.social.facebook}
 

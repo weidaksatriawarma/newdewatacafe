@@ -4,13 +4,15 @@ import "@/styles/motion.css"
 import Header from "@/components/site/Header.astro"
 import Footer from "@/components/site/Footer.astro"
 import StickyBar from "@/components/site/StickyBar.astro"
-import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { t, pagePath, locales, localeInfo, messageLocale, type Locale, type Slug } from "@/data/i18n"
 import { site } from "@/data/site"
+import { facilities } from "@/data/facilities"
+import { perPersonPrices } from "@/lib/seo"
+import { tr } from "@/data/tr"
 
 interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string }
 const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path } = Astro.props
 const c = t[locale]
-const other: Locale = locale === "id" ? "en" : "id"
 const origin = Astro.site?.origin ?? ""
 // Previews and the dev server must not be indexed (the old site still owns the brand queries). Set PUBLIC_INDEXABLE=true only at launch.
 const indexable = import.meta.env.PUBLIC_INDEXABLE === "true"
@@ -23,7 +25,9 @@ const seo = c.seo[slug]
 const pageTitle = title ?? seo.title
 const pageDesc = description ?? seo.description
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
-const ogUrl = `${origin}/og/${locale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
+// zh, ru and ko reuse the English images (scripts/make-og.py has no CJK or Cyrillic text yet).
+const ogLocale = messageLocale(locale)
+const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
 // BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
 const navLabels = c.nav as unknown as Record<string, string>
@@ -39,15 +43,24 @@ const breadcrumb =
         ],
       }
     : null
+const prices = perPersonPrices()
 const schema = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": origin + "/#restaurant",
   name: site.name,
+  alternateName: "The New Dewata Cafe",
   description: c.description,
+  ...(prices ? { priceRange: `${prices.min} - ${prices.max}` } : {}),
+  acceptsReservations: true,
+  maximumAttendeeCapacity: 800,
+  amenityFeature: facilities
+    .filter((f) => ["bus", "car", "prayer", "halal", "beach", "group", "dance"].includes(f.icon))
+    .map((f) => ({ "@type": "LocationFeatureSpecification", name: tr(f.label, locale), value: tr(f.detail, locale) })),
   url: origin + pagePath(locale),
-  image: `${origin}/og/${locale}-home.jpg?v=2`,
+  image: `${origin}/og/${ogLocale}-home.jpg?v=2`,
   telephone: "+62 819 9911 7551",
+  contactPoint: { "@type": "ContactPoint", contactType: "reservations", telephone: "+62 819 9911 7551", availableLanguage: ["id", "en"] },
   servesCuisine: "Seafood",
   areaServed: "Jimbaran, Bali",
   menu: origin + pagePath(locale, "menu"),
@@ -87,7 +100,7 @@ const schema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
-    <meta name="robots" content={indexable && !noindex ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+    <meta name="robots" content={indexable && !noindex && slug !== "privacy" ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -99,14 +112,13 @@ const schema = {
     <meta name="twitter:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
-    <meta property="og:locale:alternate" content={locale === "id" ? "en_US" : "id_ID"} />
+    <meta property="og:locale" content={localeInfo(locale).og} />
+    {locales.filter((x) => x.code !== locale).map((x) => <meta property="og:locale:alternate" content={x.og} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
-    <link rel="alternate" hreflang={locale} href={origin + pagePath(locale, slug)} />
-    <link rel="alternate" hreflang={other} href={origin + pagePath(other, slug)} />
+    {locales.map((x) => <link rel="alternate" hreflang={x.hreflang} href={origin + pagePath(x.code, slug)} />)}
     <link rel="alternate" hreflang="x-default" href={origin + pagePath("id", slug)} />
   </head>
   <body id="top" class="pb-20 md:pb-0" data-slug={slug || "home"}>

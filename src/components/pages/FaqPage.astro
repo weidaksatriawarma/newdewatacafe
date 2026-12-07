@@ -4,6 +4,7 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import FaqList from "@/components/site/FaqList.astro"
 import { t, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
+import { faqList } from "@/lib/seo"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
 ---
@@ -22,6 +23,6 @@ const c = t[locale]
         </div>
       </div>
     </aside>
-    <div class="max-w-3xl"><FaqList items={c.faqAll} /></div>
+    <div class="max-w-3xl"><FaqList items={faqList(locale)} /></div>
   </div>
 </section>

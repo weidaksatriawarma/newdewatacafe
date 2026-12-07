@@ -1,4 +1,5 @@
 ---
+import { tr } from "@/data/tr"
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Menu02Icon, Cancel01Icon, ArrowDown01Icon, InformationCircleIcon, Location01Icon, Call02Icon, Shield01Icon, HelpCircleIcon, Tick02Icon, Sun03Icon, Moon02Icon, ComputerDesk01Icon, Restaurant01Icon, Package01Icon, UserMultiple02Icon, FishFoodIcon, Dish01Icon, DrinkIcon, BeerIcon, IceCream01Icon } from "@hugeicons/core-free-icons"
@@ -6,20 +7,19 @@ import logo from "@/assets/brand/logo-mark.png"
 import logoDark from "@/assets/brand/logo-mark-dark.png"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
-import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { t, pagePath, locales, localeInfo, type Locale, type Slug } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
 import { menuSections, setGroups } from "@/data/menu"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
-const langs: { l: Locale; name: string }[] = [{ l: "id", name: "Bahasa Indonesia" }, { l: "en", name: "English" }]
 
 // Top level: Paket, Menu (dropdown), then three links, then the "Info" dropdown.
 const rest: [Slug, string][] = [["group", c.nav.group], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews]]
 const main = rest
 const sectionIcons: Record<string, typeof Restaurant01Icon> = { seafood: FishFoodIcon, food: Dish01Icon, drinks: DrinkIcon, cocktails: BeerIcon, dessert: IceCream01Icon }
 const groupIcons: Record<string, typeof Package01Icon> = { favorit: FishFoodIcon, menu: Dish01Icon, special: UserMultiple02Icon }
-const packLinks = [{ href: pagePath(locale, "packages"), label: c.packages.all, icon: Package01Icon }, ...setGroups.map((g) => ({ href: pagePath(locale, "packages") + "#g-" + g.id, label: g.title[locale], icon: groupIcons[g.id] ?? Package01Icon }))]
-const menuLinks = [{ href: pagePath(locale, "menu"), label: c.nav.menuAll, icon: Restaurant01Icon }, ...menuSections.map((x) => ({ href: pagePath(locale, "menu") + "#" + x.id, label: x.title[locale], icon: sectionIcons[x.id] ?? Restaurant01Icon }))]
+const packLinks = [{ href: pagePath(locale, "packages"), label: c.packages.all, icon: Package01Icon }, ...setGroups.map((g) => ({ href: pagePath(locale, "packages") + "#g-" + g.id, label: tr(g.title, locale), icon: groupIcons[g.id] ?? Package01Icon }))]
+const menuLinks = [{ href: pagePath(locale, "menu"), label: c.nav.menuAll, icon: Restaurant01Icon }, ...menuSections.map((x) => ({ href: pagePath(locale, "menu") + "#" + x.id, label: tr(x.title, locale), icon: sectionIcons[x.id] ?? Restaurant01Icon }))]
 const info = [
   { href: pagePath(locale, "faq"), slug: "faq", label: c.nav.faqLabel, desc: c.nav.infoDesc.faq, icon: HelpCircleIcon },
   { href: pagePath(locale, "about"), slug: "about", label: c.nav.about, desc: c.nav.infoDesc.about, icon: InformationCircleIcon },
@@ -30,7 +30,7 @@ const info = [
 const themes = [["light", c.nav.theme.light, Sun03Icon], ["dark", c.nav.theme.dark, Moon02Icon], ["system", c.nav.theme.system, ComputerDesk01Icon]] as const
 const dropdowns = [{ label: c.nav.packages, links: packLinks, current: slug === "packages" }, { label: c.nav.menu, links: menuLinks, current: slug === "menu" }]
 const infoActive = info.some((i) => i.slug && i.slug === slug)
-const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+const link = "rounded-full whitespace-nowrap px-2.5 xl:px-4 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
 ---
 
 <!-- Solid navbar: opaque background, always visible, no transparency or blur -->
@@ -39,10 +39,10 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
     <a href={pagePath(locale)} class="flex min-h-11 items-center gap-2.5" aria-label="New Dewata Cafe">
       <Image src={logo} alt="" width={128} height={128} class="size-12 shrink-0 max-[359px]:size-10 dark:hidden xl:size-14" />
       <Image src={logoDark} alt="" width={128} height={128} class="hidden size-12 shrink-0 max-[359px]:size-10 dark:block xl:size-14" />
-      <span class="text-[1.0625rem] max-[359px]:text-sm font-bold leading-tight tracking-tight md:max-lg:hidden lg:text-base lg:whitespace-nowrap xl:text-2xl">New Dewata Cafe</span>
+      <span class="text-[1.0625rem] max-[359px]:text-sm font-bold leading-tight tracking-tight lg:text-base lg:whitespace-nowrap xl:text-2xl">New Dewata Cafe</span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
       {dropdowns.map((d) => (
       <div class="relative" data-dd>
         <button type="button" data-dd-btn aria-expanded="false" aria-current={d.current ? "page" : undefined} class={`${link} inline-flex items-center gap-1.5`}>
@@ -99,7 +99,7 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
     </nav>
 
     <div class="flex items-center gap-1">
-      <div class="relative hidden md:block" data-dd>
+      <div class="relative hidden lg:block" data-dd>
         <button type="button" data-dd-btn aria-expanded="false" aria-label={c.nav.theme.label} class="inline-flex size-11 items-center justify-center rounded-full border transition-colors duration-300 hover:bg-muted">
           <span class="dark:hidden"><HugeiconsIcon icon={Sun03Icon} size={18} strokeWidth={1.7} /></span>
           <span class="hidden dark:inline"><HugeiconsIcon icon={Moon02Icon} size={18} strokeWidth={1.7} /></span>
@@ -119,17 +119,17 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
       </div>
       <div class="relative" data-dd>
         <button type="button" data-dd-btn aria-expanded="false" aria-label={c.nav.switchLabel} class="inline-flex h-11 items-center gap-2 rounded-full border px-3 text-sm font-medium transition-colors duration-300 hover:bg-muted">
-          <Flag locale={locale} class="size-5" />{locale.toUpperCase()}
+          <Flag locale={locale} class="size-5" /><span class="whitespace-nowrap max-[399px]:hidden">{localeInfo(locale).short}</span>
           <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} className="text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] [[aria-expanded=true]_&]:rotate-180" />
         </button>
         <div data-dd-panel hidden class="absolute right-0 top-full z-50 mt-3 w-64 rounded-[1.5rem] border bg-background p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/.3)]">
           <ul class="grid gap-1.5">
-            {langs.map((x) => (
+            {locales.map((x) => (
               <li>
-                <a href={pagePath(x.l, slug)} hreflang={x.l} lang={x.l} aria-current={x.l === locale ? "true" : undefined} class="flex items-center gap-4 rounded-[1.1rem] px-4 py-3.5 transition-colors duration-300 hover:bg-muted aria-[current=true]:bg-muted">
-                  <Flag locale={x.l} class="size-7" />
+                <a href={pagePath(x.code, slug)} hreflang={x.hreflang} lang={x.hreflang} aria-current={x.code === locale ? "true" : undefined} class="flex items-center gap-4 rounded-[1.1rem] px-4 py-3.5 transition-colors duration-300 hover:bg-muted aria-[current=true]:bg-muted">
+                  <Flag locale={x.code} class="size-7" />
                   <span class="flex-1 text-sm font-medium">{x.name}</span>
-                  {x.l === locale && <HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} />}
+                  {x.code === locale && <HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} />}
                 </a>
               </li>
             ))}
@@ -137,7 +137,7 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
         </div>
       </div>
       <a href={pagePath(locale, "reserve")} data-cta="header" class="hidden h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-colors hover:bg-foreground/90 sm:inline-flex">{c.nav.book}</a>
-      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={c.nav.menu} class="inline-flex size-11 items-center justify-center rounded-full border md:hidden">
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label={c.nav.menu} class="inline-flex size-11 items-center justify-center rounded-full border lg:hidden">
         <span data-open><HugeiconsIcon icon={Menu02Icon} size={20} strokeWidth={1.8} /></span>
         <span data-close hidden><HugeiconsIcon icon={Cancel01Icon} size={20} strokeWidth={1.8} /></span>
       </button>
@@ -145,7 +145,7 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
   </div>
 
   <!-- Mobile menu: solid full-screen panel. The list scrolls; the main action is pinned at the bottom and always reachable. -->
-  <div id="menu-panel" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-background md:hidden">
+  <div id="menu-panel" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-background lg:hidden">
     <nav class="flex-1 overflow-y-auto overscroll-contain" aria-label="Mobile">
       <div class="mx-auto flex max-w-7xl flex-col px-5 pb-6 pt-1">
         {dropdowns.map((d, di) => (
@@ -185,8 +185,8 @@ const link = "rounded-full px-4 py-2 text-sm text-muted-foreground transition-co
           ))}
         </div>
         <div class="mt-2 grid grid-cols-2 gap-2">
-          {langs.map((x) => (
-            <a href={pagePath(x.l, slug)} hreflang={x.l} lang={x.l} aria-current={x.l === locale ? "true" : undefined} class="flex h-12 items-center justify-center gap-2 rounded-full border text-sm font-medium transition-transform active:scale-[0.97] aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"><Flag locale={x.l} class="size-5" />{x.name}</a>
+          {locales.map((x) => (
+            <a href={pagePath(x.code, slug)} hreflang={x.hreflang} lang={x.hreflang} aria-current={x.code === locale ? "true" : undefined} class="flex h-12 items-center justify-center gap-2 rounded-full border text-sm font-medium transition-transform active:scale-[0.97] aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"><Flag locale={x.code} class="size-5" />{x.name}</a>
           ))}
         </div>
       </div>

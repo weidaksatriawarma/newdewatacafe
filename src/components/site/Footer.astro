@@ -12,11 +12,10 @@ import mandiri from "@/assets/brand/payments/mandiri.svg"
 import bri from "@/assets/brand/payments/bri.svg"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
-import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { t, pagePath, locales, type Locale, type Slug } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
-const other: Locale = locale === "id" ? "en" : "id"
 // Official marks from Wikimedia Commons (see docs/ASSETS.md). Keys match site.payments; a missing logo falls back to its name as text.
 const payLogos: Record<string, { src: string; width: number; height: number }> = { QRIS: qris, Visa: visa, Mastercard: mastercard, JCB: jcb, Mandiri: mandiri, BRI: bri }
 const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["menu", c.nav.menu], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["about", c.nav.about], ["map", c.nav.map]]
@@ -82,8 +81,10 @@ const socials = [
 
     <div class="mt-16 flex flex-col gap-1 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
       <p>{c.footer.rights} · <a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={pagePath(locale, "privacy")}>{c.footer.privacy}</a></p>
-      <div class="flex items-center gap-5">
-        <a class="inline-flex min-h-11 items-center gap-2 hover:text-foreground" href={pagePath(other, slug)} hreflang={other} lang={other} aria-label={c.nav.switchLabel}><Flag locale={other} class="size-4" />{c.footer.language}: {c.nav.switchTo}</a>
+      <div class="flex flex-wrap items-center gap-x-5">
+        <div class="flex flex-wrap items-center gap-x-4" role="group" aria-label={c.footer.language}>
+          {locales.filter((x) => x.code !== locale).map((x) => <a class="inline-flex min-h-11 items-center gap-2 hover:text-foreground" href={pagePath(x.code, slug)} hreflang={x.hreflang} lang={x.hreflang}><Flag locale={x.code} class="size-4" />{x.name}</a>)}
+        </div>
         <a class="inline-flex min-h-11 items-center gap-1 hover:text-foreground" href="#top"><HugeiconsIcon icon={ArrowUp01Icon} size={14} strokeWidth={1.8} />{c.footer.top}</a>
       </div>
     </div>

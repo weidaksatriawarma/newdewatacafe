@@ -142,3 +142,6 @@ Provided by the owner 2026-12-05. Use as an Astro component with lazy loading an
 - **Delivery (owner, 2026-12-06):** delivery zones are available; ordering via WhatsApp with **Gojek or an online driver**; **delivery fee depends on the area**. Zone list and fee amounts are [TBD]. Shown in `src/data/facilities.ts` (`policies`).
 - **Added by the owner, 2026-12-06:** Balinese dance **every day at 19:00 WITA**; kitchen closes at **23:00**; outside **cake and light snacks allowed**, **outside drinks are charged** (amount [TBD]); **birthday decoration by WhatsApp**; accessibility confirmed as **stairs only** (shown as "Stairs only"; never claim wheelchair access).
 - **Opened in 2010** (owner, 2026-12-06). Shown on the About page as "Sejak 2010". Other history (who founded it, any move or rename) is still [TBD].
+
+## Reply languages (Weida, 2026-12-07)
+Staff reply to guests in **English and Indonesian only**. No Chinese, Russian or Korean replies.

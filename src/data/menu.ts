@@ -4,6 +4,9 @@
 // ("Life" for Live, "Black Paper", "Contreau") are corrected; ingredient lists are otherwise kept as printed.
 // Sets: the 10 sets on the owner's 8 package posters (2026-12-06). The owner said the previous 4 sets were placeholders.
 // Prices are before the 17% tax & service charge.
+import type { Locale } from "./i18n"
+import { tr, portionWord } from "./tr"
+
 type L = { id: string; en: string }
 export type SetLine = { name: L; qty: number; unit: "pcs" | "portion" | "gr" }
 export type MenuSet = {
@@ -72,11 +75,11 @@ export const setGroups = [
 export const setsInGroup = (g: string) => visibleSets.filter((s) => s.group === g)
 
 /** "2 Ikan bakar" / "1 portion Calamari": one line of a set, in the visitor's language. */
-export const setLine = (l: SetLine, locale: "id" | "en") =>
-  l.unit === "gr" ? `${l.name[locale]} ${l.qty} gr` : `${l.qty} ${l.unit === "portion" ? (locale === "id" ? "porsi " : "portion ") : ""}${l.name[locale]}`
+export const setLine = (l: SetLine, locale: Locale) =>
+  l.unit === "gr" ? `${tr(l.name, locale)} ${l.qty} gr` : `${l.qty} ${l.unit === "portion" ? portionWord(locale) : ""}${tr(l.name, locale)}`
 
 /** "Rp 350.000/pasangan": the price as the poster prints it. */
-export const setPrice = (s: MenuSet, locale: "id" | "en") => formatIdr(s.priceIdr) + (s.basis ? s.basis[locale] : "")
+export const setPrice = (s: MenuSet, locale: Locale) => formatIdr(s.priceIdr) + (s.basis ? tr(s.basis, locale) : "")
 
 /** Live seafood pills on the Packages page (prices are in the seafood-by-weight category). */
 export const liveSeafood = ["lobster", "prawn", "crab", "squid", "oyster", "mussel", "fish"] as const

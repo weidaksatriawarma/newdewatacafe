@@ -5,15 +5,23 @@ import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Calendar03Icon } from "@hugeicons/core-free-icons"
-import { id as idLocale, enUS } from "react-day-picker/locale"
+import { id as idLocale, enUS, zhCN, ru as ruLocale, ko as koLocale } from "react-day-picker/locale"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
-import { t, type Locale } from "@/data/i18n"
+import type { Locale, UI } from "@/data/i18n"
 import { buildMessage, makeRef, bookingLink } from "@/lib/whatsapp-message"
 
-type Props = { locale: Locale; sets: { id: string; label: string }[] }
+type Props = {
+  locale: Locale
+  sets: { id: string; label: string; message: string }[]
+  text: UI["rs"] // what the guest reads
+  message: { form: UI["rs"]; msg: UI["msg"]; intl: string } // what the restaurant receives
+  intl: string
+}
+
+const calendars = { id: idLocale, en: enUS, zh: zhCN, ru: ruLocale, ko: koLocale }
 
 const chip =
   "h-11 rounded-full border px-5 text-sm transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none"
@@ -31,8 +39,7 @@ function Chips({ options, value, onChange, label }: { options: readonly string[]
   )
 }
 
-export default function BookingForm({ locale, sets }: Props) {
-  const c = t[locale].rs
+export default function BookingForm({ locale, sets, text: c, message: out, intl }: Props) {
   // Client-only island (client:only), so reading the URL and making the ref code during init is safe.
   const query = useMemo(() => new URLSearchParams(window.location.search), [])
   const [ref] = useState(() => makeRef())
@@ -50,8 +57,14 @@ export default function BookingForm({ locale, sets }: Props) {
   const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d }, [])
   const selected = date ? new Date(`${date}T00:00:00`) : undefined
   const [dateOpen, setDateOpen] = useState(false)
-  const dateLabel = selected ? new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selected) : ""
-  const message = useMemo(() => buildMessage(locale, ref || "NDC-…", { type, date, time, guests, pack, name, notes }), [locale, ref, type, date, time, guests, pack, name, notes])
+  const dateLabel = selected ? new Intl.DateTimeFormat(intl, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selected) : ""
+  const preview = useMemo(() => {
+    // The guest picks in their own language; the message uses the same choice in the restaurant's language.
+    const m = out.form
+    const same = (from: readonly string[], to: readonly string[], v: string) => to[from.indexOf(v)] ?? v
+    const chosen = sets.find((s) => s.label === pack)?.message ?? same(Object.values(c.packOptions), Object.values(m.packOptions), pack)
+    return buildMessage(out.msg, out.intl, ref || "NDC-…", { type: same(c.types, m.types, type), date, time: same(c.times, m.times, time), guests, pack: chosen, name, notes })
+  }, [c, out, sets, ref, type, date, time, guests, pack, name, notes])
   const valid = name.trim().length > 0 && date.length > 0
 
   return (
@@ -62,7 +75,7 @@ export default function BookingForm({ locale, sets }: Props) {
         setTouched(true)
         if (!valid) return
         // Only the booking type and guest count are reported, never the name, notes or message.
-        const go = () => { window.location.href = bookingLink(message) }
+        const go = () => { window.location.href = bookingLink(preview) }
         const w = window as unknown as { ndcTrack?: (e: string, p?: Record<string, string | number | boolean>) => void }
         if (w.ndcTrack) {
           w.ndcTrack("generate_lead", { method: "whatsapp_form", cta: "booking-form", booking_type: type || "none", guests, has_package: pack !== "" })
@@ -82,7 +95,7 @@ export default function BookingForm({ locale, sets }: Props) {
             </Button>
           </PopoverTrigger>
           <PopoverContent align="start" className="w-auto p-0">
-            <Calendar mode="single" locale={locale === "id" ? idLocale : enUS} selected={selected} defaultMonth={selected ?? today} disabled={{ before: today }} onSelect={(d) => { if (d) { setDate(iso(d)); setDateOpen(false) } }} />
+            <Calendar mode="single" locale={calendars[locale]} selected={selected} defaultMonth={selected ?? today} disabled={{ before: today }} onSelect={(d) => { if (d) { setDate(iso(d)); setDateOpen(false) } }} />
           </PopoverContent>
         </Popover></div>
         <div className="grid gap-3">
@@ -121,7 +134,7 @@ export default function BookingForm({ locale, sets }: Props) {
       <div className="rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10">
         <div className="rounded-[calc(2rem-0.375rem)] bg-background p-6 lg:p-8">
           <p className="text-sm font-medium">{c.preview}</p>
-          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{message}</pre>
+          <pre className="mt-3 whitespace-pre-wrap font-sans text-sm leading-relaxed text-muted-foreground">{preview}</pre>
         </div>
       </div>
 

@@ -3,13 +3,14 @@
 // permission:false => shown only while PUBLIC_SHOW_DRAFT is not "false" (release gate, same as menu.ts).
 // Never edit words inside a quote. Never invent reviews, ratings or counts.
 import type { Locale } from "./i18n"
+import { reviewText } from "./tr"
 
 export type Review = {
   id: string
   quote: string
   lang: "id" | "en"
-  translation?: Partial<Record<Locale, string>>
-  source: Record<Locale, string>
+  translation?: { id?: string; en?: string }
+  source: { id: string; en: string }
   permission: boolean
   home?: boolean // shown in the homepage selection; every review is on the Reviews page
 }
@@ -171,7 +172,7 @@ export const homeReviews = visibleReviews.filter((r) => r.home)
  * quote stays verifiable.
  */
 export function localizeReview(r: Review, locale: Locale) {
-  const translated = r.lang !== locale ? r.translation?.[locale] : undefined
+  const translated = r.lang !== locale ? reviewText(r.id, locale, r.translation) : undefined
   return translated
     ? { text: translated, lang: locale, original: { text: r.quote, lang: r.lang } }
     : { text: r.quote, lang: r.lang, original: undefined }
