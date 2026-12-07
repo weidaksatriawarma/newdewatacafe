@@ -6,6 +6,7 @@ import Footer from "@/components/site/Footer.astro"
 import StickyBar from "@/components/site/StickyBar.astro"
 import { t, pagePath, locales, localeInfo, type Locale, type Slug } from "@/data/i18n"
 import { site } from "@/data/site"
+import { links } from "@/data/links"
 import ConsentBar from "@/components/site/ConsentBar.astro"
 import { adsOn, STATS_KEY } from "@/lib/ads"
 import LanguageHint from "@/components/site/LanguageHint.astro"
@@ -13,8 +14,8 @@ import { facilities } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
 import { tr } from "@/data/tr"
 
-interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string }
-const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path } = Astro.props
+interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string; bare?: boolean }
+const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path, bare = false } = Astro.props // bare: no header, footer or sticky bar (/links/)
 const c = t[locale]
 const origin = Astro.site?.origin ?? ""
 // Previews and the dev server must not be indexed (the old site still owns the brand queries). Set PUBLIC_INDEXABLE=true only at launch.
@@ -24,13 +25,17 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined
 const eea = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
 const url = origin + (path ?? pagePath(locale, slug))
 // Per-page title and description live in i18n `seo` (keyword research: docs/SEO_RESEARCH.md). 404 passes its own title.
-const seo = c.seo[slug]
+const seo = slug === "links" ? links[locale] : c.seo[slug]
 const pageTitle = title ?? seo.title
-const pageDesc = description ?? seo.description
+// Bing flags short descriptions: add the name, area and hours (confirmed facts) when one is short. Not for CJK text.
+const baseDesc: string = description ?? seo.description
+const pageDesc = ["zh", "ja", "ko"].includes(locale) || baseDesc.length >= 110
+  ? baseDesc
+  : [baseDesc, baseDesc.includes(site.name) ? "" : `${site.name}, Jimbaran, Bali.`, baseDesc.includes(site.hours.open.slice(0, 2)) ? "" : `${c.footer.hours}.`].filter(Boolean).join(" ")
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
 // Hindi reuses the English images: Pillow here cannot shape Devanagari.
 const ogLocale = locale === "hi" ? "en" : locale
-const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
+const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg").replace("-links.jpg", "-home.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
 // BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
 const navLabels = c.nav as unknown as Record<string, string>
@@ -90,6 +95,8 @@ const schema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Bing Webmaster Tools ownership (added 2026-12-08). Keep it, or Bing unverifies the site. -->
+    <meta name="msvalidate.01" content="48AA1412CED8A0F730A914F38494CF5E" />
     {gtmId && (
       <script is:inline define:vars={{ gtmId, eea, statsKey: STATS_KEY }}>
         window.dataLayer = window.dataLayer || []
@@ -135,13 +142,13 @@ const schema = {
     {locales.map((x) => <link rel="alternate" hreflang={x.hreflang} href={origin + pagePath(x.code, slug)} />)}
     <link rel="alternate" hreflang="x-default" href={origin + pagePath("id", slug)} />
   </head>
-  <body id="top" class="pb-20 md:pb-0" data-slug={slug || "home"}>
+  <body id="top" class:list={[!bare && "pb-20 md:pb-0"]} data-slug={slug || "home"}>
     {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>}
-    <Header locale={locale} slug={slug} />
+    {!bare && <Header locale={locale} slug={slug} />}
     <LanguageHint locale={locale} slug={slug} />
     <main><slot /></main>
-    <Footer locale={locale} slug={slug} />
-    <StickyBar locale={locale} hideOnHero={slug === ""} />
+    {!bare && <Footer locale={locale} slug={slug} />}
+    {!bare && <StickyBar locale={locale} hideOnHero={slug === ""} />}
     {adsOn && <ConsentBar locale={locale} />}
     <script>
       import "@/scripts/track"

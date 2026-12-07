@@ -65,7 +65,7 @@ GA sees a **tap on the WhatsApp button**, not a sent message or a booking. To cl
 2. Quick-chat taps (`whatsapp_chat`) have no ref code. Staff can ask "Dari mana tahu kami?" (where did you hear about us) and note the answer. Optional: add a source line to the message later (ask Weida first, as it changes the message).
 3. Track **closing rate** = bookings / taps per source. That is the number that decides where to spend effort.
 
-**Verified 2026-12-08 on the live site:** a WhatsApp tap sends `generate_lead` (`method`, `cta`) to GA4 `G-CNZRKGPZYP` through GTM `GTM-K6QP8Z83`; `traffic_entry` and `page_view` also send. Tested with the Google Analytics requests blocked, so no test lead was recorded. Still to check in GA4: mark `generate_lead` as a key event.
+**Verified 2026-12-08 on the live site:** a WhatsApp tap sends `generate_lead` (`method`, `cta`) to GA4 `G-CNZRKGPZYP` through GTM `GTM-K6QP8Z83`; `traffic_entry` and `page_view` also send. Tested with the Google Analytics requests blocked, so no test lead was recorded. **Set in GA4 2026-12-08:** account `418689169`, property `dewatacafe.com` (`567496509`): `generate_lead` marked as key event, event data retention changed from 2 to 14 months (user data already 14), Google signals already off. The other account `418611742` "New Dewata Cafe" holds only a property trashed on 5 December 2026 (permanent deletion 9 January 2027); do not use it.
 
 ## 6. Open items
 
@@ -106,3 +106,17 @@ Code: `src/lib/ads.ts` (IDs), `src/scripts/ads.ts` (tags), `src/components/site/
 Rules: no name, number, date or message text; no Meta advanced matching; do not also add the same pixels inside GTM (they would count twice). A tap is not a booking: set a low or no value until the lead sheet (§5) shows the real closing rate.
 
 Tested 2026-12-08 with dummy IDs and external requests blocked: nothing loads before Allow or after Decline; after Allow the events above are queued. **Not yet tested against real ad accounts.** The TikTok loader follows TikTok's standard snippet; compare it with the snippet Events Manager gives when the account exists. Server-side Conversions API is not set up (it needs a server).
+
+## 8. Link page for social bios (added 2026-12-08)
+
+Page: `/links/` (Indonesian, also `/en/links/` and the other languages). Use **these tagged addresses**, so GA4 shows which account brings the WhatsApp taps:
+
+| Where | Address to paste |
+|---|---|
+| Instagram bio | `https://dewatacafe.com/links/?utm_source=instagram&utm_medium=social&utm_campaign=bio` |
+| TikTok bio | `https://dewatacafe.com/links/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
+| Facebook page | `https://dewatacafe.com/links/?utm_source=facebook&utm_medium=social&utm_campaign=bio` |
+| YouTube channel and video descriptions | `https://dewatacafe.com/links/?utm_source=youtube&utm_medium=social&utm_campaign=bio` |
+| Printed card or table QR | `https://dewatacafe.com/links/?utm_source=qr&utm_medium=offline&utm_campaign=table` |
+
+In reports: `generate_lead` by `cta` (`links-whatsapp`, `links-group`, `links-romantic`) and `entry_source` (`campaign:instagram`...). The Google Business Profile should keep the plain home page address, not this one.

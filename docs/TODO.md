@@ -8,29 +8,39 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 
 | | |
 |---|---|
-| **Live now** (commit `29e7314`) | 5 languages (id, en, zh, ru, ko), indexing allowed, WhatsApp tap tracking working |
-| **Ready on the computer, NOT live** | Everything in section 2 |
-| **Biggest problems** | Not in Google yet · old site ranks first for the brand name · no website on the Google Maps profile · no record of which WhatsApp taps become bookings |
+| **Live now** (commit `6c19f8a`, deployed 2026-12-08) | 8 languages, indexing allowed, WhatsApp tap tracking, privacy controls, ads ready but off |
+| **Ready on the computer, NOT live** | The `/links/` page for social bios |
+| **Biggest problems** | Waiting for Google to index · old site ranks first for the brand name · website link on the Maps profile not showing yet · no record of which WhatsApp taps become bookings |
 
-## Next steps, in this order
+## Next steps, by priority
 
-| # | Step | Who | Why here | Time | Done when |
-|---|---|---|---|---|---|
-| 1 | **Approve the privacy text, then deploy** | W, then C | Section 2 helps nobody until it is live | 15 min | `/fr/`, `/ja/`, `/hi/` open on dewatacafe.com |
-| 2 | **Google Business Profile > Website = `https://dewatacafe.com`** | O | Cheapest step with a large effect on brand search and Maps | 5 min | The Maps listing shows a website button |
-| 3 | **Google Search Console:** domain property, submit sitemap, request indexing of `/` and `/en/` | W + C (the DNS record needs W's yes) | Gets the site into Google and shows the search words | 30 min | `site:dewatacafe.com` shows pages (can take days) |
-| 4 | **GA4:** `generate_lead` as key event, retention 14 months, Google signals off | W | Turns taps into a lead report | 10 min | Key event visible in reports |
-| 5 | **Lead sheet:** date, ref code, source, people, booked yes/no, value | O (C can prepare it) | Without it nobody knows which effort makes money | 20 min, then daily | One week filled in |
-| 6 | **Website link** on Instagram, TikTok, Facebook, YouTube | O | Free traffic and brand signal | 15 min | All four link to the site |
-| 7 | **Reviews:** QR card on tables, specific replies to low-star reviews | O | Trust is the biggest sales risk | ongoing | New reviews every week |
+**Done today (2026-12-08):** deploy of 8 languages · Search Console sitemap and indexing request · GA4 key event, 14-month retention, signals off
+
+| # | Priority | Step | Who | Done when |
+|---|---|---|---|---|
+| 1 | Now | Deploy the `/links/` page | W says yes, C | Page opens on dewatacafe.com |
+| 2 | Now | Tagged links in Instagram, TikTok, Facebook, YouTube bios (`ANALYTICS.md` §8) | O | Bios open `/links/` |
+| 3 | Now | Lead sheet: date, source, people, booked, value | C prepares, O fills daily | One week filled in |
+| 4 | This week | Review QR on tables; specific replies to low-star reviews | O | New reviews each week |
+| 5 | This week | Message past agents, guides and group organisers | O | List made and contacted |
+| 6 | In 3 to 7 days | Check indexing in Search Console and the website button on Maps | W + C | Pages indexed, button visible |
+| 7 | This week | Confirm guest photo permission, or C swaps the photos | O | Answer given |
+| 8 | This week | Update the site rating to the current Google figure | W says yes, C | Site matches Google |
+| 9 | 2 to 4 weeks | Group dinner planning sheet for WhatsApp | C writes, O approves | Staff can send it |
+| 10 | 2 to 4 weeks | Three short videos a week | O | Posting regularly |
+| 11 | 2 to 4 weeks | Same contact details on Grab, Traveloka, Expedia, Tripadvisor | O | Listings match |
+| 12 | 2 to 4 weeks | Ask the old developer to redirect `thenewdewatacafe.com` | O | Redirect or removal |
+| 13 | 2 to 4 weeks | Bing Webmaster Tools; speed check on a phone | W + C | Done and recorded |
+| 14 | Before 16 Jan 2027 | Lawyer check, legal business name, 72-hour request process | W + O | Privacy text final |
+| 15 | After 4 weeks of data | Improve titles from search words; consider paid ads | C, O decides ads | Decision from numbers |
 
 ## 1. Done and live
-- [x] Website in Indonesian, English, Chinese, Russian and Korean; domain; indexing allowed
+- [x] Website in Indonesian, English, Chinese, Russian and Korean; domain; indexing allowed (French, Japanese and Hindi added 2026-12-08, see section 2)
 - [x] Booking form that writes the WhatsApp message
 - [x] Google Tag Manager and GA4 `G-CNZRKGPZYP`; a WhatsApp tap sends `generate_lead` (verified on the live site 2026-12-08, without recording a test lead)
 - [x] AI and search crawlers can open the site (21 identities tested, all 200; Cloudflare AI blocking off)
 
-## 2. Done, waiting for deploy
+## 2. Done 2026-12-08
 - [x] French, Japanese, Hindi pages (8 languages, 122 pages), with French and Japanese share images
 - [x] Keyword research for French, Japanese, Hindi and the India market
 - [x] Share images for Chinese, Russian, Korean; language suggestion bar
@@ -41,6 +51,14 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 - [x] Meta Pixel, TikTok Pixel, Google Ads conversion: prepared, off until IDs are set
 - [x] Docs: `BRAND_SEARCH.md`, `LEAD_PLAN.md`, `PRIVACY_PDP.md`, `ANALYTICS.md`
 - [x] Checks 2026-12-08: typecheck, lint, build; 120 pages at 375 and 1280 px
+- [x] Search Console: sitemap resubmitted (status Success), indexing requested for `/` and `/en/`. Property is in the Google account used in the Brave profile "Hosting 2 Main"
+- [~] Google Business Profile website: applied by the owner side, not showing yet (Google review)
+- [x] GA4 (property `dewatacafe.com`, 567496509): `generate_lead` is a key event; event and user data kept 14 months; Google signals off (2026-12-08)
+- [ ] Optional: state "14 months" on the privacy page (needs approval, then deploy)
+
+**Built, not live yet**
+- [x] `/links/` page in 8 languages, footer link, tagged bio addresses (`ANALYTICS.md` §8)
+- [ ] Deploy it
 
 ## 3. Not done
 
@@ -68,22 +86,12 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 - Older red-cloth photos are still in the Gallery
 - Analytics counts a WhatsApp tap, not a sent message or a booking
 
-## 4. Later: more visibility and leads
-
-| # | Task | Who | Note |
-|---|---|---|---|
-| 8 | Right after deploy: check live pages, WhatsApp share previews, speed on a phone | C | Speed was not measured in this round |
-| 9 | Bing Webmaster Tools; Cloudflare Crawler Hints (tells search engines about changes) | W + C | A Cloudflare setting, needs a yes |
-| 10 | Group dinner planning sheet to send on WhatsApp | C writes, O approves | See `LEAD_PLAN.md` |
-| 11 | Message past agents and group organisers; research 20 agencies in Java | O | Main market is groups |
-| 12 | Three short videos a week | O | |
-| 13 | Same name, address, phone and website on Grab, Traveloka, Expedia, Tripadvisor, Masaya Trip | O | |
-| 14 | Improve titles and pages from Search Console search words | C | Needs 4 weeks of data or more |
-| 15 | Monthly: ask ChatGPT, Gemini, Claude, Perplexity about a group seafood dinner in Jimbaran; note the answers | W | |
-| 16 | Paid ads test | W / O | Only after the lead sheet shows closing rate and bill size |
+## 4. Also later
+- Cloudflare Crawler Hints (needs Weida's yes)
+- Monthly: ask ChatGPT, Gemini, Claude and Perplexity about a group seafood dinner in Jimbaran and note the answers
 
 ## Weekly check (10 minutes)
 
 | Date | WhatsApp taps | Bookings | Top source | Brand search position | Google reviews | Next action |
 |---|---|---|---|---|---|---|
-| 2026-12-08 | not read yet | not recorded | not read yet | not indexed | 4.2 from 70 | steps 1 to 3 |
+| 2026-12-08 | not read yet | not recorded | not read yet | not indexed | 4.2 from 70 | deploy `/links/`, bios, lead sheet |

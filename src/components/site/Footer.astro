@@ -14,11 +14,12 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import { t, pagePath, locales, type Locale, type Slug } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
+import { links } from "@/data/links"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
 // Official marks from Wikimedia Commons (see docs/ASSETS.md). Keys match site.payments; a missing logo falls back to its name as text.
 const payLogos: Record<string, { src: string; width: number; height: number }> = { QRIS: qris, Visa: visa, Mastercard: mastercard, JCB: jcb, Mandiri: mandiri, BRI: bri }
-const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["menu", c.nav.menu], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["about", c.nav.about], ["map", c.nav.map]]
+const nav: [Slug, string][] = [["", c.nav.home], ["packages", c.nav.packages], ["menu", c.nav.menu], ["group", c.nav.group], ["romantic", c.nav.romantic], ["events", c.nav.events], ["gallery", c.nav.gallery], ["reviews", c.nav.reviews], ["reserve", c.nav.book], ["links", links[locale].nav], ["about", c.nav.about], ["map", c.nav.map]]
 const socials = [
   ["Instagram", site.social.instagram, InstagramIcon],
   ["YouTube", site.social.youtube, YoutubeIcon],

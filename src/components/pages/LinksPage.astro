@@ -1,0 +1,93 @@
+---
+// "Link in bio" page for Instagram, TikTok, Facebook, YouTube and printed cards. WhatsApp first.
+// Share it with a source tag so analytics knows where taps come from: docs/ANALYTICS.md §8.
+import { Image } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import {
+  ArrowRight01Icon, UserGroupIcon, FavouriteIcon, Calendar03Icon, ServingFoodIcon, Menu01Icon, Image01Icon, StarIcon,
+  Location01Icon, Call02Icon, InstagramIcon, TiktokIcon, YoutubeIcon, Facebook01Icon, Home01Icon,
+} from "@hugeicons/core-free-icons"
+import photo from "@/assets/venue/venue-sunset-pink-sky-flag-beach.jpg"
+import logo from "@/assets/brand/logo-mark.png"
+import logoDark from "@/assets/brand/logo-mark-dark.png"
+import CtaButton from "@/components/site/CtaButton.astro"
+import Flag from "@/components/site/Flag.astro"
+import { t, locales, pagePath, type Locale } from "@/data/i18n"
+import { links } from "@/data/links"
+import { site, whatsappLink } from "@/data/site"
+
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const k = links[locale]
+
+const ask = [
+  [k.group, whatsappLink(c.wa.group), UserGroupIcon, "links-group"],
+  [k.romantic, whatsappLink(c.wa.romantic), FavouriteIcon, "links-romantic"],
+] as const
+const rows = [
+  [c.nav.packages, pagePath(locale, "packages"), ServingFoodIcon],
+  [c.nav.menuAll, pagePath(locale, "menu"), Menu01Icon],
+  [c.nav.book, pagePath(locale, "reserve"), Calendar03Icon],
+  [c.nav.gallery, pagePath(locale, "gallery"), Image01Icon],
+  [c.nav.reviews, pagePath(locale, "reviews"), StarIcon],
+  [c.footer.directions, site.directionsUrl, Location01Icon],
+  [c.phoneDisplay, site.phone.tel, Call02Icon],
+  [c.nav.home, pagePath(locale), Home01Icon],
+] as const
+const socials = [
+  ["Instagram", site.social.instagram, InstagramIcon],
+  ["TikTok", site.social.tiktok, TiktokIcon],
+  ["YouTube", site.social.youtube, YoutubeIcon],
+  ["Facebook", site.social.facebook, Facebook01Icon],
+] as const
+const row = "flex min-h-14 items-center gap-4 rounded-full border bg-background py-1.5 pl-2 pr-5 font-medium outline-none transition-[transform,background-color] duration-300 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]"
+const dot = "grid size-11 shrink-0 place-items-center rounded-full bg-muted"
+---
+
+<div class="mx-auto max-w-md px-4 pb-12 pt-3">
+  <nav aria-label={c.footer.language} class="-mx-2 grid min-h-11 grid-cols-8">
+    {locales.map((x) => (
+      <a href={pagePath(x.code, "links")} hreflang={x.hreflang} lang={x.hreflang} aria-label={x.name} aria-current={x.code === locale ? "true" : undefined} class="grid aspect-square w-full place-items-center rounded-full border border-transparent aria-[current=true]:border-foreground"><Flag locale={x.code} class="size-6" /></a>
+    ))}
+  </nav>
+
+  <header class="mt-4 text-center">
+    <div class="overflow-hidden rounded-[2rem]">
+      <Image src={photo} alt="" widths={[420, 840]} sizes="(min-width: 28rem) 26rem, 100vw" class="aspect-[16/9] w-full object-cover" loading="eager" fetchpriority="high" />
+    </div>
+    <Image src={logo} alt="" width={128} height={128} class="relative mx-auto -mt-10 size-20 rounded-full border bg-background p-2 dark:hidden" />
+    <Image src={logoDark} alt="" width={128} height={128} class="relative mx-auto -mt-10 hidden size-20 rounded-full border bg-background p-2 dark:block" />
+    <h1 class="mt-3 text-3xl font-semibold tracking-tighter">{site.name}</h1>
+    <p class="mt-2 text-pretty text-muted-foreground">{c.hero.sub}</p>
+    <p class="mt-1 text-sm text-muted-foreground">{c.footer.hours}</p>
+  </header>
+
+  <div class="mt-6">
+    <CtaButton large full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="links-whatsapp" class="!h-auto !min-h-16 !w-full !justify-between !whitespace-normal py-2" />
+  </div>
+
+  <ul class="mt-3 grid gap-2.5">
+    {ask.map(([label, href, icon, cta]) => (
+      <li><a href={href} data-cta={cta} class={row}><span class={dot}><HugeiconsIcon icon={icon} size={20} strokeWidth={1.7} /></span><span class="flex-1">{label}</span><HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={1.8} /></a></li>
+    ))}
+  </ul>
+
+  <h2 class="mt-8 text-center text-sm font-medium text-muted-foreground">{k.more}</h2>
+  <ul class="mt-3 grid gap-2.5">
+    {rows.map(([label, href, icon]) => (
+      <li><a href={href} data-cta="links-list" class={row}><span class={dot}><HugeiconsIcon icon={icon} size={20} strokeWidth={1.7} /></span><span class="flex-1">{label}</span><HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={1.8} /></a></li>
+    ))}
+  </ul>
+
+  <h2 class="mt-8 text-center text-sm font-medium text-muted-foreground">{c.footer.follow}</h2>
+  <ul class="mt-3 grid grid-cols-4 gap-2">
+    {socials.map(([label, href, icon]) => (
+      <li><a href={href} data-cta="links-social" target="_blank" rel="noopener" class="grid min-h-20 place-items-center content-center gap-1.5 rounded-3xl border text-xs font-medium transition-[transform,background-color] duration-300 hover:bg-muted active:scale-[0.97]"><HugeiconsIcon icon={icon} size={24} strokeWidth={1.6} />{label}</a></li>
+    ))}
+  </ul>
+
+  <address class="mt-8 text-center text-xs not-italic text-muted-foreground">
+    {site.address}<br />
+    <a href={pagePath(locale, "privacy")} class="inline-flex min-h-11 items-center underline underline-offset-4">{c.footer.privacy}</a>
+  </address>
+</div>

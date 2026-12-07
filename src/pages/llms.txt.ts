@@ -23,6 +23,7 @@ const pages: [Slug, string, string][] = [
   ["map", "Map and directions", "Address, opening hours, Google Maps directions"],
   ["about", "About", "The beach and the restaurant"],
   ["contact", "Contact", "WhatsApp and phone"],
+  ["links", "Official links", "WhatsApp, pages and official social accounts in one place"],
 ]
 
 export const GET: APIRoute = ({ site: origin }) => {

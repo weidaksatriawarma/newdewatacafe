@@ -36,7 +36,7 @@ Sources: [UU 27/2022](https://peraturan.bpk.go.id/Download/224884/UU%20Nomor%202
 
 | Data | From | Goes to | Outside Indonesia | Kept |
 |---|---|---|---|---|
-| Page views, source, device, rough location, button taps | browser | Google Analytics | yes (Google) | [TBD: GA4 retention setting] |
+| Page views, source, device, rough location, button taps | browser | Google Analytics | yes (Google) | 14 months (set 2026-12-08) |
 | IP address, request data | browser | Cloudflare | yes | Cloudflare's log policy |
 | Chat messages | guest | restaurant's WhatsApp | yes (Meta) | [TBD: owner decides] |
 | Ad events (when on) | browser | Meta, TikTok, Google | yes | each platform's policy |
@@ -44,8 +44,8 @@ Sources: [UU 27/2022](https://peraturan.bpk.go.id/Download/224884/UU%20Nomor%202
 ## Open items before 16 January 2027
 
 - [ ] Legal name of the business that is the data controller (PT, CV or person).
-- [ ] Retention: set GA4 to 14 months, then state it on the privacy page; decide how long WhatsApp chats are kept.
-- [ ] In GA4: Google signals off, ads personalisation off, accept Google's data processing terms.
+- [ ] Retention: GA4 is 14 months (done); state it on the privacy page; decide how long WhatsApp chats are kept.
+- [ ] In GA4: Google signals off (confirmed 2026-12-08); still to check: ads personalisation and Google's data processing terms.
 - [ ] Staff: answer access, correction and deletion requests **within 72 hours**.
 - [ ] Decide what to do if data leaks (notify within 72 hours).
 - [ ] Lawyer review of the privacy text and of this assessment, including cross-border transfer wording.

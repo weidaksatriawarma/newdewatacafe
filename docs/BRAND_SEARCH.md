@@ -20,8 +20,8 @@ Goal (Weida, 2026-12-08): searching the brand name shows **dewatacafe.com** firs
 
 ## Needs the owner or Weida, in this order
 
-1. [ ] **Google Business Profile > Website = `https://dewatacafe.com`.** Highest impact, five minutes.
-2. [ ] **Google Search Console:** add the Domain property (DNS TXT record in Cloudflare), submit `sitemap-index.xml`, then "Request indexing" for `/` and `/en/`.
+1. [~] (applied, not showing yet, 2026-12-08) **Google Business Profile > Website = `https://dewatacafe.com`.** Highest impact, five minutes.
+2. [x] (2026-12-08: property already verified; sitemap Success; indexing requested for `/` and `/en/`) **Google Search Console:** add the Domain property (DNS TXT record in Cloudflare), submit `sitemap-index.xml`, then "Request indexing" for `/` and `/en/`.
 3. [ ] Put `https://dewatacafe.com` in the bio of Instagram, TikTok, Facebook and the YouTube channel and video descriptions.
 4. [ ] Update the website on Tripadvisor, GrabFood, Traveloka, Masaya Trip and Expedia listings (ask each partner).
 5. [ ] **Old site:** ask the previous developer to redirect `thenewdewatacafe.com` to `dewatacafe.com` (301) or take it down. Do not copy its content or file complaints without checking who owns the domain.

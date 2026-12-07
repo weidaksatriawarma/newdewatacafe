@@ -10,6 +10,7 @@ import EventsPage from "@/components/pages/EventsPage.astro"
 import FaqPage from "@/components/pages/FaqPage.astro"
 import GalleryPage from "@/components/pages/GalleryPage.astro"
 import GroupPage from "@/components/pages/GroupPage.astro"
+import LinksPage from "@/components/pages/LinksPage.astro"
 import MapPage from "@/components/pages/MapPage.astro"
 import MenuPage from "@/components/pages/MenuPage.astro"
 import PackagesPage from "@/components/pages/PackagesPage.astro"
@@ -21,7 +22,7 @@ import { t, locales, pagePath, type Locale, type Slug } from "@/data/i18n"
 import { faqList, faqSchema, menuSchema, packagesFaq, priceFaq } from "@/lib/seo"
 
 export function getStaticPaths() {
-  const slugs = ["", "about", "agent", "contact", "events", "faq", "gallery", "group", "map", "menu", "packages", "privacy", "reserve", "reviews", "romantic"]
+  const slugs = ["", "about", "agent", "contact", "events", "faq", "gallery", "group", "links", "map", "menu", "packages", "privacy", "reserve", "reviews", "romantic"]
   return locales.map((x) => x.code).filter((x) => x !== "id" && x !== "en").flatMap((lang) => slugs.map((slug) => ({ params: { lang, page: slug || undefined } })))
 }
 
@@ -32,7 +33,7 @@ const origin = Astro.site?.origin ?? ""
 const url = origin + pagePath(locale, slug)
 const pages = {
   "": Home, about: AboutPage, agent: AgentPage, contact: ContactPage, events: EventsPage, faq: FaqPage, gallery: GalleryPage,
-  group: GroupPage, map: MapPage, menu: MenuPage, packages: PackagesPage, privacy: PrivacyPage, reserve: ReservePage, reviews: ReviewsPage, romantic: RomanticPage,
+  group: GroupPage, links: LinksPage, map: MapPage, menu: MenuPage, packages: PackagesPage, privacy: PrivacyPage, reserve: ReservePage, reviews: ReviewsPage, romantic: RomanticPage,
 }
 const Page = pages[slug]
 
@@ -49,4 +50,4 @@ const faq =
 const schema = [...(menu ? [menu] : []), ...(faq ? [faqSchema(faq)] : [])]
 ---
 
-<Layout locale={locale} slug={slug} schema={schema}><Page locale={locale} /></Layout>
+<Layout locale={locale} slug={slug} schema={schema} bare={slug === "links"}><Page locale={locale} /></Layout>

@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (evening): deploy, Search Console, link page
+
+**Done:** deployed `6c19f8a` (verified live). Search Console: sitemap resubmitted (was "Couldn't fetch" since 5 Dec, now Success), indexing requested for `/` and `/en/`; 0 pages indexed at that moment. Built `/links/` in 8 languages (WhatsApp first, pages, social accounts), footer link, tagged bio addresses (`ANALYTICS.md` §8). Link page not yet deployed. GA4 property `dewatacafe.com`: `generate_lead` key event, retention 14 months, signals off.
+
 ## 2026-12-08 (later): French, Japanese, Hindi; brand search; privacy law; ads ready
 
 **Done (local, not deployed):** `/fr/`, `/ja/`, `/hi/` (8 languages, 122 pages); share images for fr and ja; layout fixes for long Japanese and Hindi text on Menu and Packages; llms.txt built from the language list; `WebSite` and `logo` schema; statistics off-switch on the privacy page and cross-border sentence; Meta, TikTok and Google Ads tags prepared behind a consent bar, all off until IDs are set (tested with dummy IDs, external requests blocked); docs `BRAND_SEARCH.md`, `PRIVACY_PDP.md`, `LEAD_PLAN.md`, `ANALYTICS.md` §7.

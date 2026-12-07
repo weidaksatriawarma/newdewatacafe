@@ -23,7 +23,7 @@ export const locales = [
 export const localeInfo = (l: Locale) => locales.find((x) => x.code === l) ?? locales[0]
 /** Language of the WhatsApp message the restaurant receives: Indonesian or English only, so the team can read it. */
 export const messageLocale = (l: Locale): "id" | "en" => localeInfo(l).message
-export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "gallery" | "reviews" | "privacy" | "contact" | "faq" | "agent" | "romantic" | "events" | "menu"
+export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "gallery" | "reviews" | "privacy" | "contact" | "faq" | "agent" | "romantic" | "events" | "menu" | "links"
 
 export const pagePath = (l: Locale, slug: Slug = "") => (l === "id" ? "/" : `/${l}/`) + (slug ? slug + "/" : "")
 export const homePath = (l: Locale) => pagePath(l)
