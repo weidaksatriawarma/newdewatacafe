@@ -8,7 +8,7 @@ Status 2026-12-05: **code done and tested locally. The Google accounts are not c
 
 | Piece | File | Behaviour |
 |---|---|---|
-| GTM loader | `src/layouts/main.astro` | Loads GTM only if `PUBLIC_GTM_ID` is in `.env` (never committed). Consent Mode v2 defaults: analytics granted, ads denied; EEA, UK, Switzerland start denied. |
+| GTM loader | `src/layouts/main.astro` | Loads GTM only if `PUBLIC_GTM_ID` is set. Consent Mode v2 defaults: analytics granted, ads denied; EEA, UK, Switzerland start denied. Loads nothing if the visitor switched statistics off on the privacy page. Legal basis: `PRIVACY_PDP.md`. |
 | Event script | `src/scripts/track.ts` | Pushes events to `dataLayer`. Detects the entry source once per visit. |
 | Booking form | `src/components/booking/BookingForm.tsx` | Sends `generate_lead` (type, guests, has_package only), then opens WhatsApp after 250 ms. |
 | Privacy text | `src/data/i18n.ts` (`pv`) | States GA use and that no name, number or form text is sent. |
@@ -65,10 +65,44 @@ GA sees a **tap on the WhatsApp button**, not a sent message or a booking. To cl
 2. Quick-chat taps (`whatsapp_chat`) have no ref code. Staff can ask "Dari mana tahu kami?" (where did you hear about us) and note the answer. Optional: add a source line to the message later (ask Weida first, as it changes the message).
 3. Track **closing rate** = bookings / taps per source. That is the number that decides where to spend effort.
 
+**Verified 2026-12-08 on the live site:** a WhatsApp tap sends `generate_lead` (`method`, `cta`) to GA4 `G-CNZRKGPZYP` through GTM `GTM-K6QP8Z83`; `traffic_entry` and `page_view` also send. Tested with the Google Analytics requests blocked, so no test lead was recorded. Still to check in GA4: mark `generate_lead` as a key event.
+
 ## 6. Open items
 
 - [ ] Create GA4, GTM, Search Console (needs Weida and the domain).
 - [ ] Set `PUBLIC_GTM_ID` in `.env` and Cloudflare, rebuild, verify in Preview and DebugView.
-- [ ] Decide whether EEA visitors need a consent banner (current: denied by default, no banner; the audience is mainly Indonesian).
+- [x] No banner for statistics (decided 2026-12-08, `PRIVACY_PDP.md`). EEA, UK and Switzerland stay denied by default.
 - [ ] Booking tracking sheet for the owner (ref code reconciliation).
 - [ ] Consider a Cloudflare Web Analytics beacon as a cookieless second source (free, no GTM).
+
+## 7. Paid ads: ready, switched off (added 2026-12-08)
+
+Code: `src/lib/ads.ts` (IDs), `src/scripts/ads.ts` (tags), `src/components/site/ConsentBar.astro` (consent). With no ID set, no pixel code is shipped and no bar is shown.
+
+**To switch on** (only when the owner starts paying for ads):
+
+1. Create the pixel or conversion in the ad account and copy the ID.
+2. Cloudflare > Workers > `newdewatacafe` > Settings > Build > Variables, add what you use:
+
+| Variable | Where to find it | Example shape |
+|---|---|---|
+| `PUBLIC_META_PIXEL_ID` | Meta Events Manager > Data sources | 15 or 16 digits |
+| `PUBLIC_TIKTOK_PIXEL_ID` | TikTok Ads Manager > Assets > Events | `C...` |
+| `PUBLIC_GOOGLE_ADS_ID` | Google Ads > Goals > Conversions > tag setup | `AW-123456789` |
+| `PUBLIC_GOOGLE_ADS_LEAD_LABEL` | same screen, the part after the `/` in `send_to` | letters and digits |
+
+3. Rebuild (push or "Retry build").
+4. Test with Meta Pixel Helper, TikTok Pixel Helper and Google Tag Assistant: press Allow, then tap WhatsApp.
+
+**What is sent** (only after the visitor presses Allow):
+
+| Site action | Meta | TikTok | Google Ads |
+|---|---|---|---|
+| Page view | `PageView` | page | tag config |
+| WhatsApp button | `Contact` | `Contact` | lead conversion |
+| Booking form sent to WhatsApp | `Lead` | `SubmitForm` | lead conversion |
+| Call button | `Contact` | `Contact` | none |
+
+Rules: no name, number, date or message text; no Meta advanced matching; do not also add the same pixels inside GTM (they would count twice). A tap is not a booking: set a low or no value until the lead sheet (§5) shows the real closing rate.
+
+Tested 2026-12-08 with dummy IDs and external requests blocked: nothing loads before Allow or after Decline; after Allow the events above are queued. **Not yet tested against real ad accounts.** The TikTok loader follows TikTok's standard snippet; compare it with the snippet Events Manager gives when the account exists. Server-side Conversions API is not set up (it needs a server).

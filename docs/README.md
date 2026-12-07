@@ -54,4 +54,5 @@ Start here. All project context lives in these files so any person or AI session
 
 Weida reviews these docs and answers the blocking open questions (see `EXECUTION_PLAN.md` "Blockers"). Then **Step 1: design direction**.
 
+- `TODO.md`: the current to-do list. `BRAND_SEARCH.md`: rank for the brand name. `LEAD_PLAN.md`: getting leads. `PRIVACY_PDP.md`: privacy law and consent.
 - `MULTILINGUAL_SEO_GEO.md`: the five languages, SEO and GEO built, lead actions and open items.

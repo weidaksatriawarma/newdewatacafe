@@ -122,11 +122,11 @@ const link = "rounded-full whitespace-nowrap px-2.5 xl:px-4 py-2 text-sm text-mu
           <Flag locale={locale} class="size-5" /><span class="whitespace-nowrap max-[399px]:hidden">{localeInfo(locale).short}</span>
           <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} className="text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] [[aria-expanded=true]_&]:rotate-180" />
         </button>
-        <div data-dd-panel hidden class="absolute right-0 top-full z-50 mt-3 w-64 rounded-[1.5rem] border bg-background p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/.3)]">
-          <ul class="grid gap-1.5">
+        <div data-dd-panel hidden class="absolute right-0 top-full z-50 mt-3 max-h-[calc(100dvh-6rem)] w-64 overflow-y-auto rounded-[1.5rem] border bg-background p-3 shadow-[0_24px_60px_-24px_rgb(0_0_0/.3)]">
+          <ul class="grid gap-0.5">
             {locales.map((x) => (
               <li>
-                <a href={pagePath(x.code, slug)} hreflang={x.hreflang} lang={x.hreflang} aria-current={x.code === locale ? "true" : undefined} class="flex items-center gap-4 rounded-[1.1rem] px-4 py-3.5 transition-colors duration-300 hover:bg-muted aria-[current=true]:bg-muted">
+                <a href={pagePath(x.code, slug)} hreflang={x.hreflang} lang={x.hreflang} aria-current={x.code === locale ? "true" : undefined} class="flex items-center gap-4 rounded-[1.1rem] px-4 py-2.5 transition-colors duration-300 hover:bg-muted aria-[current=true]:bg-muted">
                   <Flag locale={x.code} class="size-7" />
                   <span class="flex-1 text-sm font-medium">{x.name}</span>
                   {x.code === locale && <HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} />}

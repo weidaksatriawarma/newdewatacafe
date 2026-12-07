@@ -23,5 +23,11 @@
 html:lang(zh-CN) :is(h1, h2, h3, p, a, span, button), html:lang(ko) :is(h1, h2, h3, p, a, span, button) { letter-spacing: normal; }
 html:lang(zh-CN) :is(h1, h2), html:lang(ko) :is(h1, h2) { line-height: 1.2; }
 html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* Japanese and Hindi: no tight tracking; Devanagari vowel signs need taller lines. */
+html:lang(ja) :is(h1, h2, h3, p, a, span, button), html:lang(hi) :is(h1, h2, h3, p, a, span, button) { letter-spacing: normal; }
+html:lang(ja) :is(h1, h2) { line-height: 1.25; }
+html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; overflow-wrap: anywhere; }
+html:lang(hi) :is(h1, h2, h3) { line-height: 1.35; }
+html:lang(fr) :is(h1, h2, h3) { overflow-wrap: break-word; }
 /* Russian words are long: let headlines break rather than overflow on phones. */
 html:lang(ru) :is(h1, h2, h3) { overflow-wrap: break-word; hyphens: auto; }

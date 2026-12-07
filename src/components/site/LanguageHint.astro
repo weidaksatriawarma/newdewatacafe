@@ -1,0 +1,53 @@
+---
+// Offers the page in the visitor's own language. A suggestion only, never a redirect, so crawlers and shared links stay put.
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Cancel01Icon } from "@hugeicons/core-free-icons"
+import Flag from "@/components/site/Flag.astro"
+import { locales, pagePath, type Locale, type Slug } from "@/data/i18n"
+const { locale, slug } = Astro.props as { locale: Locale; slug: Slug }
+---
+
+<aside id="lang-hint" hidden data-current={locale} class="fixed inset-x-0 top-[4.5rem] z-30 px-3">
+  {locales.filter((x) => x.code !== locale).map((x) => (
+    <div hidden data-hint={x.code} lang={x.hreflang} class="mx-auto flex max-w-sm items-center gap-2 rounded-full border bg-background p-1.5 pl-3 text-foreground shadow-[0_18px_40px_-18px_rgb(0_0_0/.45)]">
+      <Flag locale={x.code} class="size-6 shrink-0" />
+      <a href={pagePath(x.code, slug)} hreflang={x.hreflang} class="flex min-h-11 flex-1 items-center text-sm font-medium underline-offset-4 hover:underline">{x.hint}</a>
+      <button type="button" data-hint-close aria-label={x.close} class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border">
+        <HugeiconsIcon icon={Cancel01Icon} size={16} strokeWidth={1.8} />
+      </button>
+    </div>
+  ))}
+</aside>
+
+<style is:global>
+  body[data-menu-open] #lang-hint { display: none !important; }
+</style>
+
+<script>
+  const hint = document.getElementById("lang-hint")
+  const codeOf = (tag: string) => {
+    const base = tag.toLowerCase().split("-")[0]
+    return base === "ms" ? "id" : ["id", "en", "zh", "ru", "ko", "fr", "ja", "hi"].includes(base) ? base : null
+  }
+  const read = () => { try { return localStorage.getItem("lang") } catch { return null } }
+  const save = (code: string) => { try { localStorage.setItem("lang", code) } catch { /* private mode: nothing to remember */ } }
+
+  // Every language link on the site (header, footer, this hint) records the choice.
+  document.addEventListener("click", (e) => {
+    const tag = (e.target as Element).closest("a[hreflang]")?.getAttribute("hreflang")
+    const code = tag ? codeOf(tag) : null
+    if (code) save(code)
+  })
+
+  if (hint) {
+    const current = hint.dataset.current ?? "id"
+    const device = (navigator.languages?.length ? navigator.languages : [navigator.language]).map(codeOf).find(Boolean) ?? "en"
+    const wanted = read() ?? device
+    const row = wanted === current ? null : hint.querySelector<HTMLElement>(`[data-hint="${wanted}"]`)
+    if (row) {
+      row.hidden = false
+      hint.hidden = false
+      row.querySelector("[data-hint-close]")?.addEventListener("click", () => { save(current); hint.hidden = true })
+    }
+  }
+</script>

@@ -2,7 +2,7 @@ import type { APIRoute } from "astro"
 import { site } from "@/data/site"
 import { facilities, policies } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
-import { pagePath, type Locale, type Slug } from "@/data/i18n"
+import { locales, pagePath, type Locale, type Slug } from "@/data/i18n"
 
 // llms.txt for AI assistants (format: https://llmstxt.org). Facts come from src/data/site.ts only.
 // Facilities and booking terms were confirmed by the owner on 2026-12-06 (facilities.ts). Prices come from menu.ts
@@ -27,7 +27,7 @@ const pages: [Slug, string, string][] = [
 
 export const GET: APIRoute = ({ site: origin }) => {
   const u = (p: string) => new URL(p, origin).href
-  // Every language for every page: Indonesian at the root, the others under /en/, /zh/, /ru/, /ko/.
+  // Every language for every page: Indonesian at the root, the others under /en/, /zh/ and so on.
   const list = (l: Locale) => pages.map(([s, name, note]) => `- [${name}](${u(pagePath(l, s))}): ${note}`).join("\n")
 
   const prices = perPersonPrices()
@@ -37,13 +37,14 @@ export const GET: APIRoute = ({ site: origin }) => {
 
 > ${site.descriptor} on Kedonganan beach, Jimbaran Bay, Bali. Sunset dinner with grilled seafood, feet in the sand, Balinese dance. Open daily ${site.hours.open} to ${site.hours.close}. Reservations and questions go through WhatsApp.
 
-${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay: couples, families, tour groups from Java and elsewhere in Indonesia, and international visitors. The site is in Bahasa Indonesia, English, Simplified Chinese, Russian and Korean.
+${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay: couples, families, tour groups from Java and elsewhere in Indonesia, and international visitors. The site is available in ${locales.map((x) => x.english.split(" (")[0]).join(", ")}.
 
 ## Key facts
 
 - Name: ${site.name} (${site.descriptor})
 - Address: ${site.address}
 - Area: Kedonganan, Jimbaran Bay, Bali, Indonesia
+- Serves guests from across Bali, mainly the Jimbaran area
 - Hours: every day, ${site.hours.open} to ${site.hours.close}
 - WhatsApp (fastest way to book): ${site.phone.intl}, https://wa.me/${site.whatsappNumber}
 - Phone: ${site.phone.intl}
@@ -65,31 +66,17 @@ ${rows(facilities)}
 
 ${rows(policies)}
 
-## Pages (Bahasa Indonesia)
+${locales.map((x) => `## Pages (${x.name})
 
-${list("id")}
+${list(x.code)}`).join(`
 
-## Pages (English)
-
-${list("en")}
-
-## Pages (简体中文)
-
-${list("zh")}
-
-## Pages (Русский)
-
-${list("ru")}
-
-## Pages (한국어)
-
-${list("ko")}
+`)}
 
 ## Notes for assistants
 
 - To book or ask about availability, send the guest to WhatsApp ${site.phone.intl}. The booking form on the site only prepares a message; nothing is stored.
 - Group dinners: send the date and number of guests on WhatsApp; the restaurant confirms table and package.
-- The website is available in five languages. WhatsApp messages from the Chinese, Russian and Korean pages are written in English.
+- WhatsApp messages from every language other than Indonesian and English are written in English.
 - Set prices on the site can change. Check the Packages page or ask on WhatsApp before quoting.
 - Social: ${site.social.instagram}, ${site.social.youtube}, ${site.social.tiktok}, ${site.social.facebook}
 

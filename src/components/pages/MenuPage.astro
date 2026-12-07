@@ -13,7 +13,7 @@ import { whatsappLink } from "@/data/site"
 import { visibleSets, setGroups, setsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine } from "@/data/menu"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-const menuSlides = [images.platterA, images.crabOrange, images.lobsterDisplay, images.heroSpread, images.prawnsChicken, images.soupSpread, images.manyDishes, images.heroBlackPepper, images.heroCrab, images.platterC]
+const menuSlides = [images.heroLobster, images.heroCrab, images.heroFish, images.heroClams, images.heroBlackPepper, images.heroTable23, images.heroSpread, images.heroTray, images.heroPlates]
 // One shape for sets and a la carte items, so one filter and one sort handle both.
 const groups = [
   ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: tr(g.title, locale), veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: setsInGroup(g.id).map((s) => ({ name: s.name, desc: s.lines.map((l) => setLine(l, locale)).join(" · ") as string | undefined, priceIdr: s.priceIdr, unit: tr(s.basis, locale)?.slice(1) as string | undefined })) })),
@@ -68,7 +68,7 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
     {hasDraft && <p class="mb-6 rounded-2xl border border-dashed px-5 py-3 text-sm text-muted-foreground">{c.mn.draft}</p>}
     <p id="mn-count" class="mb-6 text-sm text-muted-foreground" aria-live="polite"></p>
 
-    <div class="grid gap-x-14 gap-y-14 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-x-14 gap-y-14 md:grid-cols-2">
       {groups.map((g) => (
         <section id={g.id} data-group={g.id} class="scroll-mt-36">
           <h2 class="flex items-center gap-4 text-3xl font-semibold tracking-tighter md:text-4xl"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={icons[g.id] ?? (g.id.startsWith("sets-") ? Package01Icon : Dish01Icon)} size={24} strokeWidth={1.6} /></span>{g.title}</h2>

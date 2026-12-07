@@ -6,6 +6,24 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (later): French, Japanese, Hindi; brand search; privacy law; ads ready
+
+**Done (local, not deployed):** `/fr/`, `/ja/`, `/hi/` (8 languages, 122 pages); share images for fr and ja; layout fixes for long Japanese and Hindi text on Menu and Packages; llms.txt built from the language list; `WebSite` and `logo` schema; statistics off-switch on the privacy page and cross-border sentence; Meta, TikTok and Google Ads tags prepared behind a consent bar, all off until IDs are set (tested with dummy IDs, external requests blocked); docs `BRAND_SEARCH.md`, `PRIVACY_PDP.md`, `LEAD_PLAN.md`, `ANALYTICS.md` §7.
+
+**Found:** `dewatacafe.com` is not indexed by Google yet; the brand search is led by the old site; the Google Business Profile has no website link; Google showed 4.2 from 70 reviews (site still says 4.1 from 68); PP 33/2026 applies from 16 January 2027.
+
+**Decisions:** statistics stay on by default without a banner (legitimate interest, assessment written), denied by default in EEA/UK/CH; ads need consent everywhere. Not legal advice.
+
+**Open:** see `TODO.md` C.
+
+## 2026-12-08: package photos, language suggestion, share images, privacy text
+
+**Done (local, not deployed):** cream background on the 10 package photos; Packages and Menu slideshows use the newer photos (no red-cloth shots); language suggestion bar; share images for zh, ru, ko; privacy policy without Draft or TBD text and indexable again; all 45 zh, ru, ko pages checked at 375 and 1280 px; fixed overlapping cards on the Russian group page and the Korean privacy date.
+
+**Decisions:** unknown privacy facts (legal entity name, retention period) were left out, not invented.
+
+**Open:** owner approval of the privacy text; legal entity name if one exists; native proofreading; red-cloth photos still in the Gallery.
+
 ## 2026-12-07: five languages, keyword research, GEO
 
 **Done:** Simplified Chinese, Russian and Korean (all 15 pages each, 77 pages built); language menu with 5 flags; Keyword Planner research (`docs/seo-research/keyword-planner-2026-12-07.md`); keyword titles per language; price range and facilities in JSON-LD; price FAQ computed from menu data; `llms.txt` refreshed; booking script no longer ships every language (68 KB to 35 KB gzipped); header fixed at 768 and 1024 px (tablets now use the menu button).

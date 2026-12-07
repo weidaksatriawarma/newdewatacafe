@@ -57,7 +57,10 @@ const base = (): Row => ({
 })
 
 window.dataLayer = window.dataLayer || []
-window.ndcTrack = (event, params = {}) => { window.dataLayer.push({ event, ...base(), ...params }) }
+window.ndcTrack = (event, params = {}) => {
+  window.dataLayer.push({ event, ...base(), ...params })
+  window.dispatchEvent(new CustomEvent("ndc:track", { detail: { event, ...params } })) // for the ad pixels (scripts/ads.ts)
+}
 
 // Once per visit: tell GA which AI assistant (or other source) sent the visitor, as an event-scoped dimension.
 if (announce) window.ndcTrack("traffic_entry", { ai_assistant: first.ai || undefined, referrer_host: first.refHost || undefined })

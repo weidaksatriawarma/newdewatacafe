@@ -4,8 +4,11 @@ import type { Locale } from "./i18n"
 import * as zh from "./locales/zh"
 import * as ru from "./locales/ru"
 import * as ko from "./locales/ko"
+import * as fr from "./locales/fr"
+import * as ja from "./locales/ja"
+import * as hi from "./locales/hi"
 
-const added = { zh, ru, ko }
+const added = { zh, ru, ko, fr, ja, hi }
 type Pair = { id: string; en: string }
 
 export function tr(text: Pair, locale: Locale): string

@@ -145,3 +145,5 @@ Provided by the owner 2026-12-05. Use as an Astro component with lazy loading an
 
 ## Reply languages (Weida, 2026-12-07)
 Staff reply to guests in **English and Indonesian only**. No Chinese, Russian or Korean replies.
+
+- **Area served (Weida, 2026-12-08):** almost all of Bali, especially around Jimbaran. This is not confirmation of delivery to all of Bali: delivery stays "selected zones" until the owner gives the zone list.

@@ -1,5 +1,5 @@
 ---
-// Simplified Chinese, Russian and Korean. Indonesian (root) and English (/en/) keep their own files,
+// Every added language (all except Indonesian and English). Indonesian (root) and English (/en/) keep their own files,
 // which take priority over this route.
 import Layout from "@/layouts/main.astro"
 import Home from "@/components/home/Home.astro"
@@ -17,12 +17,12 @@ import PrivacyPage from "@/components/pages/PrivacyPage.astro"
 import ReservePage from "@/components/pages/ReservePage.astro"
 import ReviewsPage from "@/components/pages/ReviewsPage.astro"
 import RomanticPage from "@/components/pages/RomanticPage.astro"
-import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { t, locales, pagePath, type Locale, type Slug } from "@/data/i18n"
 import { faqList, faqSchema, menuSchema, packagesFaq, priceFaq } from "@/lib/seo"
 
 export function getStaticPaths() {
   const slugs = ["", "about", "agent", "contact", "events", "faq", "gallery", "group", "map", "menu", "packages", "privacy", "reserve", "reviews", "romantic"]
-  return ["zh", "ru", "ko"].flatMap((lang) => slugs.map((slug) => ({ params: { lang, page: slug || undefined } })))
+  return locales.map((x) => x.code).filter((x) => x !== "id" && x !== "en").flatMap((lang) => slugs.map((slug) => ({ params: { lang, page: slug || undefined } })))
 }
 
 const locale = Astro.params.lang as Locale

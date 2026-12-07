@@ -4,8 +4,11 @@ import "@/styles/motion.css"
 import Header from "@/components/site/Header.astro"
 import Footer from "@/components/site/Footer.astro"
 import StickyBar from "@/components/site/StickyBar.astro"
-import { t, pagePath, locales, localeInfo, messageLocale, type Locale, type Slug } from "@/data/i18n"
+import { t, pagePath, locales, localeInfo, type Locale, type Slug } from "@/data/i18n"
 import { site } from "@/data/site"
+import ConsentBar from "@/components/site/ConsentBar.astro"
+import { adsOn, STATS_KEY } from "@/lib/ads"
+import LanguageHint from "@/components/site/LanguageHint.astro"
 import { facilities } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
 import { tr } from "@/data/tr"
@@ -25,8 +28,8 @@ const seo = c.seo[slug]
 const pageTitle = title ?? seo.title
 const pageDesc = description ?? seo.description
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
-// zh, ru and ko reuse the English images (scripts/make-og.py has no CJK or Cyrillic text yet).
-const ogLocale = messageLocale(locale)
+// Hindi reuses the English images: Pillow here cannot shape Devanagari.
+const ogLocale = locale === "hi" ? "en" : locale
 const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
 // BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
@@ -42,6 +45,11 @@ const breadcrumb =
           { "@type": "ListItem", position: 2, name: crumbLabel, item: url },
         ],
       }
+    : null
+// Site name for Google results and brand searches: only on the domain root (docs/BRAND_SEARCH.md).
+const webSite =
+  !slug && !path && !noindex && locale === "id"
+    ? { "@context": "https://schema.org", "@type": "WebSite", "@id": origin + "/#website", name: site.name, alternateName: ["The New Dewata Cafe", "dewatacafe.com"], url: origin + "/", publisher: { "@id": origin + "/#restaurant" } }
     : null
 const prices = perPersonPrices()
 const schema = {
@@ -59,10 +67,12 @@ const schema = {
     .map((f) => ({ "@type": "LocationFeatureSpecification", name: tr(f.label, locale), value: tr(f.detail, locale) })),
   url: origin + pagePath(locale),
   image: `${origin}/og/${ogLocale}-home.jpg?v=2`,
+  logo: `${origin}/apple-touch-icon.png`,
   telephone: "+62 819 9911 7551",
   contactPoint: { "@type": "ContactPoint", contactType: "reservations", telephone: "+62 819 9911 7551", availableLanguage: ["id", "en"] },
   servesCuisine: "Seafood",
-  areaServed: "Jimbaran, Bali",
+  // Owner side, 2026-12-08: guests from almost all of Bali, mostly around Jimbaran.
+  areaServed: ["Jimbaran", "Kedonganan", "Bali"],
   menu: origin + pagePath(locale, "menu"),
   hasMenu: origin + pagePath(locale, "menu"),
   paymentAccepted: site.payments.join(", "),
@@ -81,13 +91,16 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     {gtmId && (
-      <script is:inline define:vars={{ gtmId, eea }}>
+      <script is:inline define:vars={{ gtmId, eea, statsKey: STATS_KEY }}>
         window.dataLayer = window.dataLayer || []
         function gtag() { dataLayer.push(arguments) }
+        // Visitor switched statistics off on the privacy page: load no Google tag at all.
+        var off = false
+        try { off = localStorage.getItem(statsKey) === "no" } catch (e) {}
         // Consent Mode v2: analytics on, ads off. Visitors in the EEA, UK and Switzerland start denied (cookieless pings only).
         gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: eea })
         gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" })
-        ;(function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f) })(window, document, "script", "dataLayer", gtmId)
+        ;if (!off) (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f) })(window, document, "script", "dataLayer", gtmId)
       </script>
     )}
     <!-- Theme before first paint (Tailwind dark-mode docs): dark class from localStorage.theme or OS preference -->
@@ -100,7 +113,7 @@ const schema = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
-    <meta name="robots" content={indexable && !noindex && slug !== "privacy" ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+    <meta name="robots" content={indexable && !noindex ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -116,6 +129,7 @@ const schema = {
     {locales.filter((x) => x.code !== locale).map((x) => <meta property="og:locale:alternate" content={x.og} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {webSite && <script type="application/ld+json" set:html={JSON.stringify(webSite)} />}
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
     {locales.map((x) => <link rel="alternate" hreflang={x.hreflang} href={origin + pagePath(x.code, slug)} />)}
@@ -124,9 +138,11 @@ const schema = {
   <body id="top" class="pb-20 md:pb-0" data-slug={slug || "home"}>
     {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>}
     <Header locale={locale} slug={slug} />
+    <LanguageHint locale={locale} slug={slug} />
     <main><slot /></main>
     <Footer locale={locale} slug={slug} />
     <StickyBar locale={locale} hideOnHero={slug === ""} />
+    {adsOn && <ConsentBar locale={locale} />}
     <script>
       import "@/scripts/track"
     </script>

@@ -1,0 +1,46 @@
+---
+// Shown only when a paid-ads ID is set. Not blocking, equal-weight buttons, asked once.
+// Phones: under the header, so it never covers the booking or WhatsApp buttons.
+import { consent } from "@/data/consent"
+import { pagePath, type Locale } from "@/data/i18n"
+const { locale } = Astro.props as { locale: Locale }
+const c = consent[locale]
+const btn = "inline-flex h-11 flex-1 items-center justify-center rounded-full border px-5 text-sm font-medium active:scale-[0.97]"
+---
+
+<aside id="consent-bar" hidden class="fixed inset-x-0 top-[4.5rem] z-40 px-3 md:bottom-4 md:left-auto md:right-4 md:top-auto md:w-96 md:px-0">
+  <div class="rounded-[1.5rem] border bg-background p-4 text-foreground shadow-[0_18px_40px_-18px_rgb(0_0_0/.45)]">
+    <p class="text-sm">{c.bar} <a href={pagePath(locale, "privacy")} class="underline underline-offset-4">{c.more}</a></p>
+    <div class="mt-3 flex gap-2">
+      <button type="button" data-consent="no" class={btn}>{c.decline}</button>
+      <button type="button" data-consent="yes" class={btn}>{c.accept}</button>
+    </div>
+  </div>
+</aside>
+
+<style is:global>
+  body[data-menu-open] #consent-bar { display: none !important; }
+  /* One bar at a time at the top on phones: the language suggestion waits. */
+  @media (width < 48rem) { body:has(#consent-bar:not([hidden])) #lang-hint { display: none; } }
+</style>
+
+<script>
+  import { adsOn, ADS_KEY } from "@/lib/ads"
+  import { startAds } from "@/scripts/ads"
+
+  const bar = document.getElementById("consent-bar")
+  if (bar && adsOn) {
+    let choice: string | null = null
+    try { choice = localStorage.getItem(ADS_KEY) } catch { /* private mode: ask again next page */ }
+    if (choice === "yes") startAds()
+    else if (!choice) bar.hidden = false
+    bar.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const answer = b.dataset.consent ?? "no"
+        try { localStorage.setItem(ADS_KEY, answer) } catch { /* nothing to remember */ }
+        bar.hidden = true
+        if (answer === "yes") startAds()
+      }),
+    )
+  }
+</script>

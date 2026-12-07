@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Calendar03Icon } from "@hugeicons/core-free-icons"
-import { id as idLocale, enUS, zhCN, ru as ruLocale, ko as koLocale } from "react-day-picker/locale"
+import { id as idLocale, enUS, zhCN, ru as ruLocale, ko as koLocale, fr as frLocale, ja as jaLocale, hi as hiLocale } from "react-day-picker/locale"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
@@ -21,7 +21,7 @@ type Props = {
   intl: string
 }
 
-const calendars = { id: idLocale, en: enUS, zh: zhCN, ru: ruLocale, ko: koLocale }
+const calendars = { id: idLocale, en: enUS, zh: zhCN, ru: ruLocale, ko: koLocale, fr: frLocale, ja: jaLocale, hi: hiLocale }
 
 const chip =
   "h-11 rounded-full border px-5 text-sm transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none"
