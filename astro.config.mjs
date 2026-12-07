@@ -9,6 +9,8 @@ import sitemap from "@astrojs/sitemap"
 // SITE_URL is the real public origin (set at deploy). TODO [TBD]: dewatacafe.com is not bought yet; never hardcode it here.
 export default defineConfig({
   site: process.env.SITE_URL ?? "http://localhost:4321",
+  // CSS goes inside each page: no render-blocking request before the first paint.
+  build: { inlineStylesheets: "always" },
   vite: {
     plugins: [tailwindcss()],
   },

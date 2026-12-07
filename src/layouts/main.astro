@@ -107,7 +107,22 @@ const schema = {
         // Consent Mode v2: analytics on, ads off. Visitors in the EEA, UK and Switzerland start denied (cookieless pings only).
         gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: eea })
         gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" })
-        ;if (!off) (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f) })(window, document, "script", "dataLayer", gtmId)
+        ;if (!off) {
+          // Events queue in dataLayer from the start. The Google scripts (300 KB) wait until the page has
+          // finished loading, or the first touch or key press, whichever comes first (phone speed).
+          dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" })
+          var loaded = false
+          var loadGtm = function () {
+            if (loaded) return
+            loaded = true
+            var j = document.createElement("script")
+            j.async = true
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId
+            document.head.appendChild(j)
+          }
+          ;["pointerdown", "keydown", "touchstart"].forEach(function (e) { addEventListener(e, loadGtm, { once: true, passive: true }) })
+          addEventListener("load", function () { if ("requestIdleCallback" in window) requestIdleCallback(loadGtm, { timeout: 1500 }); else setTimeout(loadGtm, 200) })
+        }
       </script>
     )}
     <!-- Theme before first paint (Tailwind dark-mode docs): dark class from localStorage.theme or OS preference -->

@@ -13,8 +13,8 @@ const { id, title, label, note, dark = false } = Astro.props
       <span class="absolute inset-0 grid place-items-center text-white"><HugeiconsIcon icon={PlayCircle02Icon} size={64} strokeWidth={1.2} /></span>
     </button>
   </div>
-  <p class:list={["mt-3 line-clamp-2 min-h-10 text-sm", dark ? "text-background/70" : "text-muted-foreground"]}>{title}</p>
-  {note && <p class:list={["mt-1 text-xs", dark ? "text-background/60" : "text-muted-foreground"]}>[{note}]</p>}
+  <p class:list={["mt-3 line-clamp-2 min-h-10 text-sm", dark ? "text-background/90" : "text-muted-foreground"]}>{title}</p>
+  {note && <p class:list={["mt-1 text-xs", dark ? "text-background/85" : "text-muted-foreground"]}>[{note}]</p>}
 </div>
 
 <script>

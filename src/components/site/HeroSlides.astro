@@ -15,7 +15,10 @@ const c = t[locale]
 <div class="absolute inset-0 -z-10">
   {slides.map((h, i) => (
     <div class="hero-slide absolute inset-0" data-active={i === 0 ? "true" : "false"} aria-hidden={i === 0 ? "false" : "true"}>
-      <Picture src={h.src} alt={tr(h.alt, locale)} formats={["avif", "webp"]} widths={[640, 1080]} sizes="100vw" loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} class="size-full object-cover" />
+      {/* Only the first photo is on the page at load; the others wait in a <template> until they are about to show (phone speed). */}
+      {i === 0
+        ? <Picture src={h.src} alt={tr(h.alt, locale)} formats={["avif", "webp"]} widths={[640, 828, 1080]} sizes="100vw" loading="eager" fetchpriority="high" class="size-full object-cover" />
+        : <template><Picture src={h.src} alt={tr(h.alt, locale)} formats={["avif", "webp"]} widths={[640, 828, 1080]} sizes="100vw" loading="eager" fetchpriority="low" class="size-full object-cover" /></template>}
     </div>
   ))}
   <div class={`absolute inset-0 bg-gradient-to-t ${gradient}`}></div>
@@ -34,8 +37,14 @@ const c = t[locale]
     const dots = [...hero.querySelectorAll<HTMLButtonElement>("[data-hero-dot]")]
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
     let i = 0, timer = 0, startX = 0, swiped = false
+    const load = (n: number) => {
+      const tpl = slides[(n + slides.length) % slides.length].querySelector<HTMLTemplateElement>(":scope > template")
+      tpl?.replaceWith(tpl.content)
+    }
     const show = (n: number) => {
       i = (n + slides.length) % slides.length
+      load(i)
+      load(i + 1)
       slides.forEach((s, k) => { s.dataset.active = String(k === i); s.setAttribute("aria-hidden", String(k !== i)) })
       dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")))
     }
@@ -56,6 +65,9 @@ const c = t[locale]
       if (Math.abs(dx) > 50) { swiped = true; go(i + (dx < 0 ? 1 : -1)) }
     })
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()))
-    play()
+    // Start after the page has loaded, so the slideshow never competes with the first photo.
+    const start = () => { load(1); play() }
+    if (document.readyState === "complete") start()
+    else window.addEventListener("load", start, { once: true })
   })
 </script>
