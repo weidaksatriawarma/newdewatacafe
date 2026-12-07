@@ -160,3 +160,7 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 - New lead photo on Group and About (identifiable guests: confirm consent). About fact cards rearranged.
 
 **Follow-up:** header controls overflow at 768 px.
+
+## 2026-12-07. Packages page on phones
+
+- Filters are an even grid on phones and tablets; list view rows no longer overflow. Checked at 320 to 1280 px. Not committed.

@@ -32,24 +32,25 @@ const groups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id) })).filter(
 <section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36" id="pk" data-count-label={c.pk.tools.count}>
   <!-- Toolbar: search, price filter, sort, saved, view. All client-side, nothing is sent anywhere. -->
   <div class="mb-8 grid gap-4">
-    <div class="flex flex-col gap-3 md:flex-row md:items-center">
+    <div class="flex flex-col gap-3 xl:flex-row xl:items-center">
       <label class="relative block flex-1">
         <span class="sr-only">{c.pk.tools.search}</span>
         <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"><HugeiconsIcon icon={Search01Icon} size={20} strokeWidth={1.7} /></span>
         <input id="pk-q" type="search" autocomplete="off" placeholder={c.pk.tools.search} class="h-12 w-full rounded-full border bg-background pl-12 pr-12 text-base outline-none transition-colors focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/20 [&::-webkit-search-cancel-button]:hidden" />
         <button type="button" id="pk-clear" hidden aria-label={c.pk.tools.clear} class="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:text-foreground"><HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={1.8} /></button>
       </label>
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="min-w-0 flex-1 md:w-60 md:flex-none">
+      <!-- Phones and tablets: even grid (2 x 2, then 4 across). One row beside the search only on wide screens. -->
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:flex xl:items-center">
+        <div class="min-w-0 xl:w-60">
           <FilterSelect client:only="react" id="pk-price" label={c.pk.tools.price} initial="all" options={[{ value: "all", label: `${c.pk.tools.price}: ${c.pk.tools.any}` }, { value: "lt", label: `${c.pk.tools.under} Rp 200.000` }, { value: "mid", label: "Rp 200.000 – 500.000" }, { value: "gt", label: `${c.pk.tools.over} Rp 500.000` }]} />
         </div>
-        <div class="min-w-0 flex-1 md:w-56 md:flex-none">
+        <div class="min-w-0 xl:w-56">
           <FilterSelect client:only="react" id="pk-sort" label={c.pk.tools.sort} initial="default" options={[{ value: "default", label: c.pk.tools.sortDefault }, { value: "low", label: c.pk.tools.sortLow }, { value: "high", label: c.pk.tools.sortHigh }]} />
         </div>
-        <button type="button" id="pk-saved" aria-pressed="false" class="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border px-5 text-sm transition-[background-color,color] duration-300 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"><HugeiconsIcon icon={FavouriteIcon} size={16} strokeWidth={1.7} />{c.pk.tools.saved} <span id="pk-saved-n">0</span></button>
-        <div role="group" aria-label={c.pk.view.label} class="inline-flex rounded-full border p-1">
-          <button type="button" data-view="cards" aria-pressed="true" aria-label={c.pk.view.cards} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={GridViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.cards}</span></button>
-          <button type="button" data-view="list" aria-pressed="false" aria-label={c.pk.view.list} class="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={ListViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.list}</span></button>
+        <button type="button" id="pk-saved" aria-pressed="false" class="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border px-5 text-sm transition-[background-color,color] duration-300 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"><HugeiconsIcon icon={FavouriteIcon} size={16} strokeWidth={1.7} />{c.pk.tools.saved} <span id="pk-saved-n">0</span></button>
+        <div role="group" aria-label={c.pk.view.label} class="flex h-12 items-center rounded-full border p-0.5 xl:inline-flex">
+          <button type="button" data-view="cards" aria-pressed="true" aria-label={c.pk.view.cards} class="inline-flex h-11 min-w-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={GridViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.cards}</span></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label={c.pk.view.list} class="inline-flex h-11 min-w-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-sm transition-[background-color,color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aria-pressed:bg-foreground aria-pressed:text-background sm:px-4"><HugeiconsIcon icon={ListViewIcon} size={18} strokeWidth={1.7} /><span class="hidden sm:inline">{c.pk.view.list}</span></button>
         </div>
       </div>
     </div>
@@ -85,15 +86,16 @@ const groups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id) })).filter(
   <ul data-pane="list" hidden class="divide-y rounded-[2rem] border">
     {g.sets.map((s) => (
       <li data-set={s.id} data-name={s.name} data-price={s.priceIdr}>
-        <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-7">
+        <div class="flex flex-col gap-4 p-5 md:flex-row md:items-center md:gap-6 md:p-7">
           <div class="min-w-0 flex-1">
             <h2 class="text-xl font-semibold tracking-tight">{s.name}</h2>
             <p class="mt-1 text-sm text-muted-foreground">{s.lines.map((l) => setLine(l, locale)).join(" · ")}</p>
           </div>
-          <div class="flex items-center justify-between gap-4 sm:justify-end">
+          <!-- Phones: heart and price on one line, the order button full width below (it never overflows). -->
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:flex-nowrap md:justify-end">
             <button type="button" data-save={s.id} aria-pressed="false" aria-label={c.pk.tools.save + ": " + s.name} class="grid size-11 shrink-0 place-items-center rounded-full border transition-[background-color,color] duration-300 hover:bg-muted active:scale-90 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background [&[aria-pressed=true]_svg]:fill-current"><HugeiconsIcon icon={FavouriteIcon} size={20} strokeWidth={1.7} /></button>
-            <p class="sm:text-right"><span class="block whitespace-nowrap text-2xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}{s.basis && <span class="ml-1 text-sm font-normal tracking-normal text-muted-foreground">{s.basis[locale]}</span>}</span></p>
-            <a href={whatsappLink(c.wa.set(s.name))} data-cta="package-list" class="inline-flex h-12 shrink-0 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-foreground/90 active:scale-[0.97]">{c.packages.order}</a>
+            <p class="md:text-right"><span class="block whitespace-nowrap text-2xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}{s.basis && <span class="ml-1 text-sm font-normal tracking-normal text-muted-foreground">{s.basis[locale]}</span>}</span></p>
+            <a href={whatsappLink(c.wa.set(s.name))} data-cta="package-list" class="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-foreground px-6 text-sm md:w-auto font-medium text-background transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-foreground/90 active:scale-[0.97]">{c.packages.order}</a>
           </div>
         </div>
       </li>

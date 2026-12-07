@@ -32,7 +32,7 @@ export default function FilterSelect({ id, label, options, initial }: { id: stri
     <>
       <input ref={input} type="hidden" id={id} value={value} readOnly />
       <Select value={value} onValueChange={pick}>
-        <SelectTrigger aria-label={label} className="h-12 w-full rounded-full border-input bg-background px-5 text-sm data-[size=default]:h-12">
+        <SelectTrigger aria-label={label} className="h-12 w-full rounded-full border-input bg-background px-3.5 text-sm data-[size=default]:h-12 sm:px-5">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
