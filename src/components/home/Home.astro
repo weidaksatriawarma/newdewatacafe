@@ -263,7 +263,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
 
 <!-- 12. FINAL ACTION -->
 <section class="relative isolate overflow-hidden bg-black text-white">
-  <Picture src={images.hero.src} alt="" formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
+  <Picture src={images.hero.src} alt={tr(images.hero.alt, locale)} formats={["avif", "webp"]} widths={[768, 1440]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
   <div class="mx-auto max-w-7xl px-5 py-32 text-center md:py-56">
     <h2 class="reveal mx-auto max-w-4xl text-balance text-[clamp(2.6rem,9vw,8rem)] font-semibold leading-[.95] tracking-tighter">{c.final.title}</h2>
     <div class="reveal mt-10"><CtaButton full href={whatsappLink(c.wa.general)} label={c.final.cta} variant="photo" cta="final" large /></div>

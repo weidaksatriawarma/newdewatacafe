@@ -9,7 +9,7 @@ const { id, title, label, note, dark = false } = Astro.props
 <div class="mx-auto flex h-full w-full max-w-[320px] flex-col">
   <div class="relative aspect-[9/16] overflow-hidden rounded-4xl bg-black" data-yt-box>
     <button type="button" data-yt={id} data-title={title} aria-label={`${label}: ${title}`} class="group absolute inset-0 block size-full">
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="size-full object-cover opacity-80 transition-[transform,opacity] duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:opacity-100" />
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={title} loading="lazy" decoding="async" class="size-full object-cover opacity-80 transition-[transform,opacity] duration-1000 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105 group-hover:opacity-100" />
       <span class="absolute inset-0 grid place-items-center text-white"><HugeiconsIcon icon={PlayCircle02Icon} size={64} strokeWidth={1.2} /></span>
     </button>
   </div>
