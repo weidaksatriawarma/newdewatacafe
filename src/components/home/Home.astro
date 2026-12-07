@@ -8,13 +8,13 @@ import MomentLinks from "@/components/site/MomentLinks.astro"
 import VideoFacade from "@/components/site/VideoFacade.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
-import { images, heroSlides } from "@/data/gallery"
+import { images, heroSlides, setImages } from "@/data/gallery"
 import { setGroups, setsInGroup, formatIdr, menuCategories, menuSections } from "@/data/menu"
 import { homeReviews, localizeReview } from "@/data/reviews"
 import { videos } from "@/data/videos"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-const groupImages = { favorit: images.platterA, menu: images.setSpread, special: images.lobsterDisplay }
+const groupImages = { favorit: setImages["favorit-c"], menu: setImages["set-450"], special: setImages["web-10"] }
 const packGroups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id), img: groupImages[g.id] })).filter((g) => g.sets.length > 0)
 // Menu highlights: dishes taken straight from the menu data (never typed here), so name, detail and price always match the menu page.
 const picks: { section: string; icon: typeof FishFoodIcon; take: [string, number][] }[] = [
@@ -30,7 +30,7 @@ const menuPicks = picks.map((p) => ({
   note: p.section === "seafood" ? menuCategories.find((m) => m.id === "seafood-kg")?.note?.[locale] : undefined,
   rows: p.take.flatMap(([cat, n]) => (menuCategories.find((m) => m.id === cat)?.items ?? []).slice(0, n)),
 })).filter((p) => p.rows.length > 0)
-const story = [images.sunsetTables, images.crabOrange, images.manyDishes]
+const story = [images.heroCouple, images.heroLobster, images.heroTable23]
 const whyIcons = [Money03Icon, Restaurant01Icon, Clock01Icon, Sun03Icon, UserGroup02Icon]
 const howIcons = [Restaurant01Icon, Calendar01Icon, Tick02Icon, Sun03Icon]
 const show = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SHOW_DRAFT !== "false").slice(0, 2)
@@ -102,7 +102,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   <ul class="mx-auto mt-14 grid max-w-7xl gap-4 px-5 md:grid-cols-3">
     {packGroups.map((g) => (
       <li class="reveal flex flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5">
-        <div class="relative aspect-[16/9] overflow-hidden md:aspect-[4/3]">
+        <div class="relative aspect-[4/3] overflow-hidden">
           <Picture src={g.img.src} alt={g.img.alt[locale]} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
           <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{g.title[locale]}</h3>

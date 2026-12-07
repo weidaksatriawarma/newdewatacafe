@@ -50,16 +50,39 @@ import groupLong from "@/assets/groups/group-indoor-long-table-hijab-guests.jpg"
 import groupSix from "@/assets/groups/group-six-women-beach-table-restaurant-backdrop.jpg"
 import groupCoconut from "@/assets/groups/group-woman-neon-heart-coconuts-dinner.jpg"
 
-/** Home hero: these photos fade into each other. Portrait source files, no baked-in text. */
+import pkg_favoritA from "@/assets/packages/package-favorit-a.jpg"
+import pkg_favoritB from "@/assets/packages/package-favorit-b.jpg"
+import pkg_favoritC from "@/assets/packages/package-favorit-c.jpg"
+import pkg_set200 from "@/assets/packages/package-set-200.jpg"
+import pkg_set250 from "@/assets/packages/package-set-250.jpg"
+import pkg_set350 from "@/assets/packages/package-set-350.jpg"
+import pkg_set450 from "@/assets/packages/package-set-450.jpg"
+import pkg_couple from "@/assets/packages/package-couple.jpg"
+import pkg_web4 from "@/assets/packages/package-web-4.jpg"
+import pkg_web10 from "@/assets/packages/package-web-10.jpg"
+
+/** One photo per set, cut from the owner's package posters (2026-12-06). Keys are the set ids in menu.ts. */
+export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; en: string } }> = {
+  "favorit-a": { src: pkg_favoritA, alt: { id: "Isi hidangan Set Favorit A", en: "Dishes in Set Favorit A" } },
+  "favorit-b": { src: pkg_favoritB, alt: { id: "Isi hidangan Set Favorit B", en: "Dishes in Set Favorit B" } },
+  "favorit-c": { src: pkg_favoritC, alt: { id: "Isi hidangan Set Favorit C", en: "Dishes in Set Favorit C" } },
+  "set-200": { src: pkg_set200, alt: { id: "Isi hidangan Set Menu 200K", en: "Dishes in Set Menu 200K" } },
+  "set-250": { src: pkg_set250, alt: { id: "Isi hidangan Set Menu 250K", en: "Dishes in Set Menu 250K" } },
+  "set-350": { src: pkg_set350, alt: { id: "Isi hidangan Set Menu 350K", en: "Dishes in Set Menu 350K" } },
+  "set-450": { src: pkg_set450, alt: { id: "Isi hidangan Set Menu 450K", en: "Dishes in Set Menu 450K" } },
+  "couple": { src: pkg_couple, alt: { id: "Isi hidangan Set Couple", en: "Dishes in Set Couple" } },
+  "web-4": { src: pkg_web4, alt: { id: "Isi hidangan Set Web 4", en: "Dishes in Set Web 4" } },
+  "web-10": { src: pkg_web10, alt: { id: "Isi hidangan Set Web 10", en: "Dishes in Set Web 10" } },
+}
+
+/** Home hero: these photos fade into each other. No photo with printed text here (text in a photo clashes with the headline). */
 export const heroSlides = [
   { src: heroGroup, alt: { id: "Rombongan makan malam di pantai Kedonganan saat senja", en: "A group dining on Kedonganan beach at dusk" } },
   { src: heroFish, alt: { id: "Ikan bakar dengan bumbu di atas piring dan daun pisang", en: "Grilled fish with spice rub on a plate and banana leaf" } },
   { src: hero, alt: { id: "Sunset dinner di Pantai Kedonganan, Jimbaran: meja makan di tepi laut", en: "Sunset dinner on Kedonganan beach, Jimbaran: tables by the sea" } },
-  { src: heroServing, alt: { id: "Pelayan mengantar hidangan ke meja di pantai saat senja", en: "A waiter serving dishes to a beach table at dusk" } },
   { src: heroCouple, alt: { id: "Tamu makan di meja tepi laut saat matahari terbenam", en: "Guests at a table by the sea at sunset" } },
   { src: heroLobster, alt: { id: "Lobster bakar di atas daun pisang", en: "Grilled lobster on banana leaf" } },
   { src: heroLights, alt: { id: "Tamu makan malam di pantai di bawah lampu tali", en: "Guests having dinner on the beach under string lights" } },
-  { src: heroUmbrellas, alt: { id: "Payung Bali putih di pantai dengan langit berawan", en: "White Balinese umbrellas on the beach under a cloudy sky" } },
   { src: heroSpread, alt: { id: "Meja penuh hidangan seafood bakar dan sayur", en: "A table full of grilled seafood and vegetable dishes" } },
   { src: heroCrab, alt: { id: "Kepiting saus oranye dengan sayur iris", en: "Crab in orange sauce with sliced vegetables" } },
   { src: heroTable23, alt: { id: "Meja nomor 23 penuh hidangan laut, bakul nasi, dan lilin", en: "Table 23 full of seafood dishes, a rice basket and a candle" } },

@@ -135,3 +135,20 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 - D70: `/menu/` hero rebuilt: full-bleed seafood photo, title, three counts read from the data (sets, dishes, vegetarian) and a jump button. `/faq/` desktop: two columns, sticky help card (hours + WhatsApp) on the left, answers on the right; on phones the card follows the list.
 - D71: `/privacy/` rewritten as a structured policy (ID and EN): summary, who we are, data received, purposes and basis, cookies and on-device storage, third parties (WhatsApp, Google Analytics/GTM, Google Maps, YouTube, Cloudflare), retention, rights (UU PDP 27/2022), children, security, changes, last-updated date. Desktop has a sticky table of contents. Everything matches what the site really does (no server-side form storage, consent defaults from `main.astro`). [TBD]: legal entity name, analytics retention setting. Needs owner and legal review before launch.
 - D72: `llms.txt` rewritten per llmstxt.org (key facts, all 14 pages in ID and EN, notes for assistants, no unconfirmed claims). `Menu`/`MenuSection`/`MenuItem`/`Offer` JSON-LD on /menu (42 items) and /packages (6 sets), prices in IDR with `valueAddedTaxIncluded:false` and a 17% note; vegetarian items carry `suitableForDiet`. Visible price FAQ (3 questions from `faqAll`) on both pages with matching `FAQPage` JSON-LD. Restaurant `hasMenu` points at /menu. Markup follows `visibleSets`/`visibleMenuCategories`, so draft prices leave the JSON-LD with PUBLIC_SHOW_DRAFT=false.
+
+## 2026-12-07. Package photos and text-free hero photos
+
+**Done**
+- Cut one photo per set (10) from the owner's package posters into `src/assets/packages/`; `setImages` in `gallery.ts` maps them to set ids. Used on the Packages cards (photo now on top) and the three Home group cards.
+- Cropped the printed text off 8 hero photos (overwritten in place; originals are in git history). Removed the umbrella "ENJOY." and "Dari dapur" photos from the Home slideshow. *Why:* text in a photo clashed with the headline.
+
+**Follow-ups**
+- Ask the owner for the original package photos: the Set Favorit crops are only about 380 px and look soft.
+- `hero-table-spread-grilled-dishes.jpg` has a sparkle mark bottom right that looks like an AI-tool watermark: confirm the photo's origin before launch.
+- The Gallery page still shows the umbrella and "Dari dapur" photos with their text.
+- Packages page at 375 px: the price and sort selects are squeezed to empty circles.
+
+## 2026-12-07. Home story photos and FAQ
+
+- Home "arrive before 17:30" section: new photos (couple by the sea, lobster, table 23). Confirm consent for the people in the first one.
+- FAQ: Packages and Menu now show 5 questions each; Packages FAQ uses a two-column desktop layout. Not yet checked on screen.

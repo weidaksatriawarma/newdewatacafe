@@ -10,9 +10,15 @@ export function faqSchema(items: readonly (readonly [string, string, boolean])[]
   }
 }
 
-// The three price-related questions from faqAll (final price, payment, live seafood). Shown on Menu and Packages,
-// and used for their FAQPage JSON-LD, so the markup always matches the visible text. Indexes follow faqAll order.
-export const priceFaq = (locale: Locale) => [5, 6, 8].map((i) => t[locale].faqAll[i]) as unknown as [string, string, boolean][]
+// Questions picked from faqAll, used for both the visible list and the FAQPage JSON-LD, so they always match.
+// Indexes follow faqAll order.
+const pickFaq = (locale: Locale, ix: number[]) => ix.map((i) => t[locale].faqAll[i]) as unknown as [string, string, boolean][]
+
+/** Menu page: final price, payment, live seafood, outside cake and snacks, delivery. */
+export const priceFaq = (locale: Locale) => pickFaq(locale, [5, 6, 8, 16, 14])
+
+/** Packages page: final price, payment, deposit, cancel or change, live seafood. */
+export const packagesFaq = (locale: Locale) => pickFaq(locale, [5, 6, 12, 13, 8])
 
 const taxNote = { id: "Belum termasuk pajak dan service 17%", en: "Plus 17% tax and service" } as const
 

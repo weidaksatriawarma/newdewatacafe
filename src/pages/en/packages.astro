@@ -2,9 +2,9 @@
 import Layout from "@/layouts/main.astro"
 import Page from "@/components/pages/PackagesPage.astro"
 import { pagePath } from "@/data/i18n"
-import { faqSchema, menuSchema, priceFaq } from "@/lib/seo"
+import { faqSchema, menuSchema, packagesFaq } from "@/lib/seo"
 const origin = Astro.site?.origin ?? ""
 const menu = menuSchema({ origin, locale: "en", url: origin + pagePath("en", "packages"), full: false })
 ---
 
-<Layout locale="en" slug="packages" schema={[...(menu ? [menu] : []), faqSchema(priceFaq("en"))]}><Page locale="en" /></Layout>
+<Layout locale="en" slug="packages" schema={[...(menu ? [menu] : []), faqSchema(packagesFaq("en"))]}><Page locale="en" /></Layout>
