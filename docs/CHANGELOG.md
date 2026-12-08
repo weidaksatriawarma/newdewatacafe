@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-08 (Menu hero photos)
+
+Menu page slideshow now uses 12 slides from the owner's 11 new photos (`src/assets/menu-hero/`): printed English text cropped off, the two-photo collage split, one focal point per slide, alt text in 8 languages. Also more space between the hero button and the slide dots (Menu, Packages, Home). The 12 new photos are also in the Gallery (first in the grid); every Home hero photo was already there. Committed and deployed on Weida's instruction, grilling photo and consent follow-ups still open. *Why:* Weida supplied the photos. Follow-ups: consent for recognisable guests and staff; ask for original-size files (these are 1024 px WhatsApp copies); stained tray visible in the grilling photo.
+
 ## 2026-12-08 (night, keyword gaps)
 
 Titles and descriptions: `/en/romantic/` now carries "Bali" ("bali candle light dinner", India market), `/romantic/` carries "dinner romantis", `/fr/` title carries "restaurant". *Why:* gaps found when checking built pages against the Keyword Planner notes. Check in Search Console after 4 weeks.

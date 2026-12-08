@@ -23,7 +23,7 @@ const groups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id) })).filter(
 
 <section data-hero class="relative isolate cursor-pointer overflow-hidden bg-black text-white">
   <HeroSlides slides={packSlides} locale={locale} gradient="from-black via-black/50 to-black/20" />
-  <div class="mx-auto flex min-h-[22rem] max-w-7xl flex-col justify-end px-5 pb-14 pt-24 md:min-h-[30rem] md:pb-16 md:pt-32">
+  <div class="mx-auto flex min-h-[22rem] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 md:min-h-[30rem] md:pt-32">
     <h1 class="max-w-4xl text-balance text-[clamp(2.4rem,8vw,7rem)] font-semibold leading-[.95] tracking-tighter">{c.pk.title}</h1>
     <p class="mt-5 max-w-2xl text-lg text-white/75 md:text-2xl">{c.pk.sub}</p>
   </div>

@@ -771,6 +771,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "皿に盛られた蟹のソース煮、貝、焼き魚",
+  "Fish being brushed with spice paste on the grill": "網の上の魚にスパイスペーストを塗る様子",
+  "A guest reading the New Dewata Cafe menu": "New Dewata Cafeのメニューを読むお客様",
+  "Staff serving drinks to a table": "テーブルに飲み物を運ぶスタッフ",
+  "Two guests eating seafood at a beach table at night": "夜のビーチの席でシーフードを食べる二人",
+  "A group at dinner with live music": "生演奏を聴きながら食事するグループ",
+  "A large group at a long table by the neon heart": "ネオンのハート近くの長テーブルに座る大人数のグループ",
+  "Two guests watching the sunset from their table": "食事の席から夕日を眺める二人",
+  "Guests at dinner with young coconuts": "ヤングココナッツと夕食を楽しむお客様",
+  "A large group event on the beach at night": "夜のビーチで開かれる大人数のイベント",
+  "A group posing in front of the New Dewata Cafe neon wings": "New Dewata Cafeのネオンの翼の前で記念撮影するグループ",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "ロブスター像のあるNew Dewata Cafe入口の看板",
  "Grilled fish": "焼き魚",
  "Grilled prawn": "焼きエビ",
  "Grilled mussel": "焼きムール貝",

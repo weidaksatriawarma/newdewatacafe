@@ -128,6 +128,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "접시에 담긴 소스 게 요리, 조개, 생선 구이",
+  "Fish being brushed with spice paste on the grill": "석쇠 위 생선에 양념을 바르는 모습",
+  "A guest reading the New Dewata Cafe menu": "New Dewata Cafe 메뉴판을 보는 손님",
+  "Staff serving drinks to a table": "테이블에 음료를 내는 직원",
+  "Two guests eating seafood at a beach table at night": "밤에 해변 테이블에서 해산물을 먹는 두 손님",
+  "A group at dinner with live music": "라이브 음악과 함께 식사하는 단체",
+  "A large group at a long table by the neon heart": "네온 하트 옆 긴 테이블의 대규모 단체",
+  "Two guests watching the sunset from their table": "식사 자리에서 석양을 바라보는 두 손님",
+  "Guests at dinner with young coconuts": "영코코넛과 함께 저녁 식사를 하는 손님들",
+  "A large group event on the beach at night": "밤 해변에서 열린 대규모 단체 행사",
+  "A group posing in front of the New Dewata Cafe neon wings": "New Dewata Cafe 네온 날개 앞에서 사진을 찍는 단체",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "랍스터 조형물이 있는 New Dewata Cafe 입구 간판",
   "Grilled fish": "생선 구이", "Grilled prawn": "새우 구이", "Grilled mussel": "조개 구이", "Calamari": "오징어 튀김", "Crab": "게", "Grilled lobster": "랍스터 구이", "Crab sweet sour sauce": "새콤달콤 게 요리", "Grilled scallop": "가리비 구이", "Coriander fried chicken": "고수씨 치킨 튀김", "Squid satay": "오징어 사테", "Sweet sour prawn": "새콤달콤 새우", "Salt & pepper squid": "소금후추 오징어", "Angsio tofu": "앙시오 두부 조림",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water": "수프, 밥, 채소, 발리 소스, 과일, 생수",
   "Fish soup, rice, plecing kangkung, Balinese sauce, fruit, mineral water, young coconut": "생선 수프, 밥, 공심채 무침, 발리 소스, 과일, 생수, 영코코넛",

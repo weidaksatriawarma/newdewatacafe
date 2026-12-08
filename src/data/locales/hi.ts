@@ -771,6 +771,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "प्लेटों में सॉस वाला केकड़ा, सीप और ग्रिल्ड मछली",
+  "Fish being brushed with spice paste on the grill": "ग्रिल पर मछली पर मसाले का पेस्ट लगाते हुए",
+  "A guest reading the New Dewata Cafe menu": "New Dewata Cafe का मेन्यू पढ़ती एक मेहमान",
+  "Staff serving drinks to a table": "मेज़ पर पेय परोसता स्टाफ़",
+  "Two guests eating seafood at a beach table at night": "रात में बीच की मेज़ पर सीफ़ूड खाते दो मेहमान",
+  "A group at dinner with live music": "लाइव संगीत के साथ भोजन करता समूह",
+  "A large group at a long table by the neon heart": "नियॉन दिल के पास लंबी मेज़ पर बड़ा समूह",
+  "Two guests watching the sunset from their table": "अपनी मेज़ से सूर्यास्त देखते दो मेहमान",
+  "Guests at dinner with young coconuts": "कच्चे नारियल के साथ रात का खाना खाते मेहमान",
+  "A large group event on the beach at night": "रात में बीच पर बड़े समूह का आयोजन",
+  "A group posing in front of the New Dewata Cafe neon wings": "New Dewata Cafe के नियॉन पंखों के सामने फ़ोटो खिंचवाता समूह",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "लॉब्स्टर की मूर्ति वाला New Dewata Cafe का प्रवेश-द्वार बोर्ड",
  "Grilled fish": "ग्रिल्ड मछली",
  "Grilled prawn": "ग्रिल्ड झींगा",
  "Grilled mussel": "ग्रिल्ड मसल",

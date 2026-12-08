@@ -771,6 +771,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "Crabe en sauce, palourdes et poisson grillé dans des assiettes",
+  "Fish being brushed with spice paste on the grill": "Poisson badigeonné de pâte d'épices sur le gril",
+  "A guest reading the New Dewata Cafe menu": "Une cliente lit la carte du New Dewata Cafe",
+  "Staff serving drinks to a table": "Le personnel sert des boissons à table",
+  "Two guests eating seafood at a beach table at night": "Deux clients dégustent des fruits de mer à une table sur la plage, le soir",
+  "A group at dinner with live music": "Un groupe à table avec de la musique live",
+  "A large group at a long table by the neon heart": "Un grand groupe à une longue table près du cœur en néon",
+  "Two guests watching the sunset from their table": "Deux clients regardent le coucher du soleil depuis leur table",
+  "Guests at dinner with young coconuts": "Des clients dînent avec de jeunes noix de coco",
+  "A large group event on the beach at night": "Grand événement de groupe sur la plage, le soir",
+  "A group posing in front of the New Dewata Cafe neon wings": "Un groupe pose devant les ailes en néon du New Dewata Cafe",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "L'enseigne du New Dewata Cafe à l'entrée, avec une sculpture de langouste",
  "Grilled fish": "Poisson grillé",
  "Grilled prawn": "Crevettes grillées",
  "Grilled mussel": "Moules grillées",

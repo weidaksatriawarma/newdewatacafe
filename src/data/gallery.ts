@@ -50,6 +50,19 @@ import groupLong from "@/assets/groups/group-indoor-long-table-hijab-guests.jpg"
 import groupSix from "@/assets/groups/group-six-women-beach-table-restaurant-backdrop.jpg"
 import groupCoconut from "@/assets/groups/group-woman-neon-heart-coconuts-dinner.jpg"
 
+import menuCrabSpread from "@/assets/menu-hero/menu-hero-seafood-crab-clams-fish.jpg"
+import menuGrill from "@/assets/menu-hero/menu-hero-grill-seasoning-fish.jpg"
+import menuReading from "@/assets/menu-hero/menu-hero-guest-reading-menu.jpg"
+import menuStaff from "@/assets/menu-hero/menu-hero-staff-serving-drinks.jpg"
+import menuCoupleNight from "@/assets/menu-hero/menu-hero-couple-dinner-beach-night.jpg"
+import menuMusic from "@/assets/menu-hero/menu-hero-group-table-live-music.jpg"
+import menuLongTable from "@/assets/menu-hero/menu-hero-long-table-gathering.jpg"
+import menuSunset from "@/assets/menu-hero/menu-hero-couple-sunset-sea.jpg"
+import menuCoconuts from "@/assets/menu-hero/menu-hero-friends-dinner-coconuts.jpg"
+import menuEvent from "@/assets/menu-hero/menu-hero-group-event-night.jpg"
+import menuNeonWings from "@/assets/menu-hero/menu-hero-group-photo-neon-wings.jpg"
+import menuEntrance from "@/assets/menu-hero/menu-hero-entrance-sign-lobster.jpg"
+
 import pkg_favoritA from "@/assets/packages/package-favorit-a.jpg"
 import pkg_favoritB from "@/assets/packages/package-favorit-b.jpg"
 import pkg_favoritC from "@/assets/packages/package-favorit-c.jpg"
@@ -90,6 +103,22 @@ export const heroSlides = [
   { src: heroClams, alt: { id: "Kerang kepah bakar dengan bumbu", en: "Grilled clams with spice" } },
   { src: heroPlates, alt: { id: "Pelayan membawa nampan seafood bakar di pantai", en: "A waiter carrying a tray of grilled seafood on the beach" } },
   { src: heroTray, alt: { id: "Pelayan membawa ikan bakar dan lauk di atas nampan", en: "A waiter carrying grilled fish and side dishes on a tray" } },
+]
+
+/** Menu page hero (owner's photos, 2026-12-08), printed text cropped off. `position` keeps the subject in view on wide screens. */
+export const menuSlides = [
+  { src: menuCrabSpread, position: "50% 55%", alt: { id: "Kepiting saus, kerang, dan ikan bakar di atas piring", en: "Crab in sauce, clams and grilled fish on plates" } },
+  { src: menuGrill, position: "50% 85%", alt: { id: "Ikan diolesi bumbu di atas panggangan", en: "Fish being brushed with spice paste on the grill" } },
+  { src: menuReading, position: "50% 35%", alt: { id: "Tamu membaca buku menu New Dewata Cafe", en: "A guest reading the New Dewata Cafe menu" } },
+  { src: menuStaff, position: "50% 30%", alt: { id: "Pelayan menyajikan minuman ke meja", en: "Staff serving drinks to a table" } },
+  { src: menuCoupleNight, position: "50% 68%", alt: { id: "Dua tamu makan seafood di meja pantai pada malam hari", en: "Two guests eating seafood at a beach table at night" } },
+  { src: menuMusic, position: "50% 62%", alt: { id: "Rombongan di meja makan dengan musik live", en: "A group at dinner with live music" } },
+  { src: menuLongTable, position: "50% 60%", alt: { id: "Rombongan di meja panjang dengan lampu hati neon", en: "A large group at a long table by the neon heart" } },
+  { src: menuSunset, position: "50% 40%", alt: { id: "Dua tamu memandang matahari terbenam dari meja makan", en: "Two guests watching the sunset from their table" } },
+  { src: menuCoconuts, position: "50% 62%", alt: { id: "Tamu makan malam dengan kelapa muda", en: "Guests at dinner with young coconuts" } },
+  { src: menuEvent, position: "50% 60%", alt: { id: "Acara rombongan besar di pantai pada malam hari", en: "A large group event on the beach at night" } },
+  { src: menuNeonWings, position: "50% 35%", alt: { id: "Rombongan berfoto di depan sayap neon New Dewata Cafe", en: "A group posing in front of the New Dewata Cafe neon wings" } },
+  { src: menuEntrance, position: "50% 75%", alt: { id: "Papan nama New Dewata Cafe dengan patung lobster di pintu masuk", en: "The New Dewata Cafe entrance sign with a lobster sculpture" } },
 ]
 
 export const images = {
@@ -140,6 +169,19 @@ export const images = {
   groupLong: { src: groupLong, alt: { id: "Rombongan makan di meja panjang dalam ruangan", en: "A group dining at a long indoor table" } },
   groupSix: { src: groupSix, alt: { id: "Enam tamu di meja pantai dengan restoran di belakang", en: "Six guests at a beach table with the restaurant behind" } },
   groupCoconut: { src: groupCoconut, alt: { id: "Tamu makan malam dengan kelapa muda dekat hiasan hati neon", en: "A guest at dinner with young coconuts by the neon heart" } },
+  // The Menu hero photos, also shown in the gallery.
+  menuCrabSpread: menuSlides[0],
+  menuGrill: menuSlides[1],
+  menuReading: menuSlides[2],
+  menuStaff: menuSlides[3],
+  menuCoupleNight: menuSlides[4],
+  menuMusic: menuSlides[5],
+  menuLongTable: menuSlides[6],
+  menuSunset: menuSlides[7],
+  menuCoconuts: menuSlides[8],
+  menuEvent: menuSlides[9],
+  menuNeonWings: menuSlides[10],
+  menuEntrance: menuSlides[11],
 } as const
 
 /** Videos shown in the gallery. Files live in public/video (compressed, sound removed, from the owner's clips, 2026-12-06 and 2026-12-07). */

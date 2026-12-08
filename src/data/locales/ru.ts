@@ -128,6 +128,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "Краб в соусе, моллюски и рыба на гриле на тарелках",
+  "Fish being brushed with spice paste on the grill": "Рыбу на гриле смазывают пастой из специй",
+  "A guest reading the New Dewata Cafe menu": "Гостья читает меню New Dewata Cafe",
+  "Staff serving drinks to a table": "Официанты подают напитки к столу",
+  "Two guests eating seafood at a beach table at night": "Двое гостей едят морепродукты за столиком на пляже вечером",
+  "A group at dinner with live music": "Компания за ужином под живую музыку",
+  "A large group at a long table by the neon heart": "Большая группа за длинным столом у неонового сердца",
+  "Two guests watching the sunset from their table": "Двое гостей смотрят на закат из-за стола",
+  "Guests at dinner with young coconuts": "Гости за ужином с молодыми кокосами",
+  "A large group event on the beach at night": "Большое групповое мероприятие на пляже вечером",
+  "A group posing in front of the New Dewata Cafe neon wings": "Группа фотографируется у неоновых крыльев New Dewata Cafe",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "Вывеска New Dewata Cafe со скульптурой лобстера у входа",
   "Grilled fish": "Рыба на гриле", "Grilled prawn": "Креветки на гриле", "Grilled mussel": "Мидии на гриле", "Calamari": "Кальмары", "Crab": "Краб", "Grilled lobster": "Лобстер на гриле", "Crab sweet sour sauce": "Краб в кисло-сладком соусе", "Grilled scallop": "Гребешки на гриле", "Coriander fried chicken": "Жареная курица с кориандром", "Squid satay": "Сате из кальмара", "Sweet sour prawn": "Креветки в кисло-сладком соусе", "Salt & pepper squid": "Кальмары с солью и перцем", "Angsio tofu": "Тофу ангсио",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water": "Суп, рис, овощи, балийский соус, фрукты, минеральная вода",
   "Fish soup, rice, plecing kangkung, Balinese sauce, fruit, mineral water, young coconut": "Рыбный суп, рис, водяной шпинат по-балийски, балийский соус, фрукты, минеральная вода, молодой кокос",

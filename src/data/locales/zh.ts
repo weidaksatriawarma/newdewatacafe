@@ -128,6 +128,18 @@ export const ui: LocaleUI = {
 }
 
 export const data: Record<string, string> = {
+  "Crab in sauce, clams and grilled fish on plates": "盘中的酱汁螃蟹、蛤蜊和烤鱼",
+  "Fish being brushed with spice paste on the grill": "在烤架上给鱼刷酱料",
+  "A guest reading the New Dewata Cafe menu": "客人在翻看 New Dewata Cafe 的菜单",
+  "Staff serving drinks to a table": "服务员为餐桌上饮料",
+  "Two guests eating seafood at a beach table at night": "夜晚两位客人在海滩餐桌上享用海鲜",
+  "A group at dinner with live music": "伴着现场音乐用餐的团体",
+  "A large group at a long table by the neon heart": "霓虹爱心旁长桌边的大型团体",
+  "Two guests watching the sunset from their table": "两位客人在餐桌旁观看日落",
+  "Guests at dinner with young coconuts": "客人用晚餐并喝嫩椰子",
+  "A large group event on the beach at night": "夜晚海滩上的大型团体活动",
+  "A group posing in front of the New Dewata Cafe neon wings": "团体在 New Dewata Cafe 霓虹翅膀前合影",
+  "The New Dewata Cafe entrance sign with a lobster sculpture": "带龙虾雕塑的 New Dewata Cafe 入口招牌",
   // menu: sets
   "Grilled fish": "烤鱼", "Grilled prawn": "烤虾", "Grilled mussel": "烤贝", "Calamari": "鱿鱼圈", "Crab": "螃蟹", "Grilled lobster": "烤龙虾", "Crab sweet sour sauce": "糖醋蟹", "Grilled scallop": "烤扇贝", "Coriander fried chicken": "香菜籽炸鸡", "Squid satay": "鱿鱼沙爹", "Sweet sour prawn": "糖醋虾", "Salt & pepper squid": "椒盐鱿鱼", "Angsio tofu": "红烧豆腐",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water": "汤、米饭、蔬菜、巴厘辣酱、水果、矿泉水",

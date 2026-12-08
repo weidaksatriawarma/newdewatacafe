@@ -43,7 +43,7 @@ const socials = [
 ] as const
 const row = "flex min-h-14 items-center gap-4 rounded-full border bg-background py-1.5 pl-2 pr-5 font-medium outline-none transition-[transform,background-color] duration-300 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98]"
 const dot = "grid size-11 shrink-0 place-items-center rounded-full bg-muted"
-// The same newer photos as the Menu slideshow and the Home hero (not the older food shots). Bright table first.
+// The newer food photos and the Home hero (not the older food shots). Bright table first.
 const photos = [...new Set([images.heroTable23, images.heroLobster, images.heroCrab, images.heroFish, images.heroClams, images.heroBlackPepper, images.heroSpread, images.heroTray, images.heroPlates, ...heroSlides].map((p) => p.src))]
   .map((src) => [...heroSlides, ...Object.values(images)].find((p) => p.src === src)!)
 ---
