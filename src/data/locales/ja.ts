@@ -561,6 +561,10 @@ export const ui: LocaleUI = {
     "ご家族やご友人とビーチでディナー。"
    ],
    [
+    "記念日",
+    "二人でも家族とでも、海辺でお祝い。"
+   ],
+   [
     "歓迎ディナー",
     "夕日とバリ舞踊でゲストをお迎え。"
    ],
@@ -913,7 +917,6 @@ export const data: Record<string, string> = {
  "A waiter carrying grilled fish and side dishes on a tray": "焼き魚と副菜を盆で運ぶスタッフ",
  "Dinner tables on Jimbaran beach at sunset": "夕暮れのジンバランビーチの食卓",
  "Long table on the beach facing the sunset": "夕日に向かうビーチの長テーブル",
- "Candle light dinner for two on the beach, with candle and heart light": "キャンドルとハートの灯りがある二人のビーチディナー",
  "Jimbaran grilled seafood platter on banana leaf": "バナナの葉にのせたジンバランの焼きシーフード盛り合わせ",
  "Grilled crab, prawns and clams": "焼きガニ、エビ、貝",
  "Grilled fish, satay and rice in a bamboo basket": "焼き魚、サテ、竹かごのご飯",
@@ -971,13 +974,20 @@ export const data: Record<string, string> = {
   "Butter sauce": "バターソース",
   "Salted egg sauce": "塩卵ソース",
   "Hawaii sets": "ハワイセット",
-  "Dishes in Set Hawaii A": "Set Hawaii Aの料理",
-  "Dishes in Set Hawaii B": "Set Hawaii Bの料理",
-  "Dishes in Set Family A": "Set Family Aの料理",
-  "Dishes in Set Family B": "Set Family Bの料理",
   "Grilled king prawn": "キングプロウンの焼き物",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "スープ、ご飯、野菜、バリ風ソース、果物、ミネラルウォーター / お茶",
   "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "スープ、ご飯、野菜（四川風インゲン）、バリ風ソース、果物、ミネラルウォーター / お茶",
+  // Candle light dinner photos and video (added 2026-12-09)
+  "Sunset candle light dinner on the beach, red-ribbon chairs inside a heart of rose petals": "ビーチでのサンセット・キャンドルライトディナー、バラの花びらのハートの中に赤いリボンの椅子",
+  "Candle light dinner table on the beach inside a heart of rose petals, with candles and bamboo torches": "バラの花びらのハートの中に用意されたビーチのキャンドルライトディナーのテーブル、キャンドルと竹のたいまつ",
+  "A couple at a candle light dinner table with a towel swan and a neon heart light": "タオルの白鳥とネオンのハートライトがあるキャンドルライトディナーのテーブルのカップル",
+  "Video: a couple at a candle light dinner under a white canopy on the beach": "動画：ビーチの白いテントの下でキャンドルライトディナーを楽しむカップル",
+  // Group videos (added 2026-12-09)
+  "Video: a large group dinner at sunset with live music on the beach": "動画：ビーチでの生演奏付きサンセット団体ディナー",
+  "Video: long group tables set with young coconuts at dusk": "動画：夕暮れ、ヤングココナッツが並ぶ団体用の長テーブル",
+  "Video: a large group dinner on the beach at night": "動画：夜のビーチでの大人数の団体ディナー",
+  "Video: a large group at long tables at dusk with the neon heart light": "動画：夕暮れ、ネオンのハートライトの下、長テーブルに集まる大人数のグループ",
+  "Video: a large group dining at long tables with young coconuts and the neon wings at dusk": "動画：夕暮れ、ヤングココナッツの並ぶ長テーブルとネオンの翼の下で食事する大人数のグループ",
 }
 
 export const portion = "人前 "

@@ -9,7 +9,7 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import { t, pagePath, locales, localeInfo, type Locale, type Slug } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { menuSections, setGroups } from "@/data/menu"
+import { menuSections, setGroups, setsInGroup } from "@/data/menu"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
 
@@ -18,7 +18,7 @@ const rest: [Slug, string][] = [["group", c.nav.group], ["gallery", c.nav.galler
 const main = rest
 const sectionIcons: Record<string, typeof Restaurant01Icon> = { seafood: FishFoodIcon, food: Dish01Icon, drinks: DrinkIcon, cocktails: BeerIcon, dessert: IceCream01Icon }
 const groupIcons: Record<string, typeof Package01Icon> = { favorit: FishFoodIcon, menu: Dish01Icon, special: UserMultiple02Icon }
-const packLinks = [{ href: pagePath(locale, "packages"), label: c.packages.all, icon: Package01Icon }, ...setGroups.map((g) => ({ href: pagePath(locale, "packages") + "#g-" + g.id, label: tr(g.title, locale), icon: groupIcons[g.id] ?? Package01Icon }))]
+const packLinks = [{ href: pagePath(locale, "packages"), label: c.packages.all, icon: Package01Icon }, ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ href: pagePath(locale, "packages") + "#g-" + g.id, label: tr(g.title, locale), icon: groupIcons[g.id] ?? Package01Icon }))]
 const menuLinks = [{ href: pagePath(locale, "menu"), label: c.nav.menuAll, icon: Restaurant01Icon }, ...menuSections.map((x) => ({ href: pagePath(locale, "menu") + "#" + x.id, label: tr(x.title, locale), icon: sectionIcons[x.id] ?? Restaurant01Icon }))]
 const info = [
   { href: pagePath(locale, "faq"), slug: "faq", label: c.nav.faqLabel, desc: c.nav.infoDesc.faq, icon: HelpCircleIcon },

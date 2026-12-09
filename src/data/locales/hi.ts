@@ -561,6 +561,10 @@ export const ui: LocaleUI = {
     "परिवार या दोस्तों के साथ बीच पर डिनर।"
    ],
    [
+    "सालगिरह",
+    "समुद्र किनारे जोड़े या परिवार के साथ जश्न मनाएं।"
+   ],
+   [
     "वेलकम डिनर",
     "सूर्यास्त और बाली नृत्य से मेहमानों का स्वागत करें।"
    ],
@@ -913,7 +917,6 @@ export const data: Record<string, string> = {
  "A waiter carrying grilled fish and side dishes on a tray": "ट्रे में ग्रिल्ड मछली और साइड डिश ले जाता वेटर",
  "Dinner tables on Jimbaran beach at sunset": "सूर्यास्त पर जिम्बारन बीच की डिनर मेज़ें",
  "Long table on the beach facing the sunset": "सूर्यास्त की ओर बीच पर लंबी मेज़",
- "Candle light dinner for two on the beach, with candle and heart light": "मोमबत्ती और दिल की रोशनी के साथ दो लोगों का बीच डिनर",
  "Jimbaran grilled seafood platter on banana leaf": "केले के पत्ते पर जिम्बारन का ग्रिल्ड सीफ़ूड प्लैटर",
  "Grilled crab, prawns and clams": "ग्रिल्ड केकड़ा, झींगा और क्लैम",
  "Grilled fish, satay and rice in a bamboo basket": "ग्रिल्ड मछली, साते और बाँस की टोकरी में चावल",
@@ -971,13 +974,20 @@ export const data: Record<string, string> = {
   "Butter sauce": "बटर सॉस",
   "Salted egg sauce": "सॉल्टेड एग सॉस",
   "Hawaii sets": "हवाई सेट",
-  "Dishes in Set Hawaii A": "Set Hawaii A के व्यंजन",
-  "Dishes in Set Hawaii B": "Set Hawaii B के व्यंजन",
-  "Dishes in Set Family A": "Set Family A के व्यंजन",
-  "Dishes in Set Family B": "Set Family B के व्यंजन",
   "Grilled king prawn": "ग्रिल्ड किंग प्रॉन",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "सूप, चावल, सब्ज़ी, बाली सॉस, फल, मिनरल वॉटर / चाय",
   "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "सूप, चावल, सब्ज़ी (सिचुआन-शैली बीन्स), बाली सॉस, फल, मिनरल वॉटर / चाय",
+  // Candle light dinner photos and video (added 2026-12-09)
+  "Sunset candle light dinner on the beach, red-ribbon chairs inside a heart of rose petals": "समुद्र तट पर सूर्यास्त के समय कैंडल लाइट डिनर, गुलाब की पंखुड़ियों के दिल में लाल रिबन वाली कुर्सियाँ",
+  "Candle light dinner table on the beach inside a heart of rose petals, with candles and bamboo torches": "गुलाब की पंखुड़ियों के दिल में समुद्र तट पर कैंडल लाइट डिनर की टेबल, मोमबत्तियों और बाँस की मशालों के साथ",
+  "A couple at a candle light dinner table with a towel swan and a neon heart light": "तौलिये के हंस और नियॉन दिल की रोशनी वाली कैंडल लाइट डिनर टेबल पर एक जोड़ा",
+  "Video: a couple at a candle light dinner under a white canopy on the beach": "वीडियो: समुद्र तट पर सफ़ेद तंबू के नीचे कैंडल लाइट डिनर करता एक जोड़ा",
+  // Group videos (added 2026-12-09)
+  "Video: a large group dinner at sunset with live music on the beach": "वीडियो: समुद्र तट पर लाइव म्यूज़िक के साथ सूर्यास्त के समय बड़े समूह का डिनर",
+  "Video: long group tables set with young coconuts at dusk": "वीडियो: शाम के समय कच्चे नारियल से सजी समूह की लंबी मेज़ें",
+  "Video: a large group dinner on the beach at night": "वीडियो: रात में समुद्र तट पर बड़े समूह का डिनर",
+  "Video: a large group at long tables at dusk with the neon heart light": "वीडियो: शाम के समय नियॉन दिल की रोशनी के साथ लंबी मेज़ों पर बड़ा समूह",
+  "Video: a large group dining at long tables with young coconuts and the neon wings at dusk": "वीडियो: शाम के समय कच्चे नारियल वाली लंबी मेज़ों और नियॉन पंखों के साथ भोजन करता बड़ा समूह",
 }
 
 export const portion = "प्लेट "

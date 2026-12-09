@@ -561,6 +561,10 @@ export const ui: LocaleUI = {
     "Dîner sur la plage en famille ou entre amis."
    ],
    [
+    "Anniversaire de couple",
+    "Célébrez à deux ou en famille au bord de la mer."
+   ],
+   [
     "Dîner de bienvenue",
     "Accueillez vos invités avec le coucher de soleil et la danse balinaise."
    ],
@@ -913,7 +917,6 @@ export const data: Record<string, string> = {
  "A waiter carrying grilled fish and side dishes on a tray": "Un serveur portant du poisson grillé et des accompagnements",
  "Dinner tables on Jimbaran beach at sunset": "Tables dressées sur la plage de Jimbaran au coucher du soleil",
  "Long table on the beach facing the sunset": "Longue table sur la plage face au soleil couchant",
- "Candle light dinner for two on the beach, with candle and heart light": "Dîner aux chandelles à deux sur la plage, avec bougie et cœur lumineux",
  "Jimbaran grilled seafood platter on banana leaf": "Plateau de fruits de mer grillés de Jimbaran sur feuille de bananier",
  "Grilled crab, prawns and clams": "Crabe, crevettes et palourdes grillés",
  "Grilled fish, satay and rice in a bamboo basket": "Poisson grillé, brochettes et riz dans un panier de bambou",
@@ -971,13 +974,20 @@ export const data: Record<string, string> = {
   "Butter sauce": "Sauce au beurre",
   "Salted egg sauce": "Sauce à l’œuf salé",
   "Hawaii sets": "Formules Hawaii",
-  "Dishes in Set Hawaii A": "Plats du Set Hawaii A",
-  "Dishes in Set Hawaii B": "Plats du Set Hawaii B",
-  "Dishes in Set Family A": "Plats du Set Family A",
-  "Dishes in Set Family B": "Plats du Set Family B",
   "Grilled king prawn": "Gambas royales grillées",
   "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "Soupe, riz, légumes, sauce balinaise, fruits, eau minérale / thé",
   "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "Soupe, riz, légumes (haricots verts façon Szechuan), sauce balinaise, fruits, eau minérale / thé",
+  // Candle light dinner photos and video (added 2026-12-09)
+  "Sunset candle light dinner on the beach, red-ribbon chairs inside a heart of rose petals": "Dîner aux chandelles au coucher du soleil sur la plage, chaises à rubans rouges dans un cœur de pétales de rose",
+  "Candle light dinner table on the beach inside a heart of rose petals, with candles and bamboo torches": "Table de dîner aux chandelles sur la plage dans un cœur de pétales de rose, avec bougies et torches en bambou",
+  "A couple at a candle light dinner table with a towel swan and a neon heart light": "Un couple à une table de dîner aux chandelles, avec un cygne en serviette et un cœur néon",
+  "Video: a couple at a candle light dinner under a white canopy on the beach": "Vidéo : un couple en dîner aux chandelles sous un auvent blanc sur la plage",
+  // Group videos (added 2026-12-09)
+  "Video: a large group dinner at sunset with live music on the beach": "Vidéo : un grand dîner de groupe au coucher du soleil avec musique live sur la plage",
+  "Video: long group tables set with young coconuts at dusk": "Vidéo : de longues tables de groupe dressées avec des jeunes noix de coco au crépuscule",
+  "Video: a large group dinner on the beach at night": "Vidéo : un grand dîner de groupe sur la plage de nuit",
+  "Video: a large group at long tables at dusk with the neon heart light": "Vidéo : un grand groupe à de longues tables au crépuscule, avec le cœur néon",
+  "Video: a large group dining at long tables with young coconuts and the neon wings at dusk": "Vidéo : un grand groupe dîne à de longues tables avec des jeunes noix de coco et les ailes néon au crépuscule",
 }
 
 export const portion = "portion de "

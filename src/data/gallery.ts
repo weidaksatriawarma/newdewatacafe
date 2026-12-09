@@ -6,7 +6,9 @@ import heroSpread from "@/assets/hero/hero-table-spread-grilled-dishes.jpg"
 import hero from "@/assets/venue/venue-sunset-pink-sky-flag-beach.jpg"
 import sunsetTables from "@/assets/venue/venue-sunset-dinner-tables-golden-sky.jpg"
 import aisle from "@/assets/venue/venue-sunset-long-table-aisle-portrait.jpg"
-import romantic from "@/assets/romantic/romantic-table-neon-heart-candle-night.jpg"
+import romantic from "@/assets/romantic/romantic-sunset-rose-heart-beach.jpg"
+import romanticTable from "@/assets/romantic/romantic-table-rose-heart-candles-day.jpg"
+import romanticCouple from "@/assets/romantic/romantic-couple-swan-towels-neon-heart-night.jpg"
 import platterA from "@/assets/food/food-grilled-seafood-platter-styled-01.jpg"
 import platterB from "@/assets/food/food-grilled-seafood-platter-crab-prawn-03.jpg"
 import setSpread from "@/assets/food/food-set-spread-satay-fish-red-cloth-02.jpg"
@@ -86,11 +88,6 @@ export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; 
   "couple": { src: pkg_couple, alt: { id: "Isi hidangan Set Couple", en: "Dishes in Set Couple" } },
   "web-4": { src: pkg_web4, alt: { id: "Isi hidangan Set Web 4", en: "Dishes in Set Web 4" } },
   "web-10": { src: pkg_web10, alt: { id: "Isi hidangan Set Web 10", en: "Dishes in Set Web 10" } },
-  // TODO(photos): no photos of the Hawaii and Family A/B sets yet. Family A/B use the Web 10 photo (the printed poster shows the same style). Hawaii stand-ins: the Web 4 photo (same dish types as Hawaii A, and the printed poster uses it) and the Menu 350K photo (fish, crab, prawn, mussel, calamari). Replace with the owner's own photos.
-  "family-a": { src: pkg_web10, alt: { id: "Isi hidangan Set Family A", en: "Dishes in Set Family A" } },
-  "family-b": { src: pkg_web10, alt: { id: "Isi hidangan Set Family B", en: "Dishes in Set Family B" } },
-  "hawaii-a": { src: pkg_web4, alt: { id: "Isi hidangan Set Hawaii A", en: "Dishes in Set Hawaii A" } },
-  "hawaii-b": { src: pkg_set350, alt: { id: "Isi hidangan Set Hawaii B", en: "Dishes in Set Hawaii B" } },
 }
 
 /** Home hero: these photos fade into each other. No photo with printed text here (text in a photo clashes with the headline). */
@@ -126,14 +123,17 @@ const menuPhotos = [
   { src: menuEntrance, position: "50% 75%", alt: { id: "Papan nama New Dewata Cafe dengan patung lobster di pintu masuk", en: "The New Dewata Cafe entrance sign with a lobster sculpture" } },
 ]
 
-/** Hero slideshow of the Packages page: every menu photo except the grill photo (index 1). Removed from the hero on 2026-12-09 at Weida's request, the brush and grill look dirty; the gallery photo list no longer includes it either (2026-12-09). */
-export const menuSlides = menuPhotos.filter((_, i) => i !== 1)
+/** Hero slideshow of the Packages page: 6 of the 12 menu photos. Left out at Weida's request on 2026-12-09 (all still in the gallery): the grill photo (index 1, the brush and grill look dirty), and the guest reading the menu, the group with live music, the long table, the coconut dinner and the group event (indexes 2, 5, 6, 8, 9). */
+const packagesHeroIndexes = [0, 3, 4, 7, 10, 11]
+export const menuSlides = packagesHeroIndexes.map((n) => menuPhotos[n])
 
 export const images = {
   hero: { src: hero, alt: { id: "Sunset dinner di Pantai Kedonganan, Jimbaran: meja makan di tepi laut", en: "Sunset dinner on Kedonganan beach, Jimbaran: tables by the sea" } },
   sunsetTables: { src: sunsetTables, alt: { id: "Meja makan malam di pantai Jimbaran saat sunset", en: "Dinner tables on Jimbaran beach at sunset" } },
   aisle: { src: aisle, alt: { id: "Meja panjang di pantai menghadap matahari terbenam", en: "Long table on the beach facing the sunset" } },
-  romantic: { src: romantic, alt: { id: "Candle light dinner berdua di pantai, dengan lilin dan lampu hati", en: "Candle light dinner for two on the beach, with candle and heart light" } },
+  romantic: { src: romantic, alt: { id: "Candle light dinner saat sunset di pantai, kursi berpita merah di dalam hati kelopak mawar", en: "Sunset candle light dinner on the beach, red-ribbon chairs inside a heart of rose petals" } },
+  romanticTable: { src: romanticTable, alt: { id: "Meja candle light dinner di pantai dalam hati kelopak mawar, dengan lilin dan obor bambu", en: "Candle light dinner table on the beach inside a heart of rose petals, with candles and bamboo torches" } },
+  romanticCouple: { src: romanticCouple, alt: { id: "Pasangan di meja candle light dinner dengan handuk berbentuk angsa dan lampu hati neon", en: "A couple at a candle light dinner table with a towel swan and a neon heart light" } },
   platterA: { src: platterA, alt: { id: "Seafood bakar Jimbaran di atas daun pisang", en: "Jimbaran grilled seafood platter on banana leaf" } },
   platterB: { src: platterB, alt: { id: "Kepiting, udang, dan kerang bakar", en: "Grilled crab, prawns and clams" } },
   setSpread: { src: setSpread, alt: { id: "Ikan bakar, sate, dan nasi dalam bakul bambu", en: "Grilled fish, satay and rice in a bamboo basket" } },
@@ -207,4 +207,10 @@ export const videos = [
   { id: "couple-coconuts", src: "/video/reel-couple-coconuts.mp4", poster: "/video/reel-couple-coconuts.jpg", alt: { id: "Video: tamu menikmati kelapa muda di meja pantai", en: "Video: guests enjoying young coconuts at a beach table" } },
   { id: "sunset-table", src: "/video/reel-sunset-table.mp4", poster: "/video/reel-sunset-table.jpg", alt: { id: "Video: meja makan menghadap matahari terbenam", en: "Video: a dinner table facing the sunset" } },
   { id: "group-event-night", src: "/video/reel-group-event-night.mp4", poster: "/video/reel-group-event-night.jpg", alt: { id: "Video: acara rombongan besar di malam hari", en: "Video: a large group event at night" } },
+  { id: "candle-light-dinner", src: "/video/reel-candle-light-dinner.mp4", poster: "/video/reel-candle-light-dinner.jpg", alt: { id: "Video: pasangan makan malam candle light di bawah tenda putih di pantai", en: "Video: a couple at a candle light dinner under a white canopy on the beach" } },
+  { id: "group-sunset-live-music", src: "/video/reel-group-sunset-live-music.mp4", poster: "/video/reel-group-sunset-live-music.jpg", alt: { id: "Video: makan malam rombongan besar saat sunset dengan musik live di pantai", en: "Video: a large group dinner at sunset with live music on the beach" } },
+  { id: "group-long-tables-coconuts", src: "/video/reel-group-long-tables-coconuts.mp4", poster: "/video/reel-group-long-tables-coconuts.jpg", alt: { id: "Video: meja panjang rombongan dengan kelapa muda saat senja", en: "Video: long group tables set with young coconuts at dusk" } },
+  { id: "group-night-dinner", src: "/video/reel-group-night-dinner.mp4", poster: "/video/reel-group-night-dinner.jpg", alt: { id: "Video: makan malam rombongan besar di pantai pada malam hari", en: "Video: a large group dinner on the beach at night" } },
+  { id: "group-long-tables-dusk", src: "/video/reel-group-long-tables-dusk.mp4", poster: "/video/reel-group-long-tables-dusk.jpg", alt: { id: "Video: rombongan besar di meja panjang saat senja dengan lampu hati neon", en: "Video: a large group at long tables at dusk with the neon heart light" } },
+  { id: "group-coconut-tables-neon", src: "/video/reel-group-coconut-tables-neon.mp4", poster: "/video/reel-group-coconut-tables-neon.jpg", alt: { id: "Video: rombongan besar makan di meja panjang dengan kelapa muda dan neon sayap saat senja", en: "Video: a large group dining at long tables with young coconuts and the neon wings at dusk" } },
 ]

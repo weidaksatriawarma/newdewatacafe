@@ -1,4 +1,5 @@
 ---
+import AutoVideo from "@/components/site/AutoVideo.astro"
 import { tr } from "@/data/tr"
 import { Picture } from "astro:assets"
 import PageHero from "@/components/site/PageHero.astro"
@@ -6,17 +7,31 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import FaqList from "@/components/site/FaqList.astro"
 import { t, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { images } from "@/data/gallery"
+import { images, videos } from "@/data/gallery"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
 const faq = c.rm.faqIx.map((i) => c.faqAll[i])
+const faqHalf = Math.ceil(faq.length / 2) // two independent columns on desktop, so opening one answer never moves the other column
+const video = videos.find((v) => v.id === "candle-light-dinner")!
 ---
 
 <PageHero title={c.rm.title} sub={c.rm.sub} />
 
+<!-- Four media, four cells: tall video left, wide sunset photo and two portrait photos right. Phones stack it 1 + 1 + 2. -->
 <section class="mx-auto max-w-7xl px-5">
-  <div class="reveal overflow-hidden rounded-4xl">
-    <Picture src={images.romantic.src} alt={tr(images.romantic.alt, locale)} formats={["avif", "webp"]} widths={[768, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
+  <div class="grid grid-cols-2 gap-3 md:h-[44rem] md:grid-cols-12 md:grid-rows-2 md:gap-4">
+    <div class="reveal relative order-2 col-span-2 aspect-[4/5] overflow-hidden rounded-4xl bg-black md:order-1 md:col-span-4 md:row-span-2 md:aspect-auto">
+      <AutoVideo src={video.src} poster={video.poster} label={tr(video.alt, locale)} class="absolute inset-0 size-full object-cover" />
+    </div>
+    <div class="reveal relative order-1 col-span-2 aspect-[4/3] overflow-hidden rounded-4xl md:order-2 md:col-span-8 md:aspect-auto">
+      <Picture src={images.romantic.src} alt={tr(images.romantic.alt, locale)} formats={["avif", "webp"]} widths={[768, 1024, 1440]} sizes="(min-width: 1280px) 820px, (min-width: 768px) 66vw, 100vw" loading="eager" class="absolute inset-0 size-full object-cover object-[50%_62%]" />
+    </div>
+    <div class="reveal relative order-3 col-span-1 aspect-[3/4] overflow-hidden rounded-4xl md:col-span-4 md:aspect-auto">
+      <Picture src={images.romanticTable.src} alt={tr(images.romanticTable.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" class="absolute inset-0 size-full object-cover object-[50%_72%]" />
+    </div>
+    <div class="reveal relative order-4 col-span-1 aspect-[3/4] overflow-hidden rounded-4xl md:col-span-4 md:aspect-auto">
+      <Picture src={images.romanticCouple.src} alt={tr(images.romanticCouple.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" class="absolute inset-0 size-full object-cover object-[50%_68%]" />
+    </div>
   </div>
   <div class="reveal mt-8"><CtaButton full href={whatsappLink(c.wa.romantic)} label={c.rm.cta} variant="dark" cta="romantic-hero" /></div>
 </section>
@@ -32,7 +47,7 @@ const faq = c.rm.faqIx.map((i) => c.faqAll[i])
 </section>
 
 <section class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
-  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:col-span-2">{c.rm.stepsTitle}</h2>
+  <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:sticky md:top-32 md:col-span-2 md:self-start">{c.rm.stepsTitle}</h2>
   <ol class="grid gap-6 md:col-span-3">
     {c.rm.steps.map((s, i) => (
       <li class="reveal flex items-center gap-5 border-b pb-6 last:border-0"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-lg font-semibold text-background">{i + 1}</span><p class="text-lg md:text-xl">{s}</p></li>
@@ -52,5 +67,8 @@ const faq = c.rm.faqIx.map((i) => c.faqAll[i])
 
 <section class="mx-auto max-w-7xl px-5 py-24 md:py-36">
   <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.rm.faqTitle}</h2>
-  <div class="mt-10 max-w-3xl"><FaqList items={faq} /></div>
+  <div class="mt-10 flex flex-col lg:flex-row lg:items-start lg:gap-x-14 xl:gap-x-20">
+    <div class="lg:flex-1"><FaqList items={faq.slice(0, faqHalf)} /></div>
+    <div class="lg:flex-1 max-lg:[&_details:first-child]:border-t-0"><FaqList items={faq.slice(faqHalf)} /></div>
+  </div>
 </section>

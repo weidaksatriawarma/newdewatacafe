@@ -32,7 +32,7 @@ Legend: DONE in the code and built. TODO we can do now. OWNER needs the owner or
 
 ### BLOCKED (needs owner facts)
 - Group facts: capacity, bus parking, deposit, cancellation, commission and guide perks (agent page stays general until then).
-- **Photos for the 4 new sets** (Family A, Family B, Hawaii A, Hawaii B) are stand-ins from other sets until the owner sends their own.
+- **Family A/B and Hawaii A/B** are on the Menu page only (owner decision 2026-12-09); no photos needed for them.
 - **Package photos:** all ten sets now have owner photos (2026-12-09). Menu 200K and 250K share one photo, so they look identical on the cards. Several photos carry a logo tag and a strong filter (Menu 200K, 250K, 350K, 450K); cleaner originals without the tag would look better.
 - Photos with faces need guest consent; larger originals and a vector logo.
 - Balinese dance schedule and fire dance confirmation.

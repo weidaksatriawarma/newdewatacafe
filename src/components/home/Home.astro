@@ -15,8 +15,8 @@ import { homeReviews, localizeReview } from "@/data/reviews"
 import { videos } from "@/data/videos"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
-const groupImages = { favorit: setImages["favorit-c"], menu: setImages["set-450"], special: setImages["web-10"], hawaii: setImages["hawaii-a"] }
-const packGroups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id), img: groupImages[g.id] })).filter((g) => g.sets.length > 0)
+const groupImages = { favorit: setImages["favorit-c"], menu: setImages["set-450"], special: setImages["web-10"] }
+const packGroups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id), img: groupImages[g.id as keyof typeof groupImages] })).filter((g) => g.sets.length > 0)
 // Menu highlights: dishes taken straight from the menu data (never typed here), so name, detail and price always match the menu page.
 const picks: { section: string; icon: typeof FishFoodIcon; take: [string, number][] }[] = [
   { section: "seafood", icon: FishFoodIcon, take: [["seafood-kg", 8]] },
@@ -100,11 +100,11 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <CtaButton full href={pagePath(locale, "packages")} label={c.packages.all} variant="light" cta="packages-all" large />
   </div>
   <!-- All sets, grouped like the packages page: one tall card per group, one price row per set. -->
-  <ul class="mx-auto mt-14 grid max-w-7xl gap-4 px-5 md:grid-cols-2">
+  <ul class="mx-auto mt-14 grid max-w-7xl gap-4 px-5 md:grid-cols-3">
     {packGroups.map((g) => (
       <li class="reveal flex flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5">
         <div class="relative aspect-[4/3] overflow-hidden">
-          <Picture src={g.img.src} alt={tr(g.img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 600px, 100vw" class="absolute inset-0 size-full object-cover" />
+          <Picture src={g.img.src} alt={tr(g.img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
           <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{tr(g.title, locale)}</h3>
         </div>

@@ -18,6 +18,7 @@ export type MenuSet = {
   includes: L
   lines: SetLine[]
   verified: boolean
+  menuOnly?: true // shown on the Menu page only, not on Packages, Home or the booking form (owner decision 2026-12-09)
 }
 
 const fish: L = { id: "Ikan bakar", en: "Grilled fish" }
@@ -66,17 +67,17 @@ export const sets: MenuSet[] = [
     { name: fish, qty: 1800, unit: "gr" }, { name: prawn, qty: 30, unit: "pcs" }, { name: mussel, qty: 30, unit: "pcs" }, { name: chickenCor, qty: 2, unit: "portion" }, { name: { id: "Cumi garam lada", en: "Salt & pepper squid" }, qty: 1, unit: "portion" }, { name: crabSS, qty: 2, unit: "portion" }, { name: { id: "Angsio tahu", en: "Angsio tofu" }, qty: 2, unit: "portion" },
   ] },
   // Set Family A and B: printed Family Set Menu's page (owner photo, 2026-12-09). Same includes as the Hawaii sets; the poster gives no per-person basis.
-  { id: "family-b", group: "special", name: "Set Family B", priceIdr: 2_000_000, verified: true, includes: incHawaii, lines: [
+  { id: "family-b", group: "special", name: "Set Family B", priceIdr: 2_000_000, verified: true, menuOnly: true, includes: incHawaii, lines: [
     { name: lobster, qty: 1, unit: "pcs" }, { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang bakar", en: "Grilled prawn" }, qty: 15, unit: "pcs" }, { name: mussel, qty: 15, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: crab, qty: 1, unit: "pcs" },
   ] },
-  { id: "family-a", group: "special", name: "Set Family A", priceIdr: 2_500_000, verified: true, includes: incHawaii, lines: [
+  { id: "family-a", group: "special", name: "Set Family A", priceIdr: 2_500_000, verified: true, menuOnly: true, includes: incHawaii, lines: [
     { name: lobster, qty: 2, unit: "pcs" }, { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang bakar", en: "Grilled prawn" }, qty: 20, unit: "pcs" }, { name: mussel, qty: 20, unit: "pcs" }, { name: calamari, qty: 2, unit: "portion" }, { name: crab, qty: 2, unit: "pcs" },
   ] },
   // Set Hawaii A and B: printed Set Menu's page (owner photo, 2026-12-09). The poster gives no per-person basis. Checked against the owner's Downloads folder photos on 2026-12-09 (Set B calamari: 1 portion).
-  { id: "hawaii-b", group: "hawaii", name: "Set Hawaii B", priceIdr: 900_000, verified: true, includes: incHawaii, lines: [
+  { id: "hawaii-b", group: "hawaii", name: "Set Hawaii B", priceIdr: 900_000, verified: true, menuOnly: true, includes: incHawaii, lines: [
     { name: fish, qty: 1, unit: "pcs" }, { name: { id: "Udang king bakar", en: "Grilled king prawn" }, qty: 4, unit: "pcs" }, { name: mussel, qty: 10, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: crab, qty: 1, unit: "pcs" },
   ] },
-  { id: "hawaii-a", group: "hawaii", name: "Set Hawaii A", priceIdr: 1_000_000, verified: true, includes: { id: "Sup, nasi, sayur (buncis Szechuan), sambal Bali, buah, air mineral / teh", en: "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea" }, lines: [
+  { id: "hawaii-a", group: "hawaii", name: "Set Hawaii A", priceIdr: 1_000_000, verified: true, menuOnly: true, includes: { id: "Sup, nasi, sayur (buncis Szechuan), sambal Bali, buah, air mineral / teh", en: "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea" }, lines: [
     { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang asam manis", en: "Sweet sour prawn" }, qty: 10, unit: "pcs" }, { name: mussel, qty: 20, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: chickenCor, qty: 8, unit: "pcs" },
   ] },
 ]
@@ -88,7 +89,10 @@ export const setGroups = [
   { id: "special", title: { id: "Set Family", en: "Family sets" }, icon: "group" },
   { id: "hawaii", title: { id: "Set Hawaii", en: "Hawaii sets" }, icon: "group" },
 ] as const
-export const setsInGroup = (g: string) => visibleSets.filter((s) => s.group === g)
+/** Sets of a group for Packages, Home and the booking form (leaves out the menu-only sets). */
+export const setsInGroup = (g: string) => visibleSets.filter((s) => s.group === g && !s.menuOnly)
+/** Sets of a group for the Menu page: all of them. */
+export const menuSetsInGroup = (g: string) => visibleSets.filter((s) => s.group === g)
 
 /** "2 Ikan bakar" / "1 portion Calamari": one line of a set, in the visitor's language. */
 export const setLine = (l: SetLine, locale: Locale) =>
@@ -102,6 +106,7 @@ export const liveSeafood = ["lobster", "prawn", "crab", "squid", "oyster", "muss
 
 export const showDraft = import.meta.env.PUBLIC_SHOW_DRAFT !== "false"
 export const visibleSets = sets.filter((s) => s.verified || showDraft)
+export const packageSets = visibleSets.filter((s) => !s.menuOnly)
 
 /** 1300000 -> "Rp 1.300.000" (all prices on the site are Rupiah) */
 export const formatIdr = (n: number) => "Rp " + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")

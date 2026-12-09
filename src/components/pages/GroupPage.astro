@@ -1,4 +1,5 @@
 ---
+import AutoVideo from "@/components/site/AutoVideo.astro"
 import { tr } from "@/data/tr"
 import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -9,7 +10,7 @@ import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { images } from "@/data/gallery"
+import { images, videos as ownerVideos } from "@/data/gallery"
 import RelatedLinks from "@/components/site/RelatedLinks.astro"
 import FaqList from "@/components/site/FaqList.astro"
 import MomentLinks from "@/components/site/MomentLinks.astro"
@@ -18,6 +19,8 @@ const c = t[locale]
 const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
 const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
 const groupFaq = c.faqAll.filter((x) => x[2])
+const ownerIds = ["group-sunset-live-music", "group-long-tables-coconuts", "group-night-dinner", "group-long-tables-dusk", "group-coconut-tables-neon"]
+const own = ownerIds.map((id) => ownerVideos.find((v) => v.id === id)!)
 const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SHOW_DRAFT !== "false")
 ---
 
@@ -59,7 +62,7 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
 
 <section class="border-y bg-muted/40">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-5 md:py-36">
-    <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:col-span-2">{c.gr.stepsTitle}</h2>
+    <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter md:sticky md:top-32 md:col-span-2 md:self-start">{c.gr.stepsTitle}</h2>
     <ol class="grid gap-6 md:col-span-3">
       {c.gr.steps.map((s, i) => (
         <li class="reveal flex items-center gap-5 border-b pb-6 last:border-0"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-foreground text-lg font-semibold text-background">{i + 1}</span><p class="text-xl font-medium tracking-tight md:text-2xl">{s}</p></li>
@@ -95,10 +98,22 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
 
 <section class="mx-auto max-w-7xl px-5 pb-24 md:pb-40">
   <h2 class="reveal text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter">{c.gr.videoTitle}</h2>
-  <div class="mt-10 flex flex-wrap justify-center gap-8 md:justify-start">
+  <!-- 8 videos plus one WhatsApp tile = 9 cells: 1 column on phones, 2 on tablets, 3 on desktop (full rows) -->
+  <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {vids.map((v) => <VideoFacade id={v.id} title={v.title} label={c.gr.play} note={v.status === "review" ? c.gr.draftNote : undefined} />)}
+    {own.map((v) => (
+      <div class="mx-auto flex h-full w-full max-w-[320px] flex-col">
+        <div class="relative aspect-[9/16] overflow-hidden rounded-4xl bg-black">
+          <AutoVideo src={v.src} poster={v.poster} label={tr(v.alt, locale)} class="absolute inset-0 size-full object-cover" />
+        </div>
+        <p class="mt-3 line-clamp-2 min-h-10 text-sm text-muted-foreground">{tr(v.alt, locale).replace(/^[^:：]+[:：]\s*/, "")}</p>
+      </div>
+    ))}
+    <div class="mx-auto flex h-full w-full max-w-[320px] flex-col">
+      <div class="flex min-h-48 flex-1 items-center justify-center rounded-4xl bg-foreground p-6 text-background lg:aspect-[9/16] lg:flex-none"><CtaButton full href={whatsappLink(c.wa.group)} label={c.group.cta} variant="light" cta="group-chat" /></div>
+      <p class="mt-3 hidden min-h-10 text-sm lg:block" aria-hidden="true"></p>
+    </div>
   </div>
-  <div class="mt-14"><CtaButton full href={whatsappLink(c.wa.group)} label={c.group.cta} variant="dark" cta="group-chat" /></div>
 </section>
 
 <section class="mx-auto max-w-7xl px-5 pb-24 md:pb-40">

@@ -13,17 +13,17 @@ const c = t[locale]
 // cat: 1 sunset & beach, 2 food, 3 for two, 4 groups, 5 video (index into c.gl.cats). Photos with guests are included on the owner's request (2026-12-06); confirm guest consent before launch.
 const I = images
 const order: (keyof typeof I | `v:${number}`)[] = [
-  "menuCrabSpread", "menuSunset", "menuLongTable", "sunsetTables", "menuCoupleNight", "menuMusic", "menuEntrance", "menuStaff", "menuEvent", "menuReading", "menuNeonWings", "menuCoconuts", "platterA", "v:4", "heroGroup", "v:3", "crabOrange", "aisle", "romantic", "v:5", "heroLights", "platterB", "v:0", "hero", "lobsterDisplay", "v:6",
+  "menuCrabSpread", "menuSunset", "menuLongTable", "sunsetTables", "menuCoupleNight", "menuMusic", "menuEntrance", "menuStaff", "menuEvent", "menuReading", "menuNeonWings", "menuCoconuts", "platterA", "v:4", "heroGroup", "v:3", "crabOrange", "aisle", "romantic", "v:11", "romanticTable", "v:5", "heroLights", "platterB", "v:0", "hero", "lobsterDisplay", "v:6",
   "heroCouple", "setSpread", "flagDusk", "groupHeart1", "v:7", "prawnsChicken", "pinkSea", "v:2", "manyDishes", "redBows", "platterC", "groupCorp1", "heartSign",
   "heroSpread", "swing", "v:8", "heroServing", "groupFamily1", "heroFish", "soupSpread", "v:9", "overcastDusk", "v:1", "heroLobster", "groupTable12", "heroUmbrellas", "heroCrab",
   "groupFive", "heroTable23", "groupHeart2", "heroBlackPepper", "groupSix", "v:10", "heroClams", "groupFamily2", "heroPlates", "groupCorp2", "crabBlackPepper", "groupCoconut", "heroTray",
-  "groupLong", "groupIndoor1", "groupIndoor2",
+  "groupLong", "v:12", "groupIndoor1", "v:13", "groupIndoor2", "v:14", "romanticCouple", "v:15", "v:16",
 ]
 const foodKeys = new Set(["platterA", "platterB", "platterC", "setSpread", "manyDishes", "crabOrange", "prawnsChicken", "lobsterDisplay", "soupSpread", "heroSpread", "heroFish", "heroLobster", "heroClams", "heroBlackPepper", "heroCrab", "heroTable23", "heroPlates", "heroTray", "heroServing", "crabBlackPepper", "menuCrabSpread", "menuReading", "menuStaff"])
-const twoKeys = new Set(["romantic", "menuCoupleNight", "menuSunset"])
+const twoKeys = new Set(["romantic", "romanticTable", "romanticCouple", "menuCoupleNight", "menuSunset"])
 const groupKeys = new Set(["menuMusic", "menuLongTable", "menuCoconuts", "menuEvent", "menuNeonWings"])
 const list = order.map((k) => {
-  if (k.startsWith("v:")) { const v = videos[Number(k.slice(2))]; return { video: v, img: undefined, cat: 5 } }
+  if (k.startsWith("v:")) { const v = videos[Number(k.slice(2))]; return { video: v, img: undefined, cat: v.id === "candle-light-dinner" ? 3 : 5 } }
   const key = k as keyof typeof I
   const cat = twoKeys.has(key) ? 3 : key.startsWith("group") || groupKeys.has(key) ? 4 : foodKeys.has(key) ? 2 : 1
   return { video: undefined, img: I[key], cat }
@@ -63,7 +63,7 @@ const shots = await Promise.all(list.map(async (s) => ({ ...s, full: s.img ? (aw
 <dialog id="lb" aria-label="Gallery" class="m-0 size-full max-h-none max-w-none bg-black/95 p-0 text-white backdrop:bg-black">
   <div class="relative grid size-full place-items-center p-4 md:p-12">
     <img id="lb-img" alt="" class="max-h-full max-w-full rounded-2xl object-contain" />
-    <video id="lb-video" controls playsinline preload="none" hidden class="max-h-full max-w-full rounded-2xl"></video>
+    <video id="lb-video" controls muted loop playsinline preload="none" hidden class="max-h-full max-w-full rounded-2xl"></video>
     <button type="button" id="lb-close" aria-label={c.gl.close} class="absolute right-4 top-4 grid size-12 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25"><HugeiconsIcon icon={Cancel01Icon} size={22} strokeWidth={1.8} /></button>
     <button type="button" id="lb-prev" aria-label={c.gl.prev} class="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 md:left-6"><HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={1.8} /></button>
     <button type="button" id="lb-next" aria-label={c.gl.next} class="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/15 transition-colors hover:bg-white/25 md:right-6"><HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={1.8} /></button>

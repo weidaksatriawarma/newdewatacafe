@@ -58,7 +58,10 @@ Why `raw-assets/` is ignored: it holds about 55 MB of heavy or uncleared files, 
 | `groups/group-family-dinner-neon-heart-dusk-01.jpg` | `194307018_293289279172598_828818…` | 720x720 | B | Group page (family) | identifiable; masks, dated |
 | `venue/venue-beach-dining-overview-heart-sign-dusk-01.jpg` | `194525359_293289275839265_552148…` | 720x720 | B | Home gallery, Maps | people, 720px |
 | `venue/venue-sunset-dinner-tables-golden-sky.jpg` | `195036449_293289282505931_802697…` | 934x934 | A- | Home, group page | strong sunset; diners from behind; 934px |
-| `romantic/romantic-table-neon-heart-candle-night.jpg` | `196505533_288404076327785_591899…` | 599x960 | A- | Couple / romantic section | no faces; 599x960 |
+| `romantic/romantic-sunset-rose-heart-beach.jpg` | owner WhatsApp photo 2026-12-09 | 1200x1200 | A | Candle light page hero (1st), Gallery | guests seen from behind; one jacket has a barber-shop logo |
+| `romantic/romantic-table-rose-heart-candles-day.jpg` | owner WhatsApp photo 2026-12-09 | 1200x1600 | A | Candle light page (2nd), Gallery | no people |
+| `romantic/romantic-couple-swan-towels-neon-heart-night.jpg` | owner WhatsApp photo 2026-12-09 | 1200x1600 | A- | Candle light page (3rd), Gallery | **faces visible: confirm guest consent before launch** |
+| `public/video/reel-candle-light-dinner.mp4` (+ `.jpg` poster) | owner WhatsApp video 2026-12-09 | 480x864, 34 s, 2.9 MB | B+ | Candle light page, Gallery | guests seen from behind; sand lettering not readable. The old `romantic-table-neon-heart-candle-night.jpg` was replaced.
 | `venue/venue-beach-dining-overview-heart-sign-dusk-02.jpg` | `196548695_293291109172415_998628…` | 720x720 | B | Gallery | people, 720px; similar to -01 |
 | `venue/venue-beach-dining-tables-flag-dusk.jpg` | `196994778_293291105839082_612538…` | 924x924 | B | Gallery, Maps | people, 924px |
 | `groups/group-woman-neon-heart-coconuts-dinner.jpg` | `197518295_288433732991486_275014…` | 1080x1080 | B | Gallery | identifiable guest; black bars to crop; exact duplicate removed |

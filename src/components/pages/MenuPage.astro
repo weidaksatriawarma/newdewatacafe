@@ -10,12 +10,12 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import HeroSlides from "@/components/site/HeroSlides.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { visibleSets, setGroups, setsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine, seafoodKgInfo } from "@/data/menu"
+import { visibleSets, setGroups, menuSetsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine, seafoodKgInfo } from "@/data/menu"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
 // One shape for sets and a la carte items, so one filter and one sort handle both.
 const groups = [
-  ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: tr(g.title, locale), veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: setsInGroup(g.id).map((s) => ({ name: s.name, desc: `${s.lines.map((l) => setLine(l, locale)).join(" · ")} · ${c.pk.includes}: ${tr(s.includes, locale)}` as string | undefined, priceIdr: s.priceIdr, unit: tr(s.basis, locale)?.slice(1) as string | undefined })) })),
+  ...setGroups.filter((g) => menuSetsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: tr(g.title, locale), veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: menuSetsInGroup(g.id).map((s) => ({ name: s.name, desc: `${s.lines.map((l) => setLine(l, locale)).join(" · ")} · ${c.pk.includes}: ${tr(s.includes, locale)}` as string | undefined, priceIdr: s.priceIdr, unit: tr(s.basis, locale)?.slice(1) as string | undefined })) })),
   ...visibleMenuCategories.map((m) => ({ id: m.id, section: sectionOf(m.id), title: tr(m.title, locale), veg: !!m.vegetarian, note: tr(m.note, locale), items: m.items.map((i) => ({ name: i.name, desc: tr(i.desc, locale), priceIdr: i.priceIdr, unit: i.unit })) })),
 ]
 // Filter chips = the sets plus the sections that have dishes (same ids as the header dropdown links).

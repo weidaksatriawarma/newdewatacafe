@@ -5,7 +5,7 @@ interface Props { id: string; title: string; label: string; note?: string; dark?
 const { id, title, label, note, dark = false } = Astro.props
 ---
 
-<!-- Click-to-load: no YouTube request until the visitor presses play (only the thumbnail loads). -->
+<!-- Loads and plays muted when scrolled into view; before that only the thumbnail is requested. -->
 <div class="mx-auto flex h-full w-full max-w-[320px] flex-col">
   <div class="relative aspect-[9/16] overflow-hidden rounded-4xl bg-black" data-yt-box>
     <button type="button" data-yt={id} data-title={title} aria-label={`${label}: ${title}`} class="group absolute inset-0 block size-full">
@@ -18,16 +18,35 @@ const { id, title, label, note, dark = false } = Astro.props
 </div>
 
 <script>
-  document.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-yt]")
-    if (!btn) return
+  // Plays muted and looping as soon as the video is half on screen (no click needed). A click still works as a fallback. Reduced motion: stays a thumbnail until clicked.
+  const load = (btn: HTMLElement, muted: boolean) => {
     const box = btn.closest("[data-yt-box]")
+    if (!box || box.querySelector("iframe")) return
+    const id = btn.dataset.yt ?? ""
     const iframe = document.createElement("iframe")
-    iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&playsinline=1&rel=0`
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${muted ? `&mute=1&loop=1&playlist=${id}` : ""}`
     iframe.title = btn.dataset.title ?? "Video"
     iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"
     iframe.referrerPolicy = "strict-origin-when-cross-origin"
     iframe.className = "absolute inset-0 size-full border-0"
-    box?.replaceChildren(iframe)
+    box.replaceChildren(iframe)
+  }
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-yt]")
+    if (btn) load(btn, false)
   })
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue
+          io.unobserve(en.target)
+          const btn = en.target.querySelector<HTMLElement>("[data-yt]")
+          if (btn) load(btn, true)
+        }
+      },
+      { threshold: 0.5 },
+    )
+    document.querySelectorAll("[data-yt-box]").forEach((b) => io.observe(b))
+  }
 </script>
