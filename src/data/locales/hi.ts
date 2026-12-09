@@ -827,7 +827,6 @@ export const data: Record<string, string> = {
  "Beverages": "पेय",
  "Cocktails & bar": "कॉकटेल और बार",
  "Dessert & more": "मिठाई और अन्य",
- "Choose yours, weighed. Includes soup, rice, vegetable, Balinese sauce, fruit. Cooked grilled, steamed or fried. Sauces: sweet sour, oyster, padang, black pepper, butter, salted egg.": "अपना चुनें, तौलकर। साथ में सूप, चावल, सब्ज़ी, बाली सॉस, फल। ग्रिल, भाप या तला हुआ। सॉस: खट्टा-मीठा, ऑयस्टर, पडांग, काली मिर्च, बटर, नमकीन अंडा।",
  "Chicken, 2 satay, pickles": "चिकन, 2 साते, अचार",
  "Chilli and garlic sauteed": "मिर्च और लहसुन में भुना",
  "Beef sauce": "बीफ़ सॉस",
@@ -956,7 +955,29 @@ export const data: Record<string, string> = {
  "Video: guests dancing beside their table": "वीडियो: मेज़ के पास नाचते मेहमान",
  "Video: guests enjoying young coconuts at a beach table": "वीडियो: बीच मेज़ पर कच्चे नारियल का आनंद लेते मेहमान",
  "Video: a dinner table facing the sunset": "वीडियो: सूर्यास्त की ओर डिनर मेज़",
- "Video: a large group event at night": "वीडियो: रात का बड़ा सामूहिक आयोजन"
+ "Video: a large group event at night": "वीडियो: रात का बड़ा सामूहिक आयोजन",
+  // Hawaii and Family A/B sets, cooking request (added 2026-12-09)
+  "Choose yours, weighed.": "खुद चुनें, वज़न के हिसाब से।",
+  "Soup, rice, vegetable, Balinese sauce, fruit slice": "सूप, चावल, सब्ज़ी, बाली सॉस, कटे हुए फल",
+  "Cooking request": "पकाने का तरीका",
+  "Grill": "ग्रिल",
+  "Steam": "स्टीम",
+  "Fried": "फ्राइड",
+  "Sauces": "सॉस",
+  "Sweet sour sauce": "खट्टा-मीठा सॉस",
+  "Oyster sauce": "ऑयस्टर सॉस",
+  "Padang sauce": "पडांग सॉस",
+  "Black pepper sauce": "ब्लैक पेपर सॉस",
+  "Butter sauce": "बटर सॉस",
+  "Salted egg sauce": "सॉल्टेड एग सॉस",
+  "Hawaii sets": "हवाई सेट",
+  "Dishes in Set Hawaii A": "Set Hawaii A के व्यंजन",
+  "Dishes in Set Hawaii B": "Set Hawaii B के व्यंजन",
+  "Dishes in Set Family A": "Set Family A के व्यंजन",
+  "Dishes in Set Family B": "Set Family B के व्यंजन",
+  "Grilled king prawn": "ग्रिल्ड किंग प्रॉन",
+  "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "सूप, चावल, सब्ज़ी, बाली सॉस, फल, मिनरल वॉटर / चाय",
+  "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "सूप, चावल, सब्ज़ी (सिचुआन-शैली बीन्स), बाली सॉस, फल, मिनरल वॉटर / चाय",
 }
 
 export const portion = "प्लेट "

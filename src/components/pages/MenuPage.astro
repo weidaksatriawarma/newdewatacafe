@@ -10,12 +10,12 @@ import CtaButton from "@/components/site/CtaButton.astro"
 import HeroSlides from "@/components/site/HeroSlides.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
-import { visibleSets, setGroups, setsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine } from "@/data/menu"
+import { visibleSets, setGroups, setsInGroup, visibleMenuCategories, menuSections, sectionOf, formatIdr, hasDraft, setLine, seafoodKgInfo } from "@/data/menu"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
 // One shape for sets and a la carte items, so one filter and one sort handle both.
 const groups = [
-  ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: tr(g.title, locale), veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: setsInGroup(g.id).map((s) => ({ name: s.name, desc: s.lines.map((l) => setLine(l, locale)).join(" · ") as string | undefined, priceIdr: s.priceIdr, unit: tr(s.basis, locale)?.slice(1) as string | undefined })) })),
+  ...setGroups.filter((g) => setsInGroup(g.id).length > 0).map((g) => ({ id: "sets-" + g.id, section: "sets", title: tr(g.title, locale), veg: false, note: g.id === "favorit" ? c.mn.setsNote : undefined, items: setsInGroup(g.id).map((s) => ({ name: s.name, desc: `${s.lines.map((l) => setLine(l, locale)).join(" · ")} · ${c.pk.includes}: ${tr(s.includes, locale)}` as string | undefined, priceIdr: s.priceIdr, unit: tr(s.basis, locale)?.slice(1) as string | undefined })) })),
   ...visibleMenuCategories.map((m) => ({ id: m.id, section: sectionOf(m.id), title: tr(m.title, locale), veg: !!m.vegetarian, note: tr(m.note, locale), items: m.items.map((i) => ({ name: i.name, desc: tr(i.desc, locale), priceIdr: i.priceIdr, unit: i.unit })) })),
 ]
 // Filter chips = the sets plus the sections that have dishes (same ids as the header dropdown links).
@@ -72,6 +72,19 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
         <section id={g.id} data-group={g.id} class="scroll-mt-36">
           <h2 class="flex items-center gap-4 text-3xl font-semibold tracking-tighter md:text-4xl"><span class="grid size-12 shrink-0 place-items-center rounded-full bg-muted"><HugeiconsIcon icon={icons[g.id] ?? (g.id.startsWith("sets-") ? Package01Icon : Dish01Icon)} size={24} strokeWidth={1.6} /></span>{g.title}</h2>
           {g.note && <p class="mt-2 text-muted-foreground">{g.note}{g.id === "sets" && <> <a href={pagePath(locale, "packages")} class="underline underline-offset-4">{c.mn.setsLink}</a></>}</p>}
+          {g.id === "seafood-kg" && (
+            <div class="mt-4 grid gap-4 rounded-3xl bg-muted/60 p-5 text-sm">
+              <p><span class="font-semibold">{c.pk.includes}:</span> {tr(seafoodKgInfo.includes, locale)}</p>
+              <div>
+                <p class="font-semibold">{tr(seafoodKgInfo.cookingTitle, locale)}</p>
+                <ul class="mt-2 flex flex-wrap gap-2">{seafoodKgInfo.cooking.map((x) => <li class="rounded-full border bg-background px-3 py-1">{tr(x, locale)}</li>)}</ul>
+              </div>
+              <div>
+                <p class="font-semibold">{tr(seafoodKgInfo.saucesTitle, locale)}</p>
+                <ul class="mt-2 flex flex-wrap gap-2">{seafoodKgInfo.sauces.map((x) => <li class="rounded-full border bg-background px-3 py-1">{tr(x, locale)}</li>)}</ul>
+              </div>
+            </div>
+          )}
           <ul class="mt-4">
             {g.items.map((i, n) => (
               <li class="flex items-baseline justify-between gap-4 border-b py-4" data-cat={g.section} data-price={i.priceIdr} data-order={n} data-veg={g.veg ? "1" : "0"} data-name={i.name.toLowerCase()} data-text={(i.name + " " + (i.desc ?? "")).toLowerCase()}>

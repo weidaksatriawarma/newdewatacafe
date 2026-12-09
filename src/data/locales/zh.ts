@@ -149,7 +149,6 @@ export const data: Record<string, string> = {
   "Favorite sets": "人气套餐", "Set menus": "海鲜套餐", "Family sets": "家庭套餐",
   // menu: categories and sections
   "Seafood by weight": "称重海鲜", "Extra rice": "加饭", "Fries & snacks": "薯条与小食", "Soup & stir-fry": "汤与小炒", "Hearty plates": "主食", "Chicken & meat": "鸡肉与牛肉", "Vegetarian": "素食", "Soft drinks & water": "软饮与水", "Juice": "果汁", "Tea, coffee & more": "茶、咖啡等", "Milkshake": "奶昔", "Mocktail": "无酒精鸡尾酒", "Cocktail": "鸡尾酒", "Beer & wine": "啤酒与葡萄酒", "Arak & spirits": "亚力酒与烈酒", "Dessert": "甜品", "Shisha & fireworks": "水烟与烟花", "Food": "菜肴", "Beverages": "饮品", "Cocktails & bar": "鸡尾酒与酒吧", "Dessert & more": "甜品及其他",
-  "Choose yours, weighed. Includes soup, rice, vegetable, Balinese sauce, fruit. Cooked grilled, steamed or fried. Sauces: sweet sour, oyster, padang, black pepper, butter, salted egg.": "自选称重。含汤、米饭、蔬菜、巴厘辣酱、水果。做法：烤、蒸或炸。酱汁：糖醋、蚝油、巴东、黑椒、黄油、咸蛋黄。",
   "Chicken, 2 satay, pickles": "鸡肉、2 串沙爹、腌菜", "Chilli and garlic sauteed": "辣椒蒜香炒", "Beef sauce": "牛肉酱", "Seafood sauce": "海鲜酱", "Sauteed beans, Szechuan style": "川味炒豆角", "Lettuce, carrot, cucumber, white capsicum": "生菜、胡萝卜、黄瓜、白甜椒", "Fried tofu, chilli and mayonnaise sauce": "炸豆腐配辣椒蛋黄酱", "Fried tempe, chilli and mayonnaise sauce": "炸天贝配辣椒蛋黄酱", "Tempe, BBQ sauce, vegetables, French fries": "天贝、烧烤酱、蔬菜、薯条", "Fried mushroom, chilli and mayonnaise sauce": "炸蘑菇配辣椒蛋黄酱", "Mushroom sauteed with garlic": "蒜香炒蘑菇", "Flavours: grape, double apple, mint, watermelon, bubble gum, strawberry, mango, blueberry": "口味：葡萄、双苹果、薄荷、西瓜、泡泡糖、草莓、芒果、蓝莓",
   // facilities and policies
   "Capacity": "容纳人数", "Up to 800 guests": "最多 800 位", "Bus parking": "大巴停车", "20 large buses": "20 辆大巴", "Car parking": "汽车停车", "100+ cars": "100 多辆", "Toilets": "卫生间", "11 toilets": "11 个", "Prayer room": "祈祷室", "Available": "提供", "Halal": "清真", "Halal menu": "清真菜单", "Bar": "酒吧", "Beer, wine and cocktails": "啤酒、葡萄酒和鸡尾酒", "Wi-Fi": "Wi-Fi", "Beach tables": "沙滩餐桌", "Dine on the sand": "在沙滩上用餐", "Room by the beach": "海滩边室内座位", "Indoor, close to the sea": "室内，靠近大海", "Group areas": "团体区域", "On the beach and indoors": "沙滩和室内", "Balinese dance": "巴厘舞", "Every day at 7:00 PM (WITA)": "每天 19:00（巴厘时间）", "Kitchen closes": "厨房关门", "11:00 PM": "23:00", "Baby chairs": "婴儿椅", "Access": "通道", "Stairs only": "仅有台阶", "Pets": "宠物", "Welcome": "欢迎",
@@ -164,6 +163,28 @@ export const data: Record<string, string> = {
   "Dinner tables on Jimbaran beach at sunset": "日落时金巴兰海滩的餐桌", "Long table on the beach facing the sunset": "面向日落的海滩长桌", "Candle light dinner for two on the beach, with candle and heart light": "海滩双人烛光晚餐，配蜡烛和心形灯", "Jimbaran grilled seafood platter on banana leaf": "金巴兰蕉叶烤海鲜拼盘", "Grilled crab, prawns and clams": "烤蟹、虾和蛤蜊", "Grilled fish, satay and rice in a bamboo basket": "烤鱼、沙爹和竹篮米饭", "A table full of dishes to share": "适合分享的一桌菜", "Grilled crab in orange sauce": "橙色酱汁烤蟹", "Grilled prawns and fried chicken on banana leaf": "蕉叶烤虾和炸鸡", "Grilled fish, satay and clams on banana leaf with sambal": "蕉叶烤鱼、沙爹、蛤蜊配辣酱", "Lobster and fresh seafood on the display table": "展示台上的龙虾和海鲜", "Soup, rice, chicken and vegetables on a red tablecloth": "红桌布上的汤、米饭、鸡肉和蔬菜", "Dining tables on Kedonganan beach at a cloudy dusk": "多云黄昏的 Kedonganan 海滩餐桌", "Kedonganan beach at dusk with dining tables and a heart sign": "黄昏的 Kedonganan 海滩、餐桌和心形装饰", "Long dining tables on the beach with a flag and the sea behind": "海滩长桌，后方是旗帜和大海", "Dining tables with red bows on the beach at dusk": "黄昏海滩上系红色蝴蝶结的餐桌", "Pink and purple sunset sky over the sea at Jimbaran": "金巴兰海面上粉紫色的日落天空", "A wooden swing on the beach under a sunset sky": "日落天空下的海滩木秋千",
   "A waiter serving dishes to a beach table at dusk": "黄昏时服务员上菜", "White Balinese umbrellas on the beach under a cloudy sky": "多云天空下的白色巴厘遮阳伞", "Black pepper crab": "黑椒蟹", "An office group posing by the Dewata sign at sunset": "公司团队日落时在 Dewata 招牌旁合影", "An office group on the beach at sunset": "日落海滩上的公司团队", "Table 12 with dishes at sunset": "日落时摆好菜的 12 号桌", "A family dinner by the neon heart at dusk": "黄昏霓虹心旁的家庭晚餐", "A family at a beach table near the heart sign at dusk": "黄昏时一家人在心形装饰旁的沙滩餐桌", "A family dining at an indoor table": "一家人在室内用餐", "A family gathered at an indoor table": "一家人围坐室内餐桌", "Five guests posing with the Dewata sign on the beach": "五位客人在海滩 Dewata 招牌旁合影", "Guests by the heart sign at sunset, red and white tables": "日落时客人在心形装饰旁，红白餐桌", "Guests dining on the beach at sunset, heart sign behind": "日落时客人在海滩用餐，后方心形装饰", "A group dining at a long indoor table": "团体在室内长桌用餐", "Six guests at a beach table with the restaurant behind": "六位客人在沙滩餐桌，后方是餐厅", "A guest at dinner with young coconuts by the neon heart": "客人在霓虹心旁享用嫩椰子晚餐",
   "Video: fish grilling over the coals": "视频：炭火烤鱼", "Video: a group dining at a long table": "视频：团体长桌用餐", "Video: dishes being served to the table": "视频：上菜", "Video: sunset dinner on the beach": "视频：海滩日落晚餐", "Video: Balinese dance at the cafe": "视频：餐厅的巴厘舞", "Video: live music at the tables": "视频：桌边现场音乐", "Video: guests dancing on the beach at sunset": "视频：日落时客人在海滩跳舞", "Video: guests dancing beside their table": "视频：客人在桌旁跳舞", "Video: guests enjoying young coconuts at a beach table": "视频：客人在沙滩餐桌喝椰子", "Video: a dinner table facing the sunset": "视频：面向日落的餐桌", "Video: a large group event at night": "视频：夜间大型团体活动",
+  // Hawaii and Family A/B sets, cooking request (added 2026-12-09)
+  "Choose yours, weighed.": "自选称重。",
+  "Soup, rice, vegetable, Balinese sauce, fruit slice": "汤、米饭、蔬菜、巴厘辣酱、水果切盘",
+  "Cooking request": "烹饪方式",
+  "Grill": "烧烤",
+  "Steam": "清蒸",
+  "Fried": "油炸",
+  "Sauces": "酱汁选择",
+  "Sweet sour sauce": "糖醋酱",
+  "Oyster sauce": "蚝油酱",
+  "Padang sauce": "巴东酱",
+  "Black pepper sauce": "黑椒酱",
+  "Butter sauce": "黄油酱",
+  "Salted egg sauce": "咸蛋黄酱",
+  "Hawaii sets": "夏威夷套餐",
+  "Dishes in Set Hawaii A": "Set Hawaii A 的菜品",
+  "Dishes in Set Hawaii B": "Set Hawaii B 的菜品",
+  "Dishes in Set Family A": "Set Family A 的菜品",
+  "Dishes in Set Family B": "Set Family B 的菜品",
+  "Grilled king prawn": "烤大虾",
+  "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "汤、米饭、蔬菜、巴厘辣酱、水果、矿泉水 / 茶",
+  "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "汤、米饭、蔬菜（四川风味四季豆）、巴厘辣酱、水果、矿泉水 / 茶",
 }
 
 export const portion = "份"

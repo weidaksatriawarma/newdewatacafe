@@ -86,6 +86,11 @@ export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; 
   "couple": { src: pkg_couple, alt: { id: "Isi hidangan Set Couple", en: "Dishes in Set Couple" } },
   "web-4": { src: pkg_web4, alt: { id: "Isi hidangan Set Web 4", en: "Dishes in Set Web 4" } },
   "web-10": { src: pkg_web10, alt: { id: "Isi hidangan Set Web 10", en: "Dishes in Set Web 10" } },
+  // TODO(photos): no photos of the Hawaii and Family A/B sets yet. Family A/B use the Web 10 photo (the printed poster shows the same style). Hawaii stand-ins: the Web 4 photo (same dish types as Hawaii A, and the printed poster uses it) and the Menu 350K photo (fish, crab, prawn, mussel, calamari). Replace with the owner's own photos.
+  "family-a": { src: pkg_web10, alt: { id: "Isi hidangan Set Family A", en: "Dishes in Set Family A" } },
+  "family-b": { src: pkg_web10, alt: { id: "Isi hidangan Set Family B", en: "Dishes in Set Family B" } },
+  "hawaii-a": { src: pkg_web4, alt: { id: "Isi hidangan Set Hawaii A", en: "Dishes in Set Hawaii A" } },
+  "hawaii-b": { src: pkg_set350, alt: { id: "Isi hidangan Set Hawaii B", en: "Dishes in Set Hawaii B" } },
 }
 
 /** Home hero: these photos fade into each other. No photo with printed text here (text in a photo clashes with the headline). */
@@ -121,7 +126,7 @@ const menuPhotos = [
   { src: menuEntrance, position: "50% 75%", alt: { id: "Papan nama New Dewata Cafe dengan patung lobster di pintu masuk", en: "The New Dewata Cafe entrance sign with a lobster sculpture" } },
 ]
 
-/** Hero slideshow of the Packages page: every menu photo except the grill photo (index 1). Removed from the hero on 2026-12-09 at Weida's request, the brush and grill look dirty; it is still in the gallery (`images.menuGrill`). */
+/** Hero slideshow of the Packages page: every menu photo except the grill photo (index 1). Removed from the hero on 2026-12-09 at Weida's request, the brush and grill look dirty; the gallery photo list no longer includes it either (2026-12-09). */
 export const menuSlides = menuPhotos.filter((_, i) => i !== 1)
 
 export const images = {
@@ -174,7 +179,6 @@ export const images = {
   groupCoconut: { src: groupCoconut, alt: { id: "Tamu makan malam dengan kelapa muda dekat hiasan hati neon", en: "A guest at dinner with young coconuts by the neon heart" } },
   // The Menu hero photos, also shown in the gallery.
   menuCrabSpread: menuPhotos[0],
-  menuGrill: menuPhotos[1],
   menuReading: menuPhotos[2],
   menuStaff: menuPhotos[3],
   menuCoupleNight: menuPhotos[4],

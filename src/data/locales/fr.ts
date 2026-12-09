@@ -827,7 +827,6 @@ export const data: Record<string, string> = {
  "Beverages": "Boissons",
  "Cocktails & bar": "Cocktails et bar",
  "Dessert & more": "Desserts et autres",
- "Choose yours, weighed. Includes soup, rice, vegetable, Balinese sauce, fruit. Cooked grilled, steamed or fried. Sauces: sweet sour, oyster, padang, black pepper, butter, salted egg.": "Choisissez les vôtres, pesés. Avec soupe, riz, légumes, sauce balinaise, fruits. Grillés, vapeur ou frits. Sauces : aigre-douce, huître, padang, poivre noir, beurre, œuf salé.",
  "Chicken, 2 satay, pickles": "Poulet, 2 brochettes, pickles",
  "Chilli and garlic sauteed": "Sauté au piment et à l’ail",
  "Beef sauce": "Sauce au bœuf",
@@ -956,7 +955,29 @@ export const data: Record<string, string> = {
  "Video: guests dancing beside their table": "Vidéo : des clients dansant à côté de leur table",
  "Video: guests enjoying young coconuts at a beach table": "Vidéo : des clients savourant des noix de coco à une table de plage",
  "Video: a dinner table facing the sunset": "Vidéo : une table de dîner face au coucher du soleil",
- "Video: a large group event at night": "Vidéo : un grand événement de groupe de nuit"
+ "Video: a large group event at night": "Vidéo : un grand événement de groupe de nuit",
+  // Hawaii and Family A/B sets, cooking request (added 2026-12-09)
+  "Choose yours, weighed.": "Choisissez vous-même, au poids.",
+  "Soup, rice, vegetable, Balinese sauce, fruit slice": "Soupe, riz, légumes, sauce balinaise, tranches de fruits",
+  "Cooking request": "Mode de cuisson",
+  "Grill": "Grillé",
+  "Steam": "Vapeur",
+  "Fried": "Frit",
+  "Sauces": "Sauces",
+  "Sweet sour sauce": "Sauce aigre-douce",
+  "Oyster sauce": "Sauce aux huîtres",
+  "Padang sauce": "Sauce padang",
+  "Black pepper sauce": "Sauce au poivre noir",
+  "Butter sauce": "Sauce au beurre",
+  "Salted egg sauce": "Sauce à l’œuf salé",
+  "Hawaii sets": "Formules Hawaii",
+  "Dishes in Set Hawaii A": "Plats du Set Hawaii A",
+  "Dishes in Set Hawaii B": "Plats du Set Hawaii B",
+  "Dishes in Set Family A": "Plats du Set Family A",
+  "Dishes in Set Family B": "Plats du Set Family B",
+  "Grilled king prawn": "Gambas royales grillées",
+  "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "Soupe, riz, légumes, sauce balinaise, fruits, eau minérale / thé",
+  "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "Soupe, riz, légumes (haricots verts façon Szechuan), sauce balinaise, fruits, eau minérale / thé",
 }
 
 export const portion = "portion de "

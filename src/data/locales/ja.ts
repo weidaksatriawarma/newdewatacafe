@@ -827,7 +827,6 @@ export const data: Record<string, string> = {
  "Beverages": "ドリンク",
  "Cocktails & bar": "カクテル・バー",
  "Dessert & more": "デザートほか",
- "Choose yours, weighed. Includes soup, rice, vegetable, Balinese sauce, fruit. Cooked grilled, steamed or fried. Sauces: sweet sour, oyster, padang, black pepper, butter, salted egg.": "お好きなものを選んで計量。スープ、ご飯、野菜、バリ風ソース、果物付き。焼き・蒸し・揚げから。ソース：甘酢、オイスター、パダン風、黒こしょう、バター、塩漬け卵。",
  "Chicken, 2 satay, pickles": "鶏肉、サテ2本、ピクルス",
  "Chilli and garlic sauteed": "唐辛子とにんにく炒め",
  "Beef sauce": "牛肉ソース",
@@ -956,7 +955,29 @@ export const data: Record<string, string> = {
  "Video: guests dancing beside their table": "動画：テーブルのそばで踊るお客様",
  "Video: guests enjoying young coconuts at a beach table": "動画：ビーチ席で若ココナッツを楽しむお客様",
  "Video: a dinner table facing the sunset": "動画：夕日に向かうディナーテーブル",
- "Video: a large group event at night": "動画：夜の大人数イベント"
+ "Video: a large group event at night": "動画：夜の大人数イベント",
+  // Hawaii and Family A/B sets, cooking request (added 2026-12-09)
+  "Choose yours, weighed.": "お好きなものを選んで、重さで計算します。",
+  "Soup, rice, vegetable, Balinese sauce, fruit slice": "スープ、ご飯、野菜、バリ風ソース、カットフルーツ",
+  "Cooking request": "調理方法",
+  "Grill": "焼き",
+  "Steam": "蒸し",
+  "Fried": "揚げ",
+  "Sauces": "ソース",
+  "Sweet sour sauce": "甘酢ソース",
+  "Oyster sauce": "オイスターソース",
+  "Padang sauce": "パダンソース",
+  "Black pepper sauce": "黒胡椒ソース",
+  "Butter sauce": "バターソース",
+  "Salted egg sauce": "塩卵ソース",
+  "Hawaii sets": "ハワイセット",
+  "Dishes in Set Hawaii A": "Set Hawaii Aの料理",
+  "Dishes in Set Hawaii B": "Set Hawaii Bの料理",
+  "Dishes in Set Family A": "Set Family Aの料理",
+  "Dishes in Set Family B": "Set Family Bの料理",
+  "Grilled king prawn": "キングプロウンの焼き物",
+  "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea": "スープ、ご飯、野菜、バリ風ソース、果物、ミネラルウォーター / お茶",
+  "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea": "スープ、ご飯、野菜（四川風インゲン）、バリ風ソース、果物、ミネラルウォーター / お茶",
 }
 
 export const portion = "人前 "

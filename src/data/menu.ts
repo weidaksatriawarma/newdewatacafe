@@ -11,7 +11,7 @@ type L = { id: string; en: string }
 export type SetLine = { name: L; qty: number; unit: "pcs" | "portion" | "gr" }
 export type MenuSet = {
   id: string
-  group: "favorit" | "menu" | "special"
+  group: "favorit" | "menu" | "special" | "hawaii"
   name: string
   priceIdr: number // before 17% tax & service
   basis?: L // as printed on the poster, e.g. "/couple"; left out when the poster says nothing
@@ -31,6 +31,7 @@ const scallop: L = { id: "Scallop bakar", en: "Grilled scallop" }
 const chickenCor: L = { id: "Ayam goreng ketumbar", en: "Coriander fried chicken" }
 const incFav: L = { id: "Sup, nasi, sayur, sambal Bali, buah, air mineral", en: "Soup, rice, vegetable, Balinese sauce, fruit, mineral water" }
 const incSet: L = { id: "Sup ikan, nasi, plecing kangkung, sambal Bali, buah, air mineral, kelapa muda", en: "Fish soup, rice, plecing kangkung, Balinese sauce, fruit, mineral water, young coconut" }
+const incHawaii: L = { id: "Sup, nasi, sayur, sambal Bali, buah, air mineral / teh", en: "Soup, rice, vegetable, Balinese sauce, fruit, mineral water / tea" }
 const incSpecial: L = { id: "Welcome drink, sup ikan, nasi, sayur, sambal Bali, buah, air mineral 330 ml, kelapa", en: "Welcome drink, fish soup, rice, vegetable, Balinese sauce, fruit, mineral water 330 ml, coconut" }
 
 export const sets: MenuSet[] = [
@@ -64,6 +65,20 @@ export const sets: MenuSet[] = [
   { id: "web-10", group: "special", name: "Set Web 10 orang", priceIdr: 1_750_000, basis: { id: "/10 orang", en: "/10 pax" }, verified: true, includes: incSpecial, lines: [
     { name: fish, qty: 1800, unit: "gr" }, { name: prawn, qty: 30, unit: "pcs" }, { name: mussel, qty: 30, unit: "pcs" }, { name: chickenCor, qty: 2, unit: "portion" }, { name: { id: "Cumi garam lada", en: "Salt & pepper squid" }, qty: 1, unit: "portion" }, { name: crabSS, qty: 2, unit: "portion" }, { name: { id: "Angsio tahu", en: "Angsio tofu" }, qty: 2, unit: "portion" },
   ] },
+  // Set Family A and B: printed Family Set Menu's page (owner photo, 2026-12-09). Same includes as the Hawaii sets; the poster gives no per-person basis.
+  { id: "family-b", group: "special", name: "Set Family B", priceIdr: 2_000_000, verified: true, includes: incHawaii, lines: [
+    { name: lobster, qty: 1, unit: "pcs" }, { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang bakar", en: "Grilled prawn" }, qty: 15, unit: "pcs" }, { name: mussel, qty: 15, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: crab, qty: 1, unit: "pcs" },
+  ] },
+  { id: "family-a", group: "special", name: "Set Family A", priceIdr: 2_500_000, verified: true, includes: incHawaii, lines: [
+    { name: lobster, qty: 2, unit: "pcs" }, { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang bakar", en: "Grilled prawn" }, qty: 20, unit: "pcs" }, { name: mussel, qty: 20, unit: "pcs" }, { name: calamari, qty: 2, unit: "portion" }, { name: crab, qty: 2, unit: "pcs" },
+  ] },
+  // Set Hawaii A and B: printed Set Menu's page (owner photo, 2026-12-09). The poster gives no per-person basis. Checked against the owner's Downloads folder photos on 2026-12-09 (Set B calamari: 1 portion).
+  { id: "hawaii-b", group: "hawaii", name: "Set Hawaii B", priceIdr: 900_000, verified: true, includes: incHawaii, lines: [
+    { name: fish, qty: 1, unit: "pcs" }, { name: { id: "Udang king bakar", en: "Grilled king prawn" }, qty: 4, unit: "pcs" }, { name: mussel, qty: 10, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: crab, qty: 1, unit: "pcs" },
+  ] },
+  { id: "hawaii-a", group: "hawaii", name: "Set Hawaii A", priceIdr: 1_000_000, verified: true, includes: { id: "Sup, nasi, sayur (buncis Szechuan), sambal Bali, buah, air mineral / teh", en: "Soup, rice, vegetable (Szechuan green beans), Balinese sauce, fruit, mineral water / tea" }, lines: [
+    { name: fish, qty: 2, unit: "pcs" }, { name: { id: "Udang asam manis", en: "Sweet sour prawn" }, qty: 10, unit: "pcs" }, { name: mussel, qty: 20, unit: "pcs" }, { name: calamari, qty: 1, unit: "portion" }, { name: chickenCor, qty: 8, unit: "pcs" },
+  ] },
 ]
 
 /** Package categories, in display order (same idea as the menu categories). */
@@ -71,6 +86,7 @@ export const setGroups = [
   { id: "favorit", title: { id: "Set Favorit", en: "Favorite sets" }, icon: "fish" },
   { id: "menu", title: { id: "Set Menu", en: "Set menus" }, icon: "dish" },
   { id: "special", title: { id: "Set Family", en: "Family sets" }, icon: "group" },
+  { id: "hawaii", title: { id: "Set Hawaii", en: "Hawaii sets" }, icon: "group" },
 ] as const
 export const setsInGroup = (g: string) => visibleSets.filter((s) => s.group === g)
 
@@ -90,6 +106,18 @@ export const visibleSets = sets.filter((s) => s.verified || showDraft)
 /** 1300000 -> "Rp 1.300.000" (all prices on the site are Rupiah) */
 export const formatIdr = (n: number) => "Rp " + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 
+/** Printed on the Seafood Menu page next to the per-kg prices ("Include" and "Cooking request"), shown on the menu page under that category. */
+export const seafoodKgInfo = {
+  includes: { id: "Sup, nasi, sayur, saus Bali, irisan buah", en: "Soup, rice, vegetable, Balinese sauce, fruit slice" } as L,
+  cookingTitle: { id: "Cooking request", en: "Cooking request" } as L,
+  cooking: [{ id: "Grill (bakar)", en: "Grill" }, { id: "Steam (kukus)", en: "Steam" }, { id: "Fried (goreng)", en: "Fried" }] as L[],
+  saucesTitle: { id: "Pilihan saus", en: "Sauces" } as L,
+  sauces: [
+    { id: "Saus asam manis", en: "Sweet sour sauce" }, { id: "Saus tiram", en: "Oyster sauce" }, { id: "Saus padang", en: "Padang sauce" },
+    { id: "Saus lada hitam", en: "Black pepper sauce" }, { id: "Saus mentega", en: "Butter sauce" }, { id: "Saus telur asin", en: "Salted egg sauce" },
+  ] as L[],
+}
+
 export type MenuItem = { name: string; desc?: L; priceIdr: number; unit?: "kg" | "pcs" | "btl" | "oz" | "gls" | "portion" }
 export type MenuCategory = { id: string; title: L; note?: L; vegetarian?: boolean; verified: boolean; items: MenuItem[] }
 
@@ -97,7 +125,7 @@ const same = (s: string): L => ({ id: s, en: s })
 
 export const menuCategories: MenuCategory[] = [
   { id: "seafood-kg", title: { id: "Seafood per kg", en: "Seafood by weight" },
-    note: { id: "Pilih sendiri, ditimbang. Termasuk sup, nasi, sayur, saus Bali, buah. Masak: bakar, kukus atau goreng. Saus: asam manis, tiram, padang, lada hitam, mentega, telur asin.", en: "Choose yours, weighed. Includes soup, rice, vegetable, Balinese sauce, fruit. Cooked grilled, steamed or fried. Sauces: sweet sour, oyster, padang, black pepper, butter, salted egg." },
+    note: { id: "Pilih sendiri, ditimbang.", en: "Choose yours, weighed." },
     verified: true, items: [
       { name: "Live Lobster", priceIdr: 1_600_000, unit: "kg" },
       { name: "Fresh Lobster", priceIdr: 1_200_000, unit: "kg" },
