@@ -27,4 +27,14 @@ export const wechat = {
     ja: "WeChatでも対応しています。ご予約はWhatsAppをおすすめします。",
     hi: "हम WeChat पर भी सेवा देते हैं। बुकिंग के लिए हम WhatsApp की सलाह देते हैं।",
   } satisfies Record<Locale, string>,
+  // Chinese pages only: the main chat buttons open a dialog with the QR (WeChat has no link that opens a chat, unlike wa.me).
+  zh: {
+    button: "微信咨询订位",
+    short: "微信咨询",
+    title: "通过微信咨询订位",
+    steps: ["截图或保存下方二维码", "打开微信，点击“扫一扫”", "点右上角相册，选择这张截图"],
+    inWechat: "如果您正在微信里打开本页，长按二维码即可识别。",
+    or: "也可以直接使用 WhatsApp",
+    close: "关闭",
+  },
 } as const

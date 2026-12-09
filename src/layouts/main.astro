@@ -8,6 +8,7 @@ import { t, pagePath, locales, localeInfo, type Locale, type Slug } from "@/data
 import { site } from "@/data/site"
 import { links } from "@/data/links"
 import ConsentBar from "@/components/site/ConsentBar.astro"
+import WeChatDialog from "@/components/site/WeChatDialog.astro"
 import { adsOn, STATS_KEY } from "@/lib/ads"
 import LanguageHint from "@/components/site/LanguageHint.astro"
 import { facilities } from "@/data/facilities"
@@ -166,6 +167,7 @@ const schema = {
     <main><slot /></main>
     {!bare && <Footer locale={locale} slug={slug} />}
     {!bare && <StickyBar locale={locale} hideOnHero={slug === ""} />}
+    {locale === "zh" && <WeChatDialog locale={locale} />}
     {adsOn && <ConsentBar locale={locale} />}
     <script>
       import "@/scripts/track"

@@ -1,0 +1,40 @@
+---
+// Chinese pages only. The main chat buttons (CtaButton and the sticky bar) carry data-wechat-open and open this dialog.
+// Native <dialog>: focus trap, Esc and the backdrop come from the browser.
+import { Image } from "astro:assets"
+import { wechat } from "@/data/wechat"
+import { t, type Locale } from "@/data/i18n"
+import { whatsappLink } from "@/data/site"
+const { locale } = Astro.props as { locale: Locale }
+const c = t[locale]
+const z = wechat.zh
+---
+
+<dialog id="wechat-dialog" aria-labelledby="wechat-dialog-title" class="m-auto w-[min(92vw,26rem)] rounded-3xl border bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/60">
+  <div class="flex flex-col items-center gap-5 p-6 text-center sm:p-8">
+    <h2 id="wechat-dialog-title" class="text-2xl font-semibold tracking-tight">{z.title}</h2>
+    <div class="rounded-2xl border bg-white p-2">
+      <Image src={wechat.qr} alt={`WeChat QR: ${wechat.name}`} width={224} height={224} widths={[224, 448]} sizes="224px" format="png" class="block size-56" />
+    </div>
+    <p class="text-sm font-medium">{wechat.name}</p>
+    <ol class="grid gap-2 text-left text-sm text-muted-foreground">
+      {z.steps.map((s, i) => <li class="flex gap-3"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-foreground text-xs font-semibold text-background">{i + 1}</span><span>{s}</span></li>)}
+    </ol>
+    <p class="text-xs text-muted-foreground">{z.inWechat}</p>
+    <div class="flex w-full flex-col gap-2">
+      <a href={whatsappLink(c.wa.general)} data-cta="wechat-dialog-whatsapp" class="inline-flex min-h-11 items-center justify-center rounded-full border px-5 text-sm hover:bg-muted">{z.or}</a>
+      <button type="button" data-wechat-close class="inline-flex h-12 items-center justify-center rounded-full bg-foreground px-6 text-base font-medium text-background">{z.close}</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("wechat-dialog") as HTMLDialogElement | null
+  if (dialog) {
+    document.addEventListener("click", (e) => {
+      const el = e.target as HTMLElement
+      if (el.closest("[data-wechat-open]")) return dialog.showModal()
+      if (el.closest("[data-wechat-close]") || el === dialog) dialog.close() // a click on the backdrop lands on the dialog element itself
+    })
+  }
+</script>

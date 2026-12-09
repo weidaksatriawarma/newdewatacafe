@@ -71,6 +71,8 @@ document.addEventListener("click", (e) => {
   const el = e.target as HTMLElement
   const yt = el.closest<HTMLElement>("[data-yt]")
   if (yt) return window.ndcTrack("video_play", { video_title: yt.dataset.title })
+  const wc = el.closest<HTMLElement>("[data-wechat-open]") // Chinese pages: the WeChat button opens the QR dialog
+  if (wc) return window.ndcTrack("generate_lead", { method: "wechat_qr", cta: wc.dataset.cta ?? "wechat" })
   const a = el.closest<HTMLAnchorElement>("a[href]")
   if (!a) return
   const href = a.getAttribute("href") ?? ""

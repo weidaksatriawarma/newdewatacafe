@@ -54,9 +54,9 @@ const socials = [
         <ul class="mt-4 grid gap-3 text-sm text-muted-foreground">
           <li class="flex gap-3"><HugeiconsIcon icon={Location01Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span>{site.address}</span></li>
           <li class="flex gap-3"><HugeiconsIcon icon={Clock01Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span>{c.footer.hours}</span></li>
-          <li class="flex gap-3"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={site.phone.tel}>{c.phoneDisplay}</a></li>
-          <li class="flex gap-3"><HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={whatsappLink(c.wa.general)} target="_blank" rel="noopener" data-cta="footer-whatsapp">WhatsApp · {c.phoneDisplay}</a></li>
-          <li class="flex gap-3"><HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span class="inline-flex min-h-11 items-center">WeChat · {wechat.name}</span></li>
+          <li class="flex items-center gap-3"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={site.phone.tel}>{c.phoneDisplay}</a></li>
+          <li class="flex items-center gap-3"><HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={whatsappLink(c.wa.general)} target="_blank" rel="noopener" data-cta="footer-whatsapp">WhatsApp · {c.phoneDisplay}</a></li>
+          <li class="flex items-center gap-3"><HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.6} className="shrink-0" /><span class="inline-flex min-h-11 items-center">WeChat · {wechat.name}</span></li>
         </ul>
         <a class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={site.directionsUrl} target="_blank" rel="noopener">{c.footer.directions}</a>
       </address>

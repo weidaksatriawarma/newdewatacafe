@@ -1,8 +1,16 @@
 ---
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
-interface Props { href: string; label: string; variant?: "dark" | "light" | "ghost" | "photo"; cta?: string; class?: string; external?: boolean; full?: boolean; large?: boolean }
-const { href, label, variant = "dark", cta, class: cls = "", external = false, full = false, large = false } = Astro.props
+import { whatsappLink } from "@/data/site"
+import { t } from "@/data/i18n"
+import { wechat } from "@/data/wechat"
+interface Props { href: string; label: string; variant?: "dark" | "light" | "ghost" | "photo"; cta?: string; class?: string; external?: boolean; full?: boolean; large?: boolean; keepWhatsapp?: boolean }
+const { href, label, variant = "dark", cta, class: cls = "", external = false, full = false, large = false, keepWhatsapp = false } = Astro.props
+// Chinese pages: the general WhatsApp chat button becomes a WeChat button that opens the QR dialog (WeChatDialog in the layout).
+// Buttons with their own message (set, group, romantic) and the ones that must stay WhatsApp (keepWhatsapp) are not changed.
+const wechatMode = !keepWhatsapp && Astro.url.pathname.startsWith("/zh/") && href === whatsappLink(t.zh.wa.general)
+const Tag = wechatMode ? "button" : "a"
+const text = wechatMode ? wechat.zh.button : label
 const styles = {
   dark: ["bg-foreground text-background hover:bg-foreground/90", "bg-background/15"],
   light: ["bg-background text-foreground hover:bg-background/90", "bg-foreground/10"],
@@ -14,10 +22,10 @@ const styles = {
 const width = full ? "w-full justify-between max-sm:h-auto max-sm:min-h-14 max-sm:gap-3 max-sm:whitespace-normal max-sm:py-2 max-sm:pl-6 sm:w-auto sm:justify-start" : ""
 ---
 
-<a href={href} data-cta={cta} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}
+<Tag {...(wechatMode ? { type: "button", "data-wechat-open": "" } : { href, target: external ? "_blank" : undefined, rel: external ? "noopener" : undefined })} data-cta={cta}
   class={`group inline-flex ${large ? "h-16 text-xl" : "h-14 text-base"} items-center gap-4 rounded-full pl-7 pr-2 font-medium whitespace-nowrap outline-none transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] ${styles[0]} ${width} ${cls}`}>
-  {label}
+  {text}
   <span class={`grid ${large ? "size-12" : "size-10"} place-items-center rounded-full transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-1 group-hover:scale-105 ${styles[1]}`}>
     <HugeiconsIcon icon={ArrowUpRight01Icon} size={large ? 24 : 20} strokeWidth={1.8} />
   </span>
-</a>
+</Tag>

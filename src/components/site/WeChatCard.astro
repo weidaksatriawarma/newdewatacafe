@@ -11,15 +11,15 @@ const c = t[locale]
 const px = size === "lg" ? 224 : 144
 ---
 
-<figure class:list={["flex items-center", size === "lg" ? "flex-col gap-6 sm:flex-row sm:gap-10" : "gap-4"]}>
+<figure class:list={["flex", size === "lg" ? "flex-col items-center gap-6 sm:flex-row sm:gap-10" : "flex-col items-start gap-3"]}>
   <div class="shrink-0 rounded-2xl border bg-white p-2">
     <Image src={wechat.qr} alt={`WeChat QR: ${wechat.name}`} width={px} height={px} widths={[px, px * 2]} sizes={`${px}px`} format="png" class:list={["block", size === "lg" ? "size-56" : "size-36"]} />
   </div>
-  <figcaption class:list={[size === "lg" ? "text-center sm:text-left" : "text-sm text-muted-foreground"]}>
+  <figcaption class:list={[size === "lg" ? "text-center sm:text-left" : "max-w-56 text-sm text-muted-foreground"]}>
     {size === "lg" && <p class="text-3xl font-semibold tracking-tighter md:text-4xl">WeChat</p>}
     <p class:list={[size === "lg" ? "mt-3 text-lg text-muted-foreground" : ""]}>{wechat.caption[locale]}</p>
-    <p class:list={["mt-1", size === "lg" ? "text-base" : "text-xs"]}>{wechat.name}</p>
-    <p class:list={[size === "lg" ? "mt-5 max-w-md text-base" : "mt-2 text-xs"]}>{wechat.recommend[locale]}</p>
-    {size === "lg" && <div class="mt-6"><CtaButton full href={whatsappLink(c.wa.general)} label={c.ct.waCta} variant="dark" cta="wechat-card-whatsapp" /></div>}
+    {size === "lg" && <p class="mt-1 text-base">{wechat.name}</p>}
+    <p class:list={[size === "lg" ? "mt-5 max-w-md text-base" : "mt-2 text-xs leading-relaxed"]}>{wechat.recommend[locale]}</p>
+    {size === "lg" && <div class="mt-6"><CtaButton full href={whatsappLink(c.wa.general)} label={c.ct.waCta} variant="dark" cta="wechat-card-whatsapp" keepWhatsapp /></div>}
   </figcaption>
 </figure>

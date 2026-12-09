@@ -21,7 +21,7 @@ Every event carries `page_slug`, `page_locale` and `entry_source`.
 
 | Event | When | Extra parameters | GA4 key event? |
 |---|---|---|---|
-| `generate_lead` | Any tap on a WhatsApp link, or booking form submit | `method` = `whatsapp_chat` or `whatsapp_form`; `cta` = button location (`sticky-whatsapp`, `hero`, `group`, `booking-form`...); form only: `booking_type`, `guests`, `has_package` | **Yes (the only lead event, so no double counting)** |
+| `generate_lead` | Any tap on a WhatsApp link, or booking form submit | `method` = `whatsapp_chat`, `whatsapp_form` or `wechat_qr` (Chinese pages: tap on the WeChat button that opens the QR dialog; `cta` = `sticky-wechat`, `hero`, ...); `cta` = button location (`sticky-whatsapp`, `hero`, `group`, `booking-form`...); form only: `booking_type`, `guests`, `has_package` | **Yes (the only lead event, so no double counting)** |
 | `call_click` | Tap on a `tel:` link | `cta` | Yes (secondary) |
 | `directions_click` | Tap on Google Maps links | `cta` | No |
 | `traffic_entry` | First page of a visit, or a new external source | `ai_assistant`, `referrer_host` | No |

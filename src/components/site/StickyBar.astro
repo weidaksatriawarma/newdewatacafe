@@ -1,18 +1,23 @@
 ---
 import { cn } from "@/lib/utils"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Chat01Icon, Call02Icon, Location01Icon } from "@hugeicons/core-free-icons"
+import { Chat01Icon, Call02Icon, Location01Icon, WechatIcon } from "@hugeicons/core-free-icons"
 import { buttonVariants } from "@/components/ui/button"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
+import { wechat } from "@/data/wechat"
 const { locale, hideOnHero = false } = Astro.props as { locale: Locale; hideOnHero?: boolean }
 const c = t[locale]
 ---
 
 <div id="sticky-bar" data-hero-only={hideOnHero ? "" : undefined} class="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t bg-background/85 p-3 backdrop-blur-xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:hidden">
-  <a href={whatsappLink(c.wa.general)} data-cta="sticky-whatsapp" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
-    <HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.8} />{c.bar.wa}
-  </a>
+  {locale === "zh"
+    ? <button type="button" data-wechat-open data-cta="sticky-wechat" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
+        <HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.8} />{wechat.zh.short}
+      </button>
+    : <a href={whatsappLink(c.wa.general)} data-cta="sticky-whatsapp" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
+        <HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.8} />{c.bar.wa}
+      </a>}
   <a href={site.phone.tel} data-cta="sticky-call" aria-label={c.bar.call} class={buttonVariants({ variant: "outline", size: "icon-lg" }) + " size-12"}>
     <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={1.8} />
   </a>
