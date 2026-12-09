@@ -75,13 +75,10 @@ import pkg_web4 from "@/assets/packages/package-web-4.jpg"
 import pkg_web10 from "@/assets/packages/package-web-10.jpg"
 
 /** One photo per set, cut from the owner's package posters (2026-12-06). Keys are the set ids in menu.ts. */
-// `fit` zooms a photo inside its card. Favorit A to C have a straight cut on the right side in the file itself (plate and water bottle);
-// zooming from the left edge pushes that cut out of the frame. Remove it when the owner sends the original photos.
-const zoomLeft = "transform: scale(1.25); transform-origin: 0% 50%"
-export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; en: string }; fit?: string }> = {
-  "favorit-a": { fit: zoomLeft, src: pkg_favoritA, alt: { id: "Isi hidangan Set Favorit A", en: "Dishes in Set Favorit A" } },
-  "favorit-b": { fit: zoomLeft, src: pkg_favoritB, alt: { id: "Isi hidangan Set Favorit B", en: "Dishes in Set Favorit B" } },
-  "favorit-c": { fit: zoomLeft, src: pkg_favoritC, alt: { id: "Isi hidangan Set Favorit C", en: "Dishes in Set Favorit C" } },
+export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; en: string } }> = {
+  "favorit-a": { src: pkg_favoritA, alt: { id: "Isi hidangan Set Favorit A", en: "Dishes in Set Favorit A" } },
+  "favorit-b": { src: pkg_favoritB, alt: { id: "Isi hidangan Set Favorit B", en: "Dishes in Set Favorit B" } },
+  "favorit-c": { src: pkg_favoritC, alt: { id: "Isi hidangan Set Favorit C", en: "Dishes in Set Favorit C" } },
   "set-200": { src: pkg_set200, alt: { id: "Isi hidangan Set Menu 200K", en: "Dishes in Set Menu 200K" } },
   "set-250": { src: pkg_set250, alt: { id: "Isi hidangan Set Menu 250K", en: "Dishes in Set Menu 250K" } },
   "set-350": { src: pkg_set350, alt: { id: "Isi hidangan Set Menu 350K", en: "Dishes in Set Menu 350K" } },
@@ -109,7 +106,7 @@ export const heroSlides = [
 ]
 
 /** Menu page hero (owner's photos, 2026-12-08), printed text cropped off. `position` keeps the subject in view on wide screens. */
-export const menuSlides = [
+const menuPhotos = [
   { src: menuCrabSpread, position: "50% 55%", alt: { id: "Kepiting saus, kerang, dan ikan bakar di atas piring", en: "Crab in sauce, clams and grilled fish on plates" } },
   { src: menuGrill, position: "50% 85%", alt: { id: "Ikan diolesi bumbu di atas panggangan", en: "Fish being brushed with spice paste on the grill" } },
   { src: menuReading, position: "50% 35%", alt: { id: "Tamu membaca buku menu New Dewata Cafe", en: "A guest reading the New Dewata Cafe menu" } },
@@ -123,6 +120,9 @@ export const menuSlides = [
   { src: menuNeonWings, position: "50% 35%", alt: { id: "Rombongan berfoto di depan sayap neon New Dewata Cafe", en: "A group posing in front of the New Dewata Cafe neon wings" } },
   { src: menuEntrance, position: "50% 75%", alt: { id: "Papan nama New Dewata Cafe dengan patung lobster di pintu masuk", en: "The New Dewata Cafe entrance sign with a lobster sculpture" } },
 ]
+
+/** Hero slideshow of the Packages page: every menu photo except the grill photo (index 1). Removed from the hero on 2026-12-09 at Weida's request, the brush and grill look dirty; it is still in the gallery (`images.menuGrill`). */
+export const menuSlides = menuPhotos.filter((_, i) => i !== 1)
 
 export const images = {
   hero: { src: hero, alt: { id: "Sunset dinner di Pantai Kedonganan, Jimbaran: meja makan di tepi laut", en: "Sunset dinner on Kedonganan beach, Jimbaran: tables by the sea" } },
@@ -173,18 +173,18 @@ export const images = {
   groupSix: { src: groupSix, alt: { id: "Enam tamu di meja pantai dengan restoran di belakang", en: "Six guests at a beach table with the restaurant behind" } },
   groupCoconut: { src: groupCoconut, alt: { id: "Tamu makan malam dengan kelapa muda dekat hiasan hati neon", en: "A guest at dinner with young coconuts by the neon heart" } },
   // The Menu hero photos, also shown in the gallery.
-  menuCrabSpread: menuSlides[0],
-  menuGrill: menuSlides[1],
-  menuReading: menuSlides[2],
-  menuStaff: menuSlides[3],
-  menuCoupleNight: menuSlides[4],
-  menuMusic: menuSlides[5],
-  menuLongTable: menuSlides[6],
-  menuSunset: menuSlides[7],
-  menuCoconuts: menuSlides[8],
-  menuEvent: menuSlides[9],
-  menuNeonWings: menuSlides[10],
-  menuEntrance: menuSlides[11],
+  menuCrabSpread: menuPhotos[0],
+  menuGrill: menuPhotos[1],
+  menuReading: menuPhotos[2],
+  menuStaff: menuPhotos[3],
+  menuCoupleNight: menuPhotos[4],
+  menuMusic: menuPhotos[5],
+  menuLongTable: menuPhotos[6],
+  menuSunset: menuPhotos[7],
+  menuCoconuts: menuPhotos[8],
+  menuEvent: menuPhotos[9],
+  menuNeonWings: menuPhotos[10],
+  menuEntrance: menuPhotos[11],
 } as const
 
 /** Hero slides of the Menu page (swapped with the Packages page on 2026-12-09 at Weida's request). */

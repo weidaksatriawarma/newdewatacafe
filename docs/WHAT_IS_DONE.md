@@ -20,7 +20,7 @@ Legend: DONE in the code and built. TODO we can do now. OWNER needs the owner or
 - **New 2026-12-09:** the six group types on `/group` (tour, study tour, company, big family, community, birthday) are now tappable. Each opens WhatsApp with a message naming the group type, in all 8 languages (the message to the restaurant is Indonesian or English).
 - **New 2026-12-09:** cross-links between Packages, Group, Menu, FAQ, Map and Agent pages (shared `RelatedLinks` component).
 - Image alt texts reviewed: already specific, left as they are.
-- **New 2026-12-09:** hero photos of Menu and Packages swapped (Packages now shows the 12 menu-hero photos, Menu shows the 9 food photos). Crop position of the swapped slides not yet checked in a browser.
+- **New 2026-12-09:** hero photos of Menu and Packages swapped (Packages now shows 11 of the 12 menu-hero photos (the grill-brush photo was removed from the hero because it looks dirty; it is still in the gallery), Menu shows the 9 food photos). Crop position of the swapped slides not yet checked in a browser.
 
 ### TODO (can do now, no blocker)
 1. **Getting-here block on `/map`**: drive times from the airport, Kuta, Seminyak, Ubud and Nusa Dua, with a Bali traffic range and a Grab or Gojek note. Waiting for the Chrome extension to connect so the times come from Google Maps, not from guesses.
@@ -31,7 +31,7 @@ Legend: DONE in the code and built. TODO we can do now. OWNER needs the owner or
 
 ### BLOCKED (needs owner facts)
 - Group facts: capacity, bus parking, deposit, cancellation, commission and guide perks (agent page stays general until then).
-- **Original photos for 5 package cards** whose cutouts are cut off at the image edge in the file itself: Set Couple, Set Menu 200K, Set Menu 250K, Set Web 4, Set Web 10. Favorit A, B, C are also small (512x384) and their right-hand vegetable plate and water bottle are clipped by a straight cut in the file (confirmed on screen 2026-12-09), so those three need originals too. **Workaround 2026-12-09:** Favorit A, B, C are zoomed 125% from the left edge in their cards (Packages and Home), which pushes the cut out of the frame; the spoon and onions are cropped a little. Remove `fit` in `src/data/gallery.ts` when originals arrive. I also over-stated the others earlier: on a closer look Couple, 200K, 250K and Web 10 are not visibly cut; only Web 4 has a plate touching the left edge. Decision 2026-12-09: leave as they are until the originals arrive; CSS zoom would cut the spoon and herbs.
+- **Original photos for 5 package cards** whose cutouts are cut off at the image edge in the file itself: Set Couple, Set Menu 200K, Set Menu 250K, Set Web 4, Set Web 10. Favorit A, B, C are also small (512x384) and their right-hand vegetable plate and water bottle are clipped by a straight cut in the file (confirmed on screen 2026-12-09), so those three need originals too. **Decision 2026-12-09:** all package photos are shown as the originals (no zoom). We tried zooming Favorit A to C (1.25x to 1.55x), a taller card and a 3-column grid; zooming made the small 512 px photos blurry, so it was reverted. The blank background around the food and the straight cuts stay until tighter, larger originals arrive.
 - Photos with faces need guest consent; larger originals and a vector logo.
 - Balinese dance schedule and fire dance confirmation.
 

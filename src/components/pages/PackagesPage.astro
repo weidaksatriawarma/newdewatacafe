@@ -68,7 +68,7 @@ const groups = setGroups.map((g) => ({ ...g, sets: setsInGroup(g.id) })).filter(
         <article class={`${core} flex h-full flex-col overflow-hidden`}>
           <div class="relative">
             <button type="button" data-save={s.id} aria-pressed="false" aria-label={c.pk.tools.save + ": " + s.name} class="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-background text-foreground shadow-md transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-90 aria-pressed:bg-foreground aria-pressed:text-background [&[aria-pressed=true]_svg]:fill-current"><HugeiconsIcon icon={FavouriteIcon} size={20} strokeWidth={1.7} /></button>
-            <div class="overflow-hidden"><Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[360, 640, 920]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" style={setImages[s.id].fit} /></div>
+            <Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[360, 640, 920]} sizes="(min-width: 1280px) 610px, (min-width: 768px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
           </div>
           <div class="flex grow flex-col p-6 sm:p-7">
             <h2 class="text-2xl font-semibold tracking-tight">{s.name}</h2>
