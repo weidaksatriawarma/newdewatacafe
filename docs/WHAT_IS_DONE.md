@@ -32,7 +32,7 @@ Legend: DONE in the code and built. TODO we can do now. OWNER needs the owner or
 
 ### BLOCKED (needs owner facts)
 - Group facts: capacity, bus parking, deposit, cancellation, commission and guide perks (agent page stays general until then).
-- **Original photos for 5 package cards** whose cutouts are cut off at the image edge in the file itself: Set Couple, Set Menu 200K, Set Menu 250K, Set Web 4, Set Web 10. Favorit A, B, C are also small (512x384) and their right-hand vegetable plate and water bottle are clipped by a straight cut in the file (confirmed on screen 2026-12-09), so those three need originals too. **Decision 2026-12-09:** all package photos are shown as the originals (no zoom). We tried zooming Favorit A to C (1.25x to 1.55x), a taller card and a 3-column grid; zooming made the small 512 px photos blurry, so it was reverted. The blank background around the food and the straight cuts stay until tighter, larger originals arrive.
+- **Original photo for Set Web 4** (a plate touches the left edge in the file). Favorit A, B and C now have the owner's full-scene photos on a red cloth (2026-12-09), so they are no longer blocked. The other seven sets use the old cut-outs with the cream background replaced by red (2026-12-09), so all cards match; Menu 350K is the roughest. Real red-cloth photos of those seven sets would look better.
 - Photos with faces need guest consent; larger originals and a vector logo.
 - Balinese dance schedule and fire dance confirmation.
 
