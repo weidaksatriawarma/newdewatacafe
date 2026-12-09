@@ -18,6 +18,7 @@ Legend: DONE in the code and built. TODO we can do now. OWNER needs the owner or
 - Phone speed: PageSpeed mobile 96 to 99, accessibility 100.
 - WhatsApp tracking with source detection (including AI assistants).
 - **New 2026-12-09:** the six group types on `/group` (tour, study tour, company, big family, community, birthday) are now tappable. Each opens WhatsApp with a message naming the group type, in all 8 languages (the message to the restaurant is Indonesian or English).
+- **New 2026-12-09:** WeChat QR in the footer (all languages) and a large card on the Chinese contact page. Scan it with a phone to confirm it works.
 - **New 2026-12-09:** cross-links between Packages, Group, Menu, FAQ, Map and Agent pages (shared `RelatedLinks` component).
 - Image alt texts reviewed: already specific, left as they are.
 - **New 2026-12-09:** hero photos of Menu and Packages swapped (Packages now shows 11 of the 12 menu-hero photos (the grill-brush photo was removed from the hero because it looks dirty; it is still in the gallery), Menu shows the 9 food photos). Crop position of the swapped slides not yet checked in a browser.

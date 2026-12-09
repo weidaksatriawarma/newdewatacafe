@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
+import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon, WhatsappIcon, WechatIcon } from "@hugeicons/core-free-icons"
 import logo from "@/assets/brand/logo-full.png"
 import logoDark from "@/assets/brand/logo-full-dark.png"
 import qris from "@/assets/brand/payments/qris.svg"
@@ -12,8 +12,10 @@ import mandiri from "@/assets/brand/payments/mandiri.svg"
 import bri from "@/assets/brand/payments/bri.svg"
 import CtaButton from "@/components/site/CtaButton.astro"
 import Flag from "@/components/site/Flag.astro"
+import WeChatCard from "@/components/site/WeChatCard.astro"
 import { t, pagePath, locales, type Locale, type Slug } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
+import { wechat } from "@/data/wechat"
 import { links } from "@/data/links"
 const { locale, slug = "" } = Astro.props as { locale: Locale; slug?: Slug }
 const c = t[locale]
@@ -53,6 +55,8 @@ const socials = [
           <li class="flex gap-3"><HugeiconsIcon icon={Location01Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span>{site.address}</span></li>
           <li class="flex gap-3"><HugeiconsIcon icon={Clock01Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span>{c.footer.hours}</span></li>
           <li class="flex gap-3"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={site.phone.tel}>{c.phoneDisplay}</a></li>
+          <li class="flex gap-3"><HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={whatsappLink(c.wa.general)} target="_blank" rel="noopener" data-cta="footer-whatsapp">WhatsApp · {c.phoneDisplay}</a></li>
+          <li class="flex gap-3"><HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.6} className="mt-0.5 shrink-0" /><span class="inline-flex min-h-11 items-center">WeChat · {wechat.name}</span></li>
         </ul>
         <a class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={site.directionsUrl} target="_blank" rel="noopener">{c.footer.directions}</a>
       </address>
@@ -64,6 +68,7 @@ const socials = [
             <li><a class="inline-flex min-h-11 items-center gap-3 transition-colors hover:text-foreground" href={href} target="_blank" rel="noopener"><HugeiconsIcon icon={icon} size={18} strokeWidth={1.6} />{label}</a></li>
           ))}
         </ul>
+        <div class="mt-4"><WeChatCard locale={locale} /></div>
       </div>
 
       <div>

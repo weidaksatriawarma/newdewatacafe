@@ -3,6 +3,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Call02Icon, Chat01Icon, Clock01Icon, Location01Icon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
+import WeChatCard from "@/components/site/WeChatCard.astro"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 const { locale } = Astro.props as { locale: Locale }
@@ -30,6 +31,12 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
       </div>
     </div>
   </div>
+
+  {locale === "zh" && (
+    <div class:list={["reveal mt-4", bezel]}>
+      <div class={`${core} flex justify-center p-7 md:p-10`}><WeChatCard locale={locale} size="lg" /></div>
+    </div>
+  )}
 
   <dl class="mt-4 grid gap-4 md:grid-cols-2">
     <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Clock01Icon} size={18} strokeWidth={1.6} />{c.ct.hours}</dt><dd class="mt-3 text-lg">{c.footer.hours}</dd></div></div>
