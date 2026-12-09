@@ -28,6 +28,13 @@ export type Slug = "" | "packages" | "group" | "reserve" | "about" | "map" | "ga
 export const pagePath = (l: Locale, slug: Slug = "") => (l === "id" ? "/" : `/${l}/`) + (slug ? slug + "/" : "")
 export const homePath = (l: Locale) => pagePath(l)
 
+// Group types, in the same order as `gr.who` in every language. The WhatsApp message names the type in Indonesian or English,
+// so the team can read it whatever language the page is in.
+const groupTypes = {
+  id: ["tour dan wisata", "study tour", "kantor atau gathering", "keluarga besar", "komunitas", "ulang tahun"],
+  en: ["a tour group", "a study tour", "a company gathering", "a big family", "a community group", "a birthday"],
+}
+
 const base = {
   id: {
     htmlLang: "id",
@@ -48,6 +55,7 @@ const base = {
       agent: "Halo New Dewata Cafe, saya ingin bekerja sama sebagai agen atau pemandu rombongan.\n\n(Dikirim dari website New Dewata Cafe)",
       set: (name: string) => `Halo New Dewata Cafe, saya tertarik dengan ${name}.\n\n(Dikirim dari website New Dewata Cafe)`,
       event: (name: string) => `Halo New Dewata Cafe, saya ingin tanya acara ${name}.\n\n(Dikirim dari website New Dewata Cafe)`,
+      groupType: (i: number) => `Halo New Dewata Cafe, saya ingin tanya dinner untuk rombongan: ${groupTypes.id[i]}.\n\n(Dikirim dari website New Dewata Cafe)`,
       sets: (names: string[]) => `Halo New Dewata Cafe, saya tertarik dengan paket ini:\n${names.map((n) => `- ${n}`).join("\n")}\n\n(Dikirim dari website New Dewata Cafe, halaman Paket)`,
       live: "Halo New Dewata Cafe, berapa harga seafood hidup hari ini?\n\n(Dikirim dari website New Dewata Cafe)",
     },
@@ -178,6 +186,7 @@ const base = {
       agent: "Hello New Dewata Cafe, I am an agent or guide and would like to work with you for a group.\n\n(Sent from the New Dewata Cafe website)",
       set: (name: string) => `Hello New Dewata Cafe, I am interested in ${name}.\n\n(Sent from the New Dewata Cafe website)`,
       event: (name: string) => `Hello New Dewata Cafe, I would like to ask about a ${name} event.\n\n(Sent from the New Dewata Cafe website)`,
+      groupType: (i: number) => `Hello New Dewata Cafe, I would like to ask about a group dinner for ${groupTypes.en[i]}.\n\n(Sent from the New Dewata Cafe website)`,
       sets: (names: string[]) => `Hello New Dewata Cafe, I am interested in these packages:\n${names.map((n) => `- ${n}`).join("\n")}\n\n(Sent from the New Dewata Cafe website, Packages page)`,
       live: "Hello New Dewata Cafe, what is today's price for live seafood?\n\n(Sent from the New Dewata Cafe website)",
     },
@@ -316,6 +325,7 @@ const forGuest = (l: Locale, ui: LocaleUI): UI => {
       live: w.live + note,
       set: (name: string) => w.set(name) + note,
       event: (name: string) => w.event(name) + note,
+      groupType: (i: number) => w.groupType(i) + note,
       sets: (names: string[]) => w.sets(names) + note,
     },
     msg: { ...base.en.msg, source: base.en.msg.source, sourceValue: `${base.en.msg.sourceValue}. Guest language: ${localeInfo(l).english}` },

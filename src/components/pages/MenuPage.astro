@@ -2,7 +2,7 @@
 import { tr } from "@/data/tr"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Search01Icon, Cancel01Icon, Package01Icon, FishFoodIcon, RiceBowl01Icon, FrenchFries01Icon, Dish01Icon, Restaurant02Icon, ChickenThighsIcon, Leaf01Icon, DrinkIcon, Apple01Icon, Coffee01Icon, MilkBottleIcon, BubbleTea01Icon, SparklesIcon, BeerIcon, Fire02Icon, IceCream01Icon, FireworksIcon } from "@hugeicons/core-free-icons"
-import { menuSlides } from "@/data/gallery"
+import { menuHeroSlides } from "@/data/gallery"
 import FaqList from "@/components/site/FaqList.astro"
 import { priceFaq } from "@/lib/seo"
 import FilterSelect from "@/components/site/FilterSelect"
@@ -28,7 +28,7 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
 
 <!-- Hero: photo-led, always dark like the closing band on Home. Numbers come from the data, never typed. -->
 <section data-hero class="relative isolate cursor-pointer overflow-hidden bg-black text-white">
-  <HeroSlides slides={menuSlides} locale={locale} gradient="from-black via-black/50 to-black/20" />
+  <HeroSlides slides={menuHeroSlides} locale={locale} gradient="from-black via-black/50 to-black/20" />
   <div class="mx-auto flex min-h-[26rem] max-w-5xl flex-col justify-end px-5 pb-20 pt-24 md:min-h-[34rem] md:pt-32">
     <h1 class="max-w-3xl text-balance text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[.92] tracking-tighter">{c.mn.title}</h1>
     <p class="mt-5 max-w-xl text-lg text-white/75 md:text-2xl">{c.mn.sub}</p>

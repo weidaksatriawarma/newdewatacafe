@@ -1,6 +1,7 @@
 ---
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
+import RelatedLinks from "@/components/site/RelatedLinks.astro"
 import FaqList from "@/components/site/FaqList.astro"
 import { t, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
@@ -25,4 +26,8 @@ const c = t[locale]
     </aside>
     <div class="max-w-3xl"><FaqList items={faqList(locale)} /></div>
   </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-5 pb-24 md:pb-36">
+  <RelatedLinks locale={locale} slugs={["packages", "group", "map"]} />
 </section>

@@ -6,6 +6,14 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-09 (group-type cards, cross-links, status doc)
+
+`/group` "Great for" cards (tour, study tour, company, big family, community, birthday) are now WhatsApp links with a message naming the group type (`wa.groupType(i)` in `i18n.ts`, all 8 languages; message in Indonesian or English). New `RelatedLinks` component: cross-links on Packages, Group, FAQ and Agent. Found that BreadcrumbList and Menu/Offer schema already existed, so `SEO_STATUS.md` was out of date and is corrected. New plain-language status file `WHAT_IS_DONE.md`. Typecheck, lint and build pass (130 pages); not yet checked in a browser or deployed. *Why:* Java group visitors search by trip type; this adds those words and a direct lead path without building 8-language pages yet. Open: getting-here block on `/map` waits for the Chrome extension (Google Maps traffic times); new `data-cta="group-type"` event not yet added to `ANALYTICS.md`.
+
+## 2026-12-09 (hero swap, package photos)
+
+Hero slideshows of Menu and Packages swapped at Weida's request (`menuHeroSlides` added in `gallery.ts`; Packages now uses `menuSlides`). Checked all 10 package photos: Couple, Set Menu 200K and 250K, Web 4 and Web 10 are cut off at the edge in the file itself; Favorit A to C fill the card height, so zoom would clip them. Decision: leave as is, wait for the owner's original photos. Weida then showed Favorit A and B on screen: the right-hand plate and bottle are clipped in the file as well. Then at Weida's request Favorit A, B, C are zoomed 125% from the left (`fit` in `setImages`, used on Packages and Home) so the cut is out of frame. A closer grid check showed Couple, 200K, 250K and Web 10 are not visibly cut (my earlier list was too broad); only Web 4 touches the left edge. *Needs from client:* originals for Favorit A, B, C and Web 4.
+
 ## 2026-12-08 (Menu hero photos)
 
 Menu page slideshow now uses 12 slides from the owner's 11 new photos (`src/assets/menu-hero/`): printed English text cropped off, the two-photo collage split, one focal point per slide, alt text in 8 languages. Also more space between the hero button and the slide dots (Menu, Packages, Home). The 12 new photos are also in the Gallery (first in the grid); every Home hero photo was already there. Committed and deployed on Weida's instruction, grilling photo and consent follow-ups still open. *Why:* Weida supplied the photos. Follow-ups: consent for recognisable guests and staff; ask for original-size files (these are 1024 px WhatsApp copies); stained tray visible in the grilling photo.

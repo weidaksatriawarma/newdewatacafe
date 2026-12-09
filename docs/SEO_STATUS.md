@@ -3,6 +3,7 @@
 Legend: DONE built and checked in the repo. TODO not started. OWNER needs the owner or Weida. BLOCKED waiting on a fact or decision. Details and data: `docs/SEO_RESEARCH.md`.
 
 ## DONE
+- **2026-12-09:** group-type cards on `/group` link to WhatsApp with the type in the message; cross-links between Packages, Group, FAQ, Agent. `BreadcrumbList` and `Menu`/`MenuItem`/`Offer` schema were already built (layout and `src/lib/seo.ts`). Plain-language overview: `WHAT_IS_DONE.md`.
 - **2026-12-07:** Simplified Chinese, Russian and Korean pages with keyword titles; Keyword Planner data in `seo-research/keyword-planner-2026-12-07.md`; GEO facts, price FAQ and `llms.txt` update. Plan and open items: `MULTILINGUAL_SEO_GEO.md`.
 - Keyword research (Autocomplete ID and EN, Keyword Planner, Trends, SERP, Maps competitors), saved in `docs/seo-research/` and `docs/SEO_RESEARCH.md`.
 - Per-page title and description, ID and EN, keyword-matched (`src/data/i18n.ts` `seo`).
@@ -18,8 +19,9 @@ Legend: DONE built and checked in the repo. TODO not started. OWNER needs the ow
 ## TODO (build, no blocker)
 1. ~~Link `/romantic` and `/events` from more places~~ done: quiet pill links on Home (below the group block), Packages and Group, plus the footer.
 2. Watch whether `/events` should split into separate pages (gala, birthday) only when Search Console shows demand and there is real content.
-3. Image `alt` text per page keyword check; internal links between Home, Packages, Group, FAQ, Agent.
-4. `BreadcrumbList` schema; `Organization`/`WebSite` fields if useful.
+3. ~~Image `alt` check and internal links~~ done 2026-12-09 (alts were already specific).
+3b. Getting-here block on `/map` (Google Maps drive times with traffic); "how pricing works" block on `/menu`; sunset times content.
+4. ~~`BreadcrumbList` schema~~ done; `Organization` fields only if useful.
 5. Performance and accessibility pass (Lighthouse, PageSpeed Insights) on the preview URL.
 6. Rich Results Test and Schema Markup Validator on the preview URL.
 7. Re-run keyword refresh (README checklist) before launch.

@@ -1,0 +1,21 @@
+---
+// Quiet cross-links between the money pages (packages, group, menu, faq, map, agent), placed at the end of a page.
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
+interface Props { locale: Locale; slugs: ("packages" | "group" | "menu" | "faq" | "map" | "agent")[]; class?: string }
+const { locale, slugs, class: cls = "" } = Astro.props
+const c = t[locale]
+const label: Record<string, string> = { packages: c.nav.packages, group: c.nav.group, menu: c.nav.menu, faq: c.nav.faqLabel, map: c.nav.mapFull, agent: c.gx.agentCta }
+---
+
+<ul class={`grid gap-3 sm:flex sm:flex-wrap ${cls}`}>
+  {slugs.map((slug) => (
+    <li>
+      <a href={pagePath(locale, slug as Slug)} class="group flex h-12 w-full items-center gap-3 rounded-full border px-5 text-base sm:inline-flex sm:w-auto transition-[background-color,color,border-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-foreground hover:bg-foreground hover:text-background">
+        {label[slug]}
+        <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.8} className="ml-auto transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </a>
+    </li>
+  ))}
+</ul>

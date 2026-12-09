@@ -104,7 +104,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     {packGroups.map((g) => (
       <li class="reveal flex flex-col overflow-hidden rounded-4xl border border-background/15 bg-background/5">
         <div class="relative aspect-[4/3] overflow-hidden">
-          <Picture src={g.img.src} alt={tr(g.img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
+          <Picture src={g.img.src} alt={tr(g.img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" style={g.img.fit} />
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
           <h3 class="absolute inset-x-6 bottom-5 text-3xl font-semibold tracking-tight text-white">{tr(g.title, locale)}</h3>
         </div>

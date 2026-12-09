@@ -75,10 +75,13 @@ import pkg_web4 from "@/assets/packages/package-web-4.jpg"
 import pkg_web10 from "@/assets/packages/package-web-10.jpg"
 
 /** One photo per set, cut from the owner's package posters (2026-12-06). Keys are the set ids in menu.ts. */
-export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; en: string } }> = {
-  "favorit-a": { src: pkg_favoritA, alt: { id: "Isi hidangan Set Favorit A", en: "Dishes in Set Favorit A" } },
-  "favorit-b": { src: pkg_favoritB, alt: { id: "Isi hidangan Set Favorit B", en: "Dishes in Set Favorit B" } },
-  "favorit-c": { src: pkg_favoritC, alt: { id: "Isi hidangan Set Favorit C", en: "Dishes in Set Favorit C" } },
+// `fit` zooms a photo inside its card. Favorit A to C have a straight cut on the right side in the file itself (plate and water bottle);
+// zooming from the left edge pushes that cut out of the frame. Remove it when the owner sends the original photos.
+const zoomLeft = "transform: scale(1.25); transform-origin: 0% 50%"
+export const setImages: Record<string, { src: ImageMetadata; alt: { id: string; en: string }; fit?: string }> = {
+  "favorit-a": { fit: zoomLeft, src: pkg_favoritA, alt: { id: "Isi hidangan Set Favorit A", en: "Dishes in Set Favorit A" } },
+  "favorit-b": { fit: zoomLeft, src: pkg_favoritB, alt: { id: "Isi hidangan Set Favorit B", en: "Dishes in Set Favorit B" } },
+  "favorit-c": { fit: zoomLeft, src: pkg_favoritC, alt: { id: "Isi hidangan Set Favorit C", en: "Dishes in Set Favorit C" } },
   "set-200": { src: pkg_set200, alt: { id: "Isi hidangan Set Menu 200K", en: "Dishes in Set Menu 200K" } },
   "set-250": { src: pkg_set250, alt: { id: "Isi hidangan Set Menu 250K", en: "Dishes in Set Menu 250K" } },
   "set-350": { src: pkg_set350, alt: { id: "Isi hidangan Set Menu 350K", en: "Dishes in Set Menu 350K" } },
@@ -183,6 +186,9 @@ export const images = {
   menuNeonWings: menuSlides[10],
   menuEntrance: menuSlides[11],
 } as const
+
+/** Hero slides of the Menu page (swapped with the Packages page on 2026-12-09 at Weida's request). */
+export const menuHeroSlides = [images.heroTable23, images.heroSpread, images.heroFish, images.heroLobster, images.heroCrab, images.heroClams, images.heroBlackPepper, images.heroPlates, images.heroTray]
 
 /** Videos shown in the gallery. Files live in public/video (compressed, sound removed, from the owner's clips, 2026-12-06 and 2026-12-07). */
 export const videos = [
