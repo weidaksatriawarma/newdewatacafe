@@ -19,6 +19,8 @@ Confirmed by Weida on 2026-12-05 from the Google Maps listing: use this WhatsApp
 | **Call link** | `tel:+6281999117551` |
 | **Schema `telephone`** | `+6281999117551` |
 | **Hours** | Daily 10:00 to 23:00 |
+| **Email** | newdewatacafebali@gmail.com (given by Weida 2026-12-12; WhatsApp stays the main channel) |
+| **GoFood** | https://gofood.link/a/S58nACm (listed as "New Dewata Bali", given by Weida 2026-12-12) |
 | **Instagram** | https://www.instagram.com/newdewatacafe_/ (handle `@newdewatacafe_`, note the trailing underscore) |
 | **YouTube** | https://www.youtube.com/@dewatacafe67 |
 | **TikTok** | https://www.tiktok.com/@newdewatacafe (handle `@newdewatacafe`, no underscore, unlike Instagram `@newdewatacafe_`) |

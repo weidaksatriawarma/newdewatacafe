@@ -1,0 +1,16 @@
+---
+// Order delivery on GoFood. Always a white pill so the official logo stays readable on photos, dark and light themes.
+import { site } from "@/data/site"
+import type { Locale } from "@/data/i18n"
+import logo from "@/assets/brand/gofood.svg"
+interface Props { locale: Locale; cta: string; class?: string; large?: boolean }
+const { locale, cta, class: cls = "", large = false } = Astro.props
+const label = { id: "Pesan antar", en: "Order delivery", zh: "外卖点餐", ru: "Доставка", ko: "배달 주문", fr: "Livraison", ja: "デリバリー注文", hi: "डिलीवरी ऑर्डर" }[locale]
+---
+
+<a href={site.gofood.url} target="_blank" rel="noopener" data-cta={cta} aria-label={`${label}: GoFood`}
+  class:list={["inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full border border-black/15 bg-white px-6 py-2 font-medium text-black outline-none transition-[transform,background-color] duration-300 hover:bg-neutral-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] sm:w-auto", large ? "sm:h-16 text-lg" : "text-base", cls]}>
+  <span>{label}</span>
+  <span class="h-6 w-px bg-black/20" aria-hidden="true"></span>
+  <img src={logo.src} alt="" width="117" height="24" class="h-6 w-auto shrink-0" />
+</a>

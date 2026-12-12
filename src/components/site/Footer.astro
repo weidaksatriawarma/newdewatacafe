@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon, WhatsappIcon, WechatIcon } from "@hugeicons/core-free-icons"
+import { InstagramIcon, YoutubeIcon, TiktokIcon, Facebook01Icon, Location01Icon, Call02Icon, Clock01Icon, ArrowUp01Icon, WhatsappIcon, WechatIcon, Mail01Icon, DeliveryTruck01Icon } from "@hugeicons/core-free-icons"
 import logo from "@/assets/brand/logo-full.png"
 import logoDark from "@/assets/brand/logo-full-dark.png"
 import qris from "@/assets/brand/payments/qris.svg"
@@ -11,6 +11,7 @@ import jcb from "@/assets/brand/payments/jcb.svg"
 import mandiri from "@/assets/brand/payments/mandiri.svg"
 import bri from "@/assets/brand/payments/bri.svg"
 import CtaButton from "@/components/site/CtaButton.astro"
+import GofoodButton from "@/components/site/GofoodButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import WeChatCard from "@/components/site/WeChatCard.astro"
 import { t, pagePath, locales, type Locale, type Slug } from "@/data/i18n"
@@ -38,7 +39,10 @@ const socials = [
         <Image src={logoDark} alt={`${site.name}, ${site.descriptor}`} widths={[288, 576]} sizes="288px" class="hidden h-auto w-72 dark:block" />
         <p class="mt-8 text-balance text-3xl font-semibold leading-[1] tracking-tighter md:text-6xl">{c.footer.tagline}</p>
       </div>
-      <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="footer" />
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="footer" />
+        <GofoodButton locale={locale} cta="footer-gofood-button" />
+      </div>
     </div>
 
     <div class="mt-16 grid gap-12 border-t pt-12 sm:grid-cols-2 md:grid-cols-4">
@@ -57,6 +61,8 @@ const socials = [
           <li class="flex items-center gap-3"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={site.phone.tel}>{c.phoneDisplay}</a></li>
           <li class="flex items-center gap-3"><HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={whatsappLink(c.wa.general)} target="_blank" rel="noopener" data-cta="footer-whatsapp">WhatsApp · {c.phoneDisplay}</a></li>
           <li class="flex items-center gap-3"><HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.6} className="shrink-0" /><span class="inline-flex min-h-11 items-center">WeChat · {wechat.name}</span></li>
+          <li class="flex items-center gap-3"><HugeiconsIcon icon={Mail01Icon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 min-w-0 items-center [overflow-wrap:anywhere] transition-colors hover:text-foreground" href={`mailto:${site.email}`} data-cta="footer-email"><span>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</span></a></li>
+          <li class="flex items-center gap-3"><HugeiconsIcon icon={DeliveryTruck01Icon} size={18} strokeWidth={1.6} className="shrink-0" /><a class="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href={site.gofood.url} target="_blank" rel="noopener" data-cta="footer-gofood">GoFood · {site.gofood.name}</a></li>
         </ul>
         <a class="mt-2 inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={site.directionsUrl} target="_blank" rel="noopener">{c.footer.directions}</a>
       </address>

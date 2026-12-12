@@ -4,6 +4,7 @@ import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { StarIcon, Clock01Icon, UserGroup02Icon, Tick02Icon, Sun03Icon, Money03Icon, Calendar01Icon, Restaurant01Icon, FishFoodIcon, Dish01Icon, SparklesIcon, IceCream01Icon, DrinkIcon } from "@hugeicons/core-free-icons"
 import CtaButton from "@/components/site/CtaButton.astro"
+import GofoodButton from "@/components/site/GofoodButton.astro"
 import HeroSlides from "@/components/site/HeroSlides.astro"
 import MomentLinks from "@/components/site/MomentLinks.astro"
 import VideoFacade from "@/components/site/VideoFacade.astro"
@@ -49,8 +50,9 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     </p>
     <h1 class="max-w-5xl text-balance text-[clamp(2.6rem,10vw,9rem)] font-semibold leading-[.92] tracking-tighter">{c.hero.title}</h1>
     <p class="mt-5 text-lg text-white/75 md:text-2xl">{c.hero.sub}</p>
-    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-start">
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
       <CtaButton full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="photo" cta="hero" large />
+      <GofoodButton locale={locale} cta="hero-gofood" large />
       <CtaButton full href="#packages" label={c.hero.more} variant="ghost" large />
     </div>
   </div>
@@ -113,7 +115,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
             <li>
               <a href={whatsappLink(c.wa.set(s.name))} data-cta="package" data-set={s.id} class="group flex min-h-16 items-center justify-between gap-4 rounded-2xl px-3 py-3 transition-colors duration-300 hover:bg-background/10">
                 <span class="min-w-0 text-base font-medium">{s.name}</span>
-                <span class="shrink-0 text-right text-lg font-semibold tracking-tight"><span class="whitespace-nowrap">{formatIdr(s.priceIdr)}</span>{s.basis && <span class="ml-1 whitespace-nowrap text-base font-normal opacity-60">{tr(s.basis, locale)}</span>}</span>
+                <span class="flex shrink-0 flex-col items-end text-right text-lg font-semibold tracking-tight xl:flex-row xl:items-baseline xl:gap-x-1"><span class="whitespace-nowrap">{formatIdr(s.priceIdr)}</span>{s.basis && <span class="whitespace-nowrap text-base font-normal opacity-60">{tr(s.basis, locale)}</span>}</span>
               </a>
             </li>
           ))}

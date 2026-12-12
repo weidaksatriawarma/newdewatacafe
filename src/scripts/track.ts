@@ -80,6 +80,8 @@ document.addEventListener("click", (e) => {
   const h = host(a.href)
   if (h === "wa.me" || h === "api.whatsapp.com") return window.ndcTrack("generate_lead", { method: "whatsapp_chat", cta })
   if (href.startsWith("tel:")) return window.ndcTrack("call_click", { cta })
+  if (href.startsWith("mailto:")) return window.ndcTrack("email_click", { cta })
+  if (h === "gofood.link") return window.ndcTrack("gofood_click", { cta })
   if (h.includes("maps.app.goo.gl") || (h.includes("google") && a.href.includes("/maps"))) return window.ndcTrack("directions_click", { cta })
   if (a.hasAttribute("hreflang") && h === location.hostname) return window.ndcTrack("language_switch", { to: a.getAttribute("hreflang") ?? "" })
   const s = social(h)

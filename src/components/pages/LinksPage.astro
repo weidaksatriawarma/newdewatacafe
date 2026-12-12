@@ -5,13 +5,14 @@ import { Image } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
   ArrowLeft01Icon, ArrowRight01Icon, UserGroupIcon, FavouriteIcon, Calendar03Icon, ServingFoodIcon, Menu01Icon, Image01Icon, StarIcon,
-  Location01Icon, Call02Icon, InstagramIcon, TiktokIcon, YoutubeIcon, Facebook01Icon, Home01Icon,
+  Location01Icon, Call02Icon, InstagramIcon, TiktokIcon, YoutubeIcon, Facebook01Icon, Home01Icon, Mail01Icon,
 } from "@hugeicons/core-free-icons"
 import { heroSlides, images } from "@/data/gallery"
 import { tr } from "@/data/tr"
 import logo from "@/assets/brand/logo-mark.png"
 import logoDark from "@/assets/brand/logo-mark-dark.png"
 import CtaButton from "@/components/site/CtaButton.astro"
+import GofoodButton from "@/components/site/GofoodButton.astro"
 import Flag from "@/components/site/Flag.astro"
 import { t, locales, pagePath, type Locale } from "@/data/i18n"
 import { links } from "@/data/links"
@@ -33,6 +34,7 @@ const rows = [
   [c.nav.reviews, pagePath(locale, "reviews"), StarIcon],
   [c.footer.directions, site.directionsUrl, Location01Icon],
   [c.phoneDisplay, site.phone.tel, Call02Icon],
+  [site.email, `mailto:${site.email}`, Mail01Icon],
   [c.nav.home, pagePath(locale), Home01Icon],
 ] as const
 const socials = [
@@ -83,6 +85,7 @@ const photos = [...new Set([images.heroTable23, images.heroLobster, images.heroC
 
   <div class="mt-6">
     <CtaButton large full href={whatsappLink(c.wa.general)} label={c.hero.cta} variant="dark" cta="links-whatsapp" class="!h-auto !min-h-16 !w-full !justify-between !whitespace-normal py-2" />
+    <GofoodButton locale={locale} cta="links-gofood" class="mt-2.5 min-h-16 sm:!w-full" />
   </div>
 
   <ul class="mt-3 grid gap-2.5">
@@ -94,7 +97,7 @@ const photos = [...new Set([images.heroTable23, images.heroLobster, images.heroC
   <h2 class="mt-8 text-center text-sm font-medium text-muted-foreground">{k.more}</h2>
   <ul class="mt-3 grid gap-2.5">
     {rows.map(([label, href, icon]) => (
-      <li><a href={href} data-cta="links-list" class={row}><span class={dot}><HugeiconsIcon icon={icon} size={20} strokeWidth={1.7} /></span><span class="flex-1">{label}</span><HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={1.8} /></a></li>
+      <li><a href={href} data-cta="links-list" class={row}><span class={dot}><HugeiconsIcon icon={icon} size={20} strokeWidth={1.7} /></span><span class="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span><HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={1.8} /></a></li>
     ))}
   </ul>
 

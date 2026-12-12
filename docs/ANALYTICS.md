@@ -27,6 +27,8 @@ Every event carries `page_slug`, `page_locale` and `entry_source`.
 | `traffic_entry` | First page of a visit, or a new external source | `ai_assistant`, `referrer_host` | No |
 | `video_play` | Play on a video facade | `video_title` | No |
 | `language_switch` | Language menu | `to` | No |
+| `email_click` | Tap on a `mailto:` link | `cta` | No |
+| `gofood_click` | Tap on the GoFood link | `cta` | No |
 | `social_click` | Instagram, YouTube, TikTok, Facebook, TripAdvisor | `network` | No |
 
 `entry_source` values: `ai:chatgpt`, `ai:gemini`, `ai:claude`, `ai:perplexity`, `ai:copilot`..., `organic:google`, `maps`, `social:instagram`, `campaign:<utm_source>`, `referral:<host>`, `direct`.

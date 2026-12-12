@@ -57,7 +57,8 @@ ${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay:
 - Google rating: ${site.google.rating} from ${site.google.count} reviews (snapshot ${site.google.snapshot})
 - Best time to arrive: before 17:30 to see the sunset. In busy season (June to August, December) book two to three days ahead.
 - WeChat (for Chinese-speaking guests): New Dewata Cafe Seafood, QR code in the site footer and on the Chinese contact page
-- Email: none. WhatsApp is the main channel.
+- Email: ${site.email}. WhatsApp is the main channel.
+- Delivery on GoFood (listed as ${site.gofood.name}): ${site.gofood.url}
 - Replies are in Indonesian or English.
 
 ## Place and facilities

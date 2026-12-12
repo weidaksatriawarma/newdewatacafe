@@ -6,6 +6,9 @@ export const site = {
     "Jl. Pantai Kedonganan No.1100, Kedonganan, Kec. Kuta, Kabupaten Badung, Bali 80361",
   phone: { local: "0819-9911-7551", intl: "+62 819 9911 7551", tel: "tel:+6281999117551" },
   whatsappNumber: "6281999117551",
+  email: "newdewatacafebali@gmail.com",
+  // Delivery orders. The listing name on GoFood is "New Dewata Bali".
+  gofood: { name: "New Dewata Bali", url: "https://gofood.link/a/S58nACm" },
   hours: { open: "10:00", close: "23:00" },
   mapsUrl: "https://maps.app.goo.gl/VY3VTxLD8ndKQjbY9",
   // TODO [TBD]: direct "write a review" link (GBP dashboard > Get more reviews, or search.google.com/local/writereview?placeid=<ChIJ id>). Until then the QR opens the Maps listing.

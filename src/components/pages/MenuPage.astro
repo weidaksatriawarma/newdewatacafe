@@ -7,6 +7,7 @@ import FaqList from "@/components/site/FaqList.astro"
 import { priceFaq } from "@/lib/seo"
 import FilterSelect from "@/components/site/FilterSelect"
 import CtaButton from "@/components/site/CtaButton.astro"
+import GofoodButton from "@/components/site/GofoodButton.astro"
 import HeroSlides from "@/components/site/HeroSlides.astro"
 import { t, pagePath, type Locale } from "@/data/i18n"
 import { whatsappLink } from "@/data/site"
@@ -37,7 +38,7 @@ const field = "h-12 rounded-full border bg-background px-5 text-sm outline-none 
         <div><dt class="text-3xl font-semibold tracking-tight tabular-nums md:text-5xl">{n}</dt><dd class="mt-1 text-sm text-white/65">{label}</dd></div>
       ))}
     </dl>
-    <div class="mt-8 md:max-w-xs"><CtaButton full href="#mn" label={c.mn.view} variant="photo" /></div>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"><CtaButton full href="#mn" label={c.mn.view} variant="photo" /><GofoodButton locale={locale} cta="menu-gofood" /></div>
   </div>
 </section>
 

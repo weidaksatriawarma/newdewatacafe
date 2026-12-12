@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-12 (email and GoFood link)
+
+GoFood also has its own button with the official logo (`GofoodButton.astro`; `src/assets/brand/gofood.svg` from Wikimedia Commons "Gofood logo.svg", public domain mark, trademark of Gojek) on Home hero, Menu, footer, Contact and Links. Added `newdewatacafebali@gmail.com` and the GoFood link to the footer, contact page, links page and `llms.txt`, with `email_click` and `gofood_click` events. *Why:* Weida asked; this replaces the "no email address shown" part of D38. Email forms, newsletters and email alerts are still out, and bookings still go to WhatsApp. Follow-up: someone must check that inbox. Also fixed: package prices with their unit ("/10 orang") were cut off on narrow phones; price and unit now wrap (Packages, Home), and the contact phone number no longer splits on tablets..
+
 ## 2026-12-09 (group-type cards, cross-links, status doc)
 
 `/group` "Great for" cards (tour, study tour, company, big family, community, birthday) are now WhatsApp links with a message naming the group type (`wa.groupType(i)` in `i18n.ts`, all 8 languages; message in Indonesian or English). New `RelatedLinks` component: cross-links on Packages, Group, FAQ and Agent. Found that BreadcrumbList and Menu/Offer schema already existed, so `SEO_STATUS.md` was out of date and is corrected. New plain-language status file `WHAT_IS_DONE.md`. Typecheck, lint and build pass (130 pages); not yet checked in a browser or deployed. *Why:* Java group visitors search by trip type; this adds those words and a direct lead path without building 8-language pages yet. Open: getting-here block on `/map` waits for the Chrome extension (Google Maps traffic times); new `data-cta="group-type"` event not yet added to `ANALYTICS.md`.

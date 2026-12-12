@@ -1,8 +1,9 @@
 ---
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Call02Icon, Chat01Icon, Clock01Icon, Location01Icon } from "@hugeicons/core-free-icons"
+import { Call02Icon, Chat01Icon, Clock01Icon, Location01Icon, Mail01Icon, DeliveryTruck01Icon } from "@hugeicons/core-free-icons"
 import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
+import GofoodButton from "@/components/site/GofoodButton.astro"
 import WeChatCard from "@/components/site/WeChatCard.astro"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
@@ -19,14 +20,14 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <div class:list={["reveal", bezel]}>
       <div class={`${core} flex h-full flex-col p-7 md:p-10`}>
         <p class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.6} />{c.ct.waTitle} · {c.ct.fastest}</p>
-        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
+        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:whitespace-nowrap md:text-3xl lg:text-5xl">{c.phoneDisplay}</p>
         <div class="mt-auto pt-8"><CtaButton full href={whatsappLink(c.wa.general)} label={c.ct.waCta} variant="dark" cta="contact-whatsapp" keepWhatsapp /></div>
       </div>
     </div>
     <div class:list={["reveal", bezel]}>
       <div class={`${core} flex h-full flex-col p-7 md:p-10`}>
         <p class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Call02Icon} size={18} strokeWidth={1.6} />{c.ct.callTitle}</p>
-        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:text-5xl">{c.phoneDisplay}</p>
+        <p class="mt-5 text-[clamp(1.5rem,7.2vw,2.25rem)] font-semibold tracking-tighter md:whitespace-nowrap md:text-3xl lg:text-5xl">{c.phoneDisplay}</p>
         <div class="mt-auto pt-8"><CtaButton full href={site.phone.tel} label={c.ct.callCta} variant="light" class="border" cta="contact-call" /></div>
       </div>
     </div>
@@ -41,5 +42,7 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
   <dl class="mt-4 grid gap-4 md:grid-cols-2">
     <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Clock01Icon} size={18} strokeWidth={1.6} />{c.ct.hours}</dt><dd class="mt-3 text-lg">{c.footer.hours}</dd></div></div>
     <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Location01Icon} size={18} strokeWidth={1.6} />{c.ct.visit}</dt><dd class="mt-3 text-lg leading-snug">{site.address}<a class="mt-2 flex min-h-11 items-center text-base underline underline-offset-4" href={site.directionsUrl} target="_blank" rel="noopener">{c.footer.directions}</a></dd></div></div>
+    <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Mail01Icon} size={18} strokeWidth={1.6} />Email</dt><dd class="mt-3 text-lg"><a class="flex min-h-11 items-center [overflow-wrap:anywhere] underline underline-offset-4" href={`mailto:${site.email}`} data-cta="contact-email"><span>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</span></a></dd></div></div>
+    <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={DeliveryTruck01Icon} size={18} strokeWidth={1.6} />GoFood</dt><dd class="mt-3 text-lg">{site.gofood.name}<div class="mt-3"><GofoodButton locale={locale} cta="contact-gofood" /></div></dd></div></div>
   </dl>
 </section>
