@@ -1,0 +1,72 @@
+---
+// One photo per package, side by side. Swipe (native scroll snap), arrows or dots. Moves by itself every 4 s while on screen (not with reduced motion).
+import { Picture } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
+import { setImages } from "@/data/gallery"
+import { t, type Locale } from "@/data/i18n"
+import { tr } from "@/data/tr"
+interface Props { sets: { id: string; name: string }[]; title: string; locale: Locale }
+const { sets, title, locale } = Astro.props
+const c = t[locale]
+const arrow = "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/40 text-white outline-none transition-colors hover:bg-black/60 focus-visible:ring-[3px] focus-visible:ring-white/70"
+---
+
+<div class="relative aspect-[4/3] overflow-hidden" data-set-slider>
+  <ul data-track tabindex="0" aria-label={title} class="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {sets.map((s) => (
+      <li class="relative size-full min-w-0 shrink-0 snap-center snap-always">
+        <Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 400px, 100vw" class="absolute inset-0 size-full object-cover" />
+        <span class="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1.5 text-sm font-medium text-white">{s.name}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+  <h3 class="pointer-events-none absolute inset-x-6 bottom-9 text-3xl font-semibold tracking-tight text-white">{title}</h3>
+  {sets.length > 1 && (
+    <>
+      <button type="button" data-prev aria-label={c.hero.prev} class:list={[arrow, "left-2"]}><HugeiconsIcon icon={ArrowLeft01Icon} size={20} strokeWidth={1.8} /></button>
+      <button type="button" data-next aria-label={c.hero.next} class:list={[arrow, "right-2"]}><HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={1.8} /></button>
+      <div class="absolute inset-x-0 bottom-1 z-10 flex justify-center">
+        {sets.map((s, i) => (
+          <button type="button" data-dot={i} aria-label={`${c.hero.photo}: ${s.name}`} aria-current={i === 0 ? "true" : undefined} class="group grid h-8 w-6 place-items-center"><span class="size-2 rounded-full bg-white/50 transition-colors group-aria-[current=true]:bg-white"></span></button>
+        ))}
+      </div>
+    </>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-set-slider]").forEach((box) => {
+    const track = box.querySelector<HTMLElement>("[data-track]")!
+    const dots = [...box.querySelectorAll<HTMLButtonElement>("[data-dot]")]
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+    const count = track.children.length
+    const current = () => Math.round(track.scrollLeft / track.clientWidth)
+    const go = (n: number) => track.scrollTo({ left: ((n + count) % count) * track.clientWidth, behavior: reduce ? "auto" : "smooth" })
+    box.querySelector("[data-prev]")?.addEventListener("click", () => go(current() - 1))
+    box.querySelector("[data-next]")?.addEventListener("click", () => go(current() + 1))
+    dots.forEach((d) => d.addEventListener("click", () => go(Number(d.dataset.dot))))
+    track.addEventListener("scroll", () => {
+      const i = current()
+      dots.forEach((d, k) => (k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")))
+    }, { passive: true })
+    // Autoplay: waits while the guest hovers, touches or has keyboard focus on the photos, and after each tap or swipe the 4 s start again.
+    if (reduce || count < 2) return
+    let timer = 0, seen = false, held = false
+    const play = () => {
+      clearInterval(timer)
+      if (seen && !held) timer = window.setInterval(() => { if (!document.hidden) go(current() + 1) }, 4000)
+    }
+    const hold = (on: boolean) => { held = on; play() }
+    box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true) })
+    box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold(false) })
+    box.addEventListener("touchstart", () => hold(true), { passive: true })
+    box.addEventListener("touchend", () => hold(false))
+    box.addEventListener("touchcancel", () => hold(false))
+    box.addEventListener("focusin", (e) => { if ((e.target as Element).matches(":focus-visible")) hold(true) })
+    box.addEventListener("focusout", () => hold(false))
+    box.addEventListener("click", play)
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; play() }, { threshold: 0.5 }).observe(box)
+  })
+</script>

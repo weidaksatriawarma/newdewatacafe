@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-13 (package photo slider on Home)
+
+Each package card on Home now has a slider with one photo per package (`SetPhotoSlider.astro`): swipe, arrows and dots, autoplay every 4 s while on screen, off with reduced motion. *Why:* guests see every set, not one photo per group. Typecheck, lint and build pass.
+
 ## 2026-12-12 (email and GoFood link)
 
 GoFood also has its own button with the official logo (`GofoodButton.astro`; `src/assets/brand/gofood.svg` from Wikimedia Commons "Gofood logo.svg", public domain mark, trademark of Gojek) on Home hero, Menu, footer, Contact and Links. Added `newdewatacafebali@gmail.com` and the GoFood link to the footer, contact page, links page and `llms.txt`, with `email_click` and `gofood_click` events. *Why:* Weida asked; this replaces the "no email address shown" part of D38. Email forms, newsletters and email alerts are still out, and bookings still go to WhatsApp. Follow-up: someone must check that inbox. Also fixed: package prices with their unit ("/10 orang") were cut off on narrow phones; price and unit now wrap (Packages, Home), and the contact phone number no longer splits on tablets..
