@@ -27,8 +27,9 @@ def font(weight, size, loc=None):
     return ImageFont.truetype(buf, size)
 
 # Sharpest available photos, no close-up faces. (photo, vertical focus 0..1)
-H = lambda n: A("hero", f"hero-{n}.jpg")
-V = lambda n: A("venue", f"venue-{n}.jpg")
+# Clean originals: share images carry their own logo, the watermarked copies would show it twice.
+H = lambda n: os.path.join(ROOT, "photo-originals", "hero", f"hero-{n}.jpg")
+V = lambda n: os.path.join(ROOT, "photo-originals", "venue", f"venue-{n}.jpg")
 PHOTOS = {
     "home": (H("table-23-seafood-dishes"), 0.35),
     "packages": (H("grilled-fish-plate"), 0.62),

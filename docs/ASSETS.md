@@ -84,7 +84,7 @@ Ask the owner for originals first. If missing, plan one photo/video session. **N
 
 - Real, sharp, well-exposed, properly cropped; consistent color grade
 - Min 2000 px on the long edge for hero, 1200 px for cards (originals, not re-saved screenshots)
-- No watermarks, no visible phone UI, no stock
+- Source files have no third-party watermarks, no visible phone UI, no stock. Our own logo is stamped on every site photo by `scripts/watermark.py` (owner request): add new photos to `photo-originals/`, never straight to `src/assets/`
 - Permission for any identifiable guests
 - Alt text written per image in EN and ID; describe the scene, not "image of food"
 

@@ -6,6 +6,10 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-13 (logo watermark on photos)
+
+All 76 site photos now carry the logo, stamped into the file by `scripts/watermark.py` (low centre, so cropping on the site keeps it). Clean files are in `photo-originals/`; put new photos there and run the script. `make-og.py` reads the clean files because share images have their own logo. Videos and video posters are not stamped. *Why:* owner request, so nobody else can claim the photos.
+
 ## 2026-12-13 (package photo slider on Home)
 
 Each package card on Home now has a slider with one photo per package (`SetPhotoSlider.astro`): swipe, arrows and dots, autoplay every 4 s while on screen, off with reduced motion. *Why:* guests see every set, not one photo per group. Typecheck, lint and build pass.
