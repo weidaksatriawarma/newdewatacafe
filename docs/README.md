@@ -57,3 +57,6 @@ Weida reviews these docs and answers the blocking open questions (see `EXECUTION
 - `TODO.md`: the current to-do list. `BRAND_SEARCH.md`: rank for the brand name. `LEAD_PLAN.md`: getting leads. `PRIVACY_PDP.md`: privacy law and consent.
 - `BING_AI_SEARCH.md`: Bing Webmaster Tools, IndexNow and being found by AI assistants.
 - `MULTILINGUAL_SEO_GEO.md`: the five languages, SEO and GEO built, lead actions and open items.
+- `EVALUATION_LOG.md`: **baseline numbers, timeline of what was done, hypotheses, monthly re-evaluation routine and results log** (add a dated row each session).
+- `GEO_AI_RECOMMENDATION.md`: **how ChatGPT, Gemini, Perplexity, Meta AI, Claude, Grok, DeepSeek, Qwen, Doubao pick a restaurant, evidence, and the ranked action list.**
+- `I18N_COVERAGE.md`: **which pages and texts are translated and which are not** (read before adding a page or text); check script `scripts/check-i18n.py`.

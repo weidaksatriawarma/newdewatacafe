@@ -14,6 +14,9 @@ import LanguageHint from "@/components/site/LanguageHint.astro"
 import { facilities } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
 import { tr } from "@/data/tr"
+import { partnerPage } from "@/data/partner"
+import { factsText } from "@/data/facts"
+import { visitPage } from "@/data/visit"
 
 interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string; bare?: boolean }
 const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path, bare = false } = Astro.props // bare: no header, footer or sticky bar (/links/)
@@ -26,7 +29,7 @@ const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined
 const eea = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
 const url = origin + (path ?? pagePath(locale, slug))
 // Per-page title and description live in i18n `seo` (keyword research: docs/SEO_RESEARCH.md). 404 passes its own title.
-const seo = slug === "links" ? links[locale] : c.seo[slug]
+const seo = slug === "links" ? links[locale] : slug === "guide" ? partnerPage("guide", locale).seo : slug === "facts" ? factsText(locale).seo : slug === "plan" || slug === "surabaya" ? visitPage(slug, locale).seo : slug === "agent" ? partnerPage("agent", locale).seo : c.seo[slug]
 const pageTitle = title ?? seo.title
 // Bing flags short descriptions: add the name, area and hours (confirmed facts) when one is short. Not for CJK text.
 const baseDesc: string = description ?? seo.description
@@ -36,7 +39,7 @@ const pageDesc = ["zh", "ja", "ko"].includes(locale) || baseDesc.length >= 110
 // Share image per page and language, made by scripts/make-og.py (1200x630, under 150 KB for WhatsApp).
 // Hindi reuses the English images: Pillow here cannot shape Devanagari.
 const ogLocale = locale === "hi" ? "en" : locale
-const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg").replace("-links.jpg", "-home.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
+const ogUrl = `${origin}/og/${ogLocale}-${slug || "home"}.jpg`.replace("-privacy.jpg", "-home.jpg").replace("-menu.jpg", "-packages.jpg").replace("-guide.jpg", "-agent.jpg").replace("-facts.jpg", "-about.jpg").replace("-plan.jpg", "-map.jpg").replace("-surabaya.jpg", "-group.jpg").replace("-links.jpg", "-home.jpg") + "?v=2" // bump when the images change: WhatsApp and Facebook cache by URL
 // Facts only, from src/data/site.ts. No email, no aggregateRating (self-serving reviews are not eligible), no unconfirmed attributes.
 // BreadcrumbList for inner pages: Home > page (label from the nav, else the title before the first separator).
 const navLabels = c.nav as unknown as Record<string, string>
@@ -67,6 +70,8 @@ const schema = {
   description: c.description,
   ...(prices ? { priceRange: `${prices.min} - ${prices.max}` } : {}),
   acceptsReservations: true,
+  // Booking is a WhatsApp chat: the action points there so assistants can offer a "book" step.
+  potentialAction: { "@type": "ReserveAction", target: { "@type": "EntryPoint", urlTemplate: `https://wa.me/${site.whatsappNumber}`, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] }, result: { "@type": "Reservation", name: "Table reservation" } },
   maximumAttendeeCapacity: 800,
   amenityFeature: facilities
     .filter((f) => ["bus", "car", "prayer", "halal", "beach", "group", "dance"].includes(f.icon))

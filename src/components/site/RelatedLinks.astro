@@ -2,11 +2,14 @@
 // Quiet cross-links between the money pages (packages, group, menu, faq, map, agent), placed at the end of a page.
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
+import { partnerPage } from "@/data/partner"
+import { factsText } from "@/data/facts"
+import { visitPage } from "@/data/visit"
 import { t, pagePath, type Locale, type Slug } from "@/data/i18n"
-interface Props { locale: Locale; slugs: ("packages" | "group" | "menu" | "faq" | "map" | "agent")[]; class?: string }
+interface Props { locale: Locale; slugs: ("packages" | "group" | "menu" | "faq" | "map" | "agent" | "guide" | "facts" | "plan" | "surabaya")[]; class?: string }
 const { locale, slugs, class: cls = "" } = Astro.props
 const c = t[locale]
-const label: Record<string, string> = { packages: c.nav.packages, group: c.nav.group, menu: c.nav.menu, faq: c.nav.faqLabel, map: c.nav.mapFull, agent: c.gx.agentCta }
+const label: Record<string, string> = { packages: c.nav.packages, group: c.nav.group, menu: c.nav.menu, faq: c.nav.faqLabel, map: c.nav.mapFull, agent: c.gx.agentCta, guide: partnerPage("guide", locale).title.replace(/\.$/, ""), facts: factsText(locale).title.replace(/\.$/, ""), plan: visitPage("plan", locale).label, surabaya: visitPage("surabaya", locale).label }
 ---
 
 <ul class={`grid gap-3 sm:flex sm:flex-wrap ${cls}`}>

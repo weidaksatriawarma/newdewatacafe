@@ -1,0 +1,7 @@
+---
+import VisitPage from "@/components/pages/VisitPage.astro"
+import type { Locale } from "@/data/i18n"
+const { locale } = Astro.props as { locale: Locale }
+---
+
+<VisitPage locale={locale} kind="plan" />

@@ -1,0 +1,7 @@
+---
+import PartnerPage from "@/components/pages/PartnerPage.astro"
+import type { Locale } from "@/data/i18n"
+const { locale } = Astro.props as { locale: Locale }
+---
+
+<PartnerPage locale={locale} kind="guide" />

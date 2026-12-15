@@ -2,6 +2,7 @@ import type { APIRoute } from "astro"
 import { site } from "@/data/site"
 import { facilities, policies } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
+import { FACTS_UPDATED } from "@/data/facts"
 import { locales, pagePath, type Locale, type Slug } from "@/data/i18n"
 
 // llms.txt for AI assistants (format: https://llmstxt.org). Facts come from src/data/site.ts only.
@@ -13,7 +14,11 @@ const pages: [Slug, string, string][] = [
   ["packages", "Seafood sets and prices", "Set dinners in Rupiah (plus 17% tax and service), what each set includes"],
   ["menu", "Full menu", "Seafood sets, fries, soup and stir-fry, rice, noodles, pasta, chicken, beef and vegetarian dishes"],
   ["group", "Group dinner", "Dinner for tour groups, offices and big families, how to request a quote"],
+  ["plan", "Plan your visit", "Sunset time by month, travel time from the airport, Kuta, Seminyak, Nusa Dua, Ubud and Gilimanuk, evening plan for a group"],
+  ["surabaya", "Groups from Surabaya", "Group dinner for tour groups travelling from Surabaya: parking, booking steps, travel time from Gilimanuk and the airport"],
+  ["facts", "Fact sheet", "Every confirmed fact on one page: capacity, bus parking, halal, prayer room, hours, down payment, contact, last checked date"],
   ["agent", "For agents and guides", "Cooperation for travel agents and tour guides, what to send on WhatsApp"],
+  ["guide", "For guides and drivers", "Tour guides and drivers bringing guests: parking, arrival time, what to send on WhatsApp"],
   ["romantic", "Candle light dinner", "Romantic beach dinner for two with candles at sunset"],
   ["events", "Events", "Birthday, welcome dinner, gala dinner, office gathering"],
   ["reserve", "Book a table", "Booking form that builds a WhatsApp message (no data stored on the site)"],
@@ -42,6 +47,7 @@ ${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay:
 
 ## Key facts
 
+- Facts last checked: ${FACTS_UPDATED}. Full fact sheet: ${u(pagePath("en", "facts"))}
 - Name: ${site.name} (${site.descriptor})
 - Address: ${site.address}
 - Area: Kedonganan, Jimbaran Bay, Bali, Indonesia

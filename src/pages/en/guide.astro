@@ -1,0 +1,8 @@
+---
+import Layout from "@/layouts/main.astro"
+import Page from "@/components/pages/GuidePage.astro"
+import { partnerPage } from "@/data/partner"
+import { faqSchema } from "@/lib/seo"
+---
+
+<Layout locale="en" slug="guide" schema={[faqSchema(partnerPage("guide", "en").faq.map(([q, a]) => [q, a, true] as const))]}><Page locale="en" /></Layout>

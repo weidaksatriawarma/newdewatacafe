@@ -610,29 +610,6 @@ export const ui: LocaleUI = {
   "sub": "Réponses courtes. Le reste sur WhatsApp.",
   "cta": "Demander sur WhatsApp"
  },
- "ag": {
-  "title": "Pour les agences et les guides.",
-  "sub": "Envoyez votre programme et la taille du groupe. Nous répondons sur WhatsApp.",
-  "cta": "Envoyer les détails du groupe",
-  "needTitle": "Envoyer sur WhatsApp",
-  "need": [
-   "Date et heure d’arrivée",
-   "Nombre de personnes",
-   "Formule ou budget",
-   "Demandes particulières"
-  ],
-  "stepsTitle": "Comment ça marche",
-  "steps": [
-   "Envoyez votre programme et la taille du groupe.",
-   "Nous confirmons la table et la formule.",
-   "Les invités arrivent avant 17:30."
-  ],
-  "priceTitle": "Des prix clairs.",
-  "priceText": "Tous les prix en roupies, +17 % taxes et service.",
-  "priceCta": "Voir les formules et les prix",
-  "termsTitle": "Partenariat",
-  "termsText": "Les conditions pour les agences se discutent directement sur WhatsApp."
- },
  "gx": {
   "factsTitle": "En bref",
   "facts": [

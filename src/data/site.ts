@@ -13,8 +13,8 @@ export const site = {
   mapsUrl: "https://maps.app.goo.gl/VY3VTxLD8ndKQjbY9",
   // TODO [TBD]: direct "write a review" link (GBP dashboard > Get more reviews, or search.google.com/local/writereview?placeid=<ChIJ id>). Until then the QR opens the Maps listing.
   reviewUrl: null as string | null,
-  // Snapshot 2026-12-05 (docs/reference/business-facts.md). Refresh at launch; never round up.
-  google: { rating: 4.1, count: 68, snapshot: "2026-12-05" },
+  // Snapshot read on Google Maps 2026-12-16 (docs/reference/business-facts.md). Refresh at launch; never round up.
+  google: { rating: 4.2, count: 73, snapshot: "2026-12-16" },
   payments: ["QRIS", "Visa", "Mastercard", "JCB", "Mandiri", "BRI"],
   plusCode: "65Q9+8W Kedonganan",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=-8.761704,115.169840",

@@ -9,7 +9,7 @@ You are building a **lead-generation website for a beachfront seafood restaurant
 - **Business:** The New Dewata Cafe ("Seafood Restaurant & Bar"), Jl. Pantai Kedonganan No.1100, Kedonganan, Kuta, Badung, Bali. Open **daily 10:00 to 23:00**. WhatsApp **+62 819 9911 7551** (`wa.me/6281999117551`).
 - **Goal:** more qualified WhatsApp leads, more closings, more profit and free cash flow for the owner. The site is a sales tool, not a brochure.
 - **Main market:** **domestic Indonesian tour groups visiting Bali, especially from Java**; then agents and guides, domestic couples and families, then international guests. Bahasa Indonesia and English, **adaptive to the visitor's device language**.
-- **Biggest risk:** trust. Google rating is **4.1 from 68 reviews**, with recurring low-star complaints (hygiene, food quality, driver-steered guests, generic owner replies). See `docs/reference/google-reviews-analysis.md` §11.
+- **Biggest risk:** trust. Google rating is **4.2 from 70 reviews** (2026-12-08), with recurring low-star complaints (hygiene, food quality, driver-steered guests, generic owner replies). See `docs/reference/google-reviews-analysis.md` §11.
 - **Domains:** `dewatacafe.com` (bought 2026-12-05 at Hostinger, DNS on Cloudflare, attached to the Worker `newdewatacafe`; see `docs/DEPLOY.md`). Indexing is on since 2026-12-07 (`PUBLIC_INDEXABLE=true` in Cloudflare). Old site `thenewdewatacafe.com` is still controlled by the previous developer.
 
 ## 2. Reading order (do this before building anything)
@@ -30,6 +30,8 @@ You are building a **lead-generation website for a beachfront seafood restaurant
 | 12 | `docs/reference/*` | **Facts**: `image-inventory.md` (real images: tiers, consent flags), `business-facts.md`, `menu-and-pricing.md`, `google-reviews-analysis.md`, `videos.md` (YouTube embeds), `old-site-audit.md`, `client-content.md` |
 | 13 | `docs/SEO_STATUS.md`, `docs/SEO_RESEARCH.md`, `docs/seo-research/` | **SEO done / not done checklist and the keyword research data (read before any SEO or title/copy change)** |
 | 14 | `docs/ANALYTICS.md` | Event dictionary, GA4/GTM/Search Console setup, lead reconciliation |
+| 15 | `docs/I18N_COVERAGE.md` | **Which pages and texts are translated, known language gaps, how to check (`scripts/check-i18n.py`)** |
+| 16 | `docs/EVALUATION_LOG.md`, `docs/GEO_AI_RECOMMENDATION.md` | **Baseline, hypotheses and re-evaluation routine; how AI assistants pick a restaurant. Add a dated row to the evaluation log each session** |
 | — | `docs/PRIORITIES.md`, `docs/IMPROVEMENT_MENU.md`, `docs/SEO_KEYWORDS.md`, `docs/BACKLOG.md`, `docs/CHANGELOG.md` | Prioritisation, full idea list, keyword hypotheses, later work, decisions log |
 
 **Work order:** display first (design, UI, copy, images, WhatsApp flow), **SEO and GEO afterwards**. Do not start SEO or GEO work during the display phase beyond cheap basics (clean HTML, titles, canonical, correct NAP, fast loading).

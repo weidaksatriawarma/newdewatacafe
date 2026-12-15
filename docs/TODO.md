@@ -22,7 +22,7 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 | 2 | Now | Lead sheet: date, source, people, booked, value | C prepares, O fills daily | One week filled in |
 | 3 | Now | Bing Places listing (`BING_AI_SEARCH.md`) | W says yes, O verifies | Listing live with website |
 | 4 | This week | Review QR on tables; specific replies to low-star reviews | O | New reviews each week |
-| 5 | This week | Message past agents, guides and group organisers | O | List made and contacted |
+| 5 | This week | Message past agents, guides and group organisers with `/agent` or `/guide` (pages built 2026-12-16); decide commission and driver or guide perks | O | List made and contacted; terms decided |
 | 6 | In 3 to 7 days | Check indexing in Search Console and Bing, Bing Site Scan, website button on Maps | W + C | Pages indexed, button visible |
 | 7 | This week | Confirm guest photo permission, or C swaps the photos | O | Answer given |
 | 8 | This week | Update the site rating to the current Google figure | W says yes, C | Site matches Google |
@@ -63,7 +63,7 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 ## 3. Not done
 
 **Needs a decision or information (W / O)**
-- [ ] Update the Google rating on the site? Seen 2026-12-08: 4.2 from 70; the site says 4.1 from 68
+- [x] Google rating on the site updated to 4.2 from 70 (snapshot 2026-12-08), approved by Weida 2026-12-16; refresh again before any ad push
 - [ ] Delivery areas: which exactly? ("Area served" is almost all Bali, mainly Jimbaran; delivery still says "selected zones")
 - [ ] Photo consent: some hero photos show recognisable guests; confirm permission, or C swaps them
 - [ ] Business legal name (PT, CV or person) for the privacy page
@@ -89,6 +89,62 @@ Updated **2026-12-08**. One list. Update it at the end of every session.
 ## 4. Also later
 - Microsoft Clarity (declined for now; needs consent if added)
 - Monthly: ask ChatGPT, Gemini, Claude and Perplexity about a group seafood dinner in Jimbaran and note the answers
+
+## 2026-12-16: next improvements, ranked (low effort to high impact, then high effort)
+
+Items already in `PRIORITIES.md`, `LEAD_PLAN.md` or `BACKLOG.md` are only referenced. New items are marked NEW.
+
+| # | Step | Who | Effort | Status / note |
+|---|---|---|---|---|
+| 1 | NEW Send the owner the partner-terms questions on WhatsApp: commission (yes or no, %), free meal for driver and guide, group minimum, pre-booking limit and days ahead, who answers and in how many hours, PDF rate sheet, approve the 3 promise lines on `/agent` and `/guide` | W sends, O answers | S | Draft written in the chat 2026-12-16. Then C fills `src/data/partner.ts` |
+| 2 | NEW Owner decides the online DP details: methods (QRIS, bank transfer), account name, who sends the details, how fast, DP for all bookings or only groups and high season. No account numbers on the site | O | S | Pages say "paid online, details on WhatsApp" |
+| 3 | NEW Show the online DP line also on `/group`, `/packages` FAQ and `/reserve`, and in `facilities.ts` (these still say "50% when you book"; changing the English string needs the 6 locale files) | C | S | After step 2 |
+| 4 | NEW Look at `/agent` and `/guide` at 375 px and 1280 px, then commit | C | S | Built and checked by build only |
+| 5 | Message past agents, guides and organisers with `/agent` or `/guide` (TODO row 5) | O | S | After step 1 |
+| 6 | Lead sheet filled daily, with a "source" column that includes agent and guide name | O | S | `LEAD_PLAN.md` |
+| 7 | Reply to low-star reviews, review QR on tables, fix the recurring complaints before more traffic | O | S | `PRIORITIES.md` 7c |
+| 8 | NEW Refresh the Google rating on the site (now 4.2 from 70, snapshot 2026-12-08) before any ad push and when the number moves | C | S | `src/data/site.ts` |
+| 9 | NEW Re-run Google Keyword Planner for: tempat makan rombongan bali, rumah makan rombongan bali, paket outing kantor bali, gathering kantor bali, study tour bali makan malam. Today only Autocomplete was checked, no volumes | W (browser session) | S | Rows in `seo-research/keywords-master.csv` |
+| 10 | Group dinner planning sheet and one-page proposal PDF for the coordinator's boss | C writes, O approves | M | `LEAD_PLAN.md`, `PRIORITIES.md` 19 |
+| 11 | WhatsApp Business: labels (agent, guide, group, individual), quick replies, away message, reply-time promise | O | S | |
+| 12 | 3 short videos a week, each ending with one WhatsApp action | O | M | |
+| 13 | Bing Places, TripAdvisor claim, website link on Google Business Profile | O | S | |
+| 14 | NEW Printable one-page "scan to book" for agents and guides (QR to `/agent` and `/guide` with a tag), handed out or sent as an image | C | S | Fits `IMPROVEMENT_MENU` A21 |
+| 15 | Agent network outreach: 20 agents in Java and Bali, one personal message a day for 100 days | O | L | `LEAD_PLAN.md` |
+| 16 | NEW Per-origin pages for Java coordinators ("makan malam rombongan di Bali dari Surabaya, Jakarta, Bandung, Semarang, Jogja"): rundown, transport tip, same group form. Autocomplete shows they search "rumah makan untuk rombongan bus di [city]" at home. Test one page first | C | M | Idea, no volume data yet. Needs the Keyword Planner check (step 9) |
+| 17 | Paid test to Java (Meta or Google) to `/group`, after the lead sheet shows close rate and average bill | O decides | M | Pixels ready, IDs missing |
+| 18 | Dashboard per source: leads, closings, value, margin. Double the source that proves itself, not five at once | C | M | `BACKLOG.md` E |
+| 19 | Event pages with real cases (study tour, office gathering) once photos and permission exist | C | L | |
+| 21 | NEW Chrome extension: tab creation was refused on 2026-12-16 ("restricted in standalone sidebar mode"). Open Claude in Chrome in a normal window, then run Keyword Planner (group, outing, agent terms), Trends, Search Console, Maps ratings, AI check; record in `EVALUATION_LOG.md` §6 | W | S | Blocks the volume data |
+| 22 | NEW Find where ChatGPT's 2.3 rating for New Dewata Cafe comes from (Google shows 4.2 from 73): check Apple Maps, Foursquare, Traveloka, Tripadvisor, duplicate listings; claim and correct | W, O | S | `EVALUATION_LOG.md` §6.1 |
+| 23 | NEW Review volume: competitors have 2,000 to 4,000 Google reviews, we have 73. Review QR on tables, WhatsApp ask after the meal, reply to every review | O | M, ongoing | Biggest gap for Gemini and Perplexity |
+| 24 | NEW Get into the pages AI reads: nibble.id and other Jimbaran listicles, Tripadvisor claim, Traveloka listing correct | O | M | Perplexity sources, §6.1 |
+| 25 | NEW Add a footer link to `/facts` (needs a label in all 8 languages) and a Google Business Profile link to it; add `sameAs` for Tripadvisor when claimed | C | S | `/facts` is linked only from group, agent, guide and llms.txt now |
+| 26 | NEW Re-run the four AI tests (§6.1) and Keyword Planner monthly; test Copilot, Claude, Grok, Meta AI when Weida logs in | C+W | S | |
+| 20 | NEW AI recommendation work: one set of facts everywhere (decide 10:00 or 11:00), complete Google Business Profile with price level, Facebook and Instagram, Bing Places, Apple Business Connect, TripAdvisor, review volume, web mentions, monthly 10-question AI check | O, C, W | S to M | Full list and evidence: `GEO_AI_RECOMMENDATION.md` §4 |
+
+**Competitor notes (Jimbaran, read 2026-12-16):** Bawang Merah, Jaansan and Cuca publish capacity, parking, minimum group, deposit and notice days; a booking site publishes per-person price ladders with a 50% DP example; Nusantara (Nuanu) publishes a 10% agent commission and a free driver and guide meal. We publish none of the commission terms until the owner decides (step 1).
+
+## 2026-12-16: AI recommendation work, done and not done
+
+**Done (in the code, build passes, 162 pages; commit and deploy follow in the same session)**
+- [x] `/facts` fact sheet (ID, EN; headings English elsewhere), linked from the footer in all 8 languages, `/group`, `/agent`, `/guide`, `llms.txt`
+- [x] `/plan`: sunset time by month (calculated, WITA), travel time from the airport, Kuta, Seminyak, Nusa Dua, Ubud, Gilimanuk (Google Maps, 2026-12-16), group evening plan, price per person, FAQ with schema
+- [x] `/surabaya`: first per-origin-city page (test); `/agent` and `/guide` rewritten; online DP wording on those pages
+- [x] `ReserveAction` in the Restaurant schema; robots names Meta-WebIndexer, Applebot, bingbot; rating 4.2 from 73
+- [x] 375 px check of `/plan`, `/facts`, `/guide`, `/surabaya` (iframe test); one overflow fixed on `/guide`
+- [x] AI tests: ChatGPT x2, Gemini, Perplexity, Meta AI; Keyword Planner volumes (`EVALUATION_LOG.md` §6)
+
+**Not done, and why**
+- [ ] Partner terms on `/agent` and `/guide` (commission, free meal, minimum group): **owner decision, Weida asks the owner on WhatsApp** (draft in the chat 2026-12-16; row 1 above)
+- [ ] Online DP wording on `/group`, `/packages`, `/reserve`, `facilities.ts`: needs the English string and 6 locale files changed together
+- [ ] Ask Google and Bing to index `/facts`, `/plan`, `/surabaya`, `/agent`, `/guide` (Search Console URL inspection, Bing URL submission), run `node scripts/indexnow.mjs` after the deploy is live
+- [ ] Tests not run: Copilot (no consumer chat found), Grok (needs Weida to click the Terms gate), Claude (site blocked in the extension), DeepSeek, Qwen, Doubao, Dola
+- [ ] Google Trends and Search Console queries not read
+- [ ] `/plan`, `/surabaya`, `/agent`, `/guide`, `/facts` text in zh, ru, ko, fr, ja, hi (English now; see `I18N_COVERAGE.md`)
+- [ ] More origin-city pages (Jakarta, Bandung, Semarang, Jogja): only after `/surabaya` shows impressions or WhatsApp taps
+- [ ] `sameAs` TripAdvisor: after the listing is claimed (`site.social.tripadvisor`)
+- [ ] Owner tasks: more Google reviews, complete Google Business Profile, 10:00 vs 11:00 hours, find the 2.3 rating source, TripAdvisor, Bing Places, Apple Business Connect, listicle mentions, fix the recurring complaints
 
 ## Weekly check (10 minutes)
 

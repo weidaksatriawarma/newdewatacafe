@@ -610,29 +610,6 @@ export const ui: LocaleUI = {
   "sub": "簡潔にお答えします。詳しくはWhatsAppで。",
   "cta": "WhatsAppで問い合わせる"
  },
- "ag": {
-  "title": "旅行会社・ガイド様へ。",
-  "sub": "日程と人数をお送りください。WhatsAppで返信します。",
-  "cta": "団体の詳細を送る",
-  "needTitle": "WhatsAppで送信",
-  "need": [
-   "日付と到着時間",
-   "人数",
-   "セットまたはご予算",
-   "特別なご要望"
-  ],
-  "stepsTitle": "ご利用の流れ",
-  "steps": [
-   "日程と人数を送る。",
-   "席とセットを確定します。",
-   "ゲストは17:30前にご来場ください。"
-  ],
-  "priceTitle": "明朗料金。",
-  "priceText": "料金はすべてルピア、税・サービス料17%別。",
-  "priceCta": "セットと料金を見る",
-  "termsTitle": "提携",
-  "termsText": "旅行会社様向けの条件はWhatsAppで直接ご相談ください。"
- },
  "gx": {
   "factsTitle": "要点",
   "facts": [

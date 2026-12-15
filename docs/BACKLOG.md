@@ -91,3 +91,14 @@ Make the business easy for AI answers (ChatGPT, Gemini, Perplexity, Google AI Ov
 - What took longer than expected?
 - Which assumptions turned out wrong? (log in `CHANGELOG.md`)
 - What would we do differently next time?
+
+## G. Added 2026-12-16 (partners, origin cities, payment)
+
+| Idea | Impact | Effort | Notes |
+|---|---|---|---|
+| Per-origin landing pages for Java coordinators (Surabaya, Jakarta, Bandung, Semarang, Jogja) | M-H | M | Test one first; confirm demand in Keyword Planner |
+| Agent and guide scan-to-book card (QR with source tag) | M | S | Lets the lead sheet show which partner sent the guest |
+| Partner terms block on `/agent` and `/guide` (commission, driver and guide meal, minimum group) | H | S | Only after the owner decides |
+| Online DP wording on every page that says "50% when you book" | M | S | Needs the English string changed in 6 locale files, or a new key |
+| Rate sheet PDF for agents, sent on WhatsApp | H | M | Owner confirms prices and terms |
+| Partner page in the other 6 languages (Chinese, Korean, Russian agents) | L | M | Only if agents from those markets write to us |

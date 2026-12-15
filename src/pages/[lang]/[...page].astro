@@ -9,6 +9,10 @@ import ContactPage from "@/components/pages/ContactPage.astro"
 import EventsPage from "@/components/pages/EventsPage.astro"
 import FaqPage from "@/components/pages/FaqPage.astro"
 import GalleryPage from "@/components/pages/GalleryPage.astro"
+import PlanPage from "@/components/pages/PlanPage.astro"
+import SurabayaPage from "@/components/pages/SurabayaPage.astro"
+import FactsPage from "@/components/pages/FactsPage.astro"
+import GuidePage from "@/components/pages/GuidePage.astro"
 import GroupPage from "@/components/pages/GroupPage.astro"
 import LinksPage from "@/components/pages/LinksPage.astro"
 import MapPage from "@/components/pages/MapPage.astro"
@@ -19,10 +23,12 @@ import ReservePage from "@/components/pages/ReservePage.astro"
 import ReviewsPage from "@/components/pages/ReviewsPage.astro"
 import RomanticPage from "@/components/pages/RomanticPage.astro"
 import { t, locales, pagePath, type Locale, type Slug } from "@/data/i18n"
+import { partnerPage } from "@/data/partner"
+import { visitPage } from "@/data/visit"
 import { faqList, faqSchema, menuSchema, packagesFaq, priceFaq } from "@/lib/seo"
 
 export function getStaticPaths() {
-  const slugs = ["", "about", "agent", "contact", "events", "faq", "gallery", "group", "links", "map", "menu", "packages", "privacy", "reserve", "reviews", "romantic"]
+  const slugs = ["", "about", "agent", "contact", "events", "facts", "faq", "gallery", "group", "guide", "links", "map", "menu", "packages", "plan", "privacy", "reserve", "reviews", "romantic", "surabaya"]
   return locales.map((x) => x.code).filter((x) => x !== "id" && x !== "en").flatMap((lang) => slugs.map((slug) => ({ params: { lang, page: slug || undefined } })))
 }
 
@@ -32,8 +38,8 @@ const c = t[locale]
 const origin = Astro.site?.origin ?? ""
 const url = origin + pagePath(locale, slug)
 const pages = {
-  "": Home, about: AboutPage, agent: AgentPage, contact: ContactPage, events: EventsPage, faq: FaqPage, gallery: GalleryPage,
-  group: GroupPage, links: LinksPage, map: MapPage, menu: MenuPage, packages: PackagesPage, privacy: PrivacyPage, reserve: ReservePage, reviews: ReviewsPage, romantic: RomanticPage,
+  "": Home, about: AboutPage, agent: AgentPage, contact: ContactPage, events: EventsPage, facts: FactsPage, faq: FaqPage, gallery: GalleryPage,
+  group: GroupPage, guide: GuidePage, links: LinksPage, map: MapPage, menu: MenuPage, packages: PackagesPage, plan: PlanPage, surabaya: SurabayaPage, privacy: PrivacyPage, reserve: ReservePage, reviews: ReviewsPage, romantic: RomanticPage,
 }
 const Page = pages[slug]
 
@@ -43,6 +49,8 @@ const faq =
   slug === "menu" ? priceFaq(locale)
   : slug === "packages" ? packagesFaq(locale)
   : slug === "faq" ? faqList(locale)
+  : slug === "agent" || slug === "guide" ? partnerPage(slug, locale).faq.map(([q, a]) => [q, a, true] as const)
+  : slug === "plan" || slug === "surabaya" ? visitPage(slug, locale).faq.map(([q, a]) => [q, a, true] as const)
   : slug === "group" ? c.faqAll.filter((x) => x[2])
   : slug === "events" ? c.ev.faqIx.map((i) => c.faqAll[i])
   : slug === "romantic" ? c.rm.faqIx.map((i) => c.faqAll[i])

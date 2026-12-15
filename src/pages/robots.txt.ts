@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro"
 
-const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended"]
+const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Meta-WebIndexer", "Applebot", "bingbot"]
 
 // Indexable only when PUBLIC_INDEXABLE=true (launch). AI crawlers are welcome: we want to be cited by AI answers.
 export const GET: APIRoute = ({ site }) => {
