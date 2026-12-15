@@ -18,10 +18,10 @@ All 20 page types exist in all 8 languages (160 pages) plus `/404` and `/review-
 |---|---|---|---|---|
 | Home, About, Contact, Events, FAQ, Gallery, Group, Links, Map, Menu, Packages, Privacy, Reserve, Romantic | full | full | full | Own text in every language. Native proofreading still open (`TODO.md`) |
 | Reviews | full | full | full UI, quotes in the original language plus a translation | Intended: the original review text is kept (English or Indonesian) |
-| **Agent `/agent`** | full | full | **English text** | Text in `src/data/partner.ts` (id and en only). SEO title and FAQ schema are English too |
-| **Guide `/guide`** | full | full | **English text** | Same file |
-| **Facts `/facts`** | full | full | **English headings**, facts translated (from `facilities.ts`) | Headings in `src/data/facts.ts` (id and en only). Fact rows go through `tr()` |
-| **Plan `/plan`**, **Surabaya `/surabaya`** | full | full | **English text** | Text in `src/data/visit.ts` (id and en only). Footer link labels for `/plan` (ID, EN, English elsewhere) and `/facts` (all 8) |
+| **Agent `/agent`** | full | full | full (machine-written, not proofread) | Text in `src/data/partner.ts` (id, en) and `src/data/b2b/<code>.ts` (zh, ru, ko, fr, ja, hi). SEO title and FAQ schema follow the language. The WhatsApp prefill stays Indonesian or English (the team reads those) |
+| **Guide `/guide`** | full | full | full (not proofread) | Same files |
+| **Facts `/facts`** | full | full | full (not proofread) | Headings in `src/data/facts.ts` (id, en) and `src/data/b2b/<code>.ts`. Fact rows go through `tr()` |
+| **Plan `/plan`**, **Surabaya `/surabaya`** | full | full | full (not proofread) | Text in `src/data/visit.ts` (id, en) and `src/data/b2b/<code>.ts`. Footer link labels for `/plan` and `/facts` in all 8 languages |
 | `/review-qr` | Indonesian only | none | none | Internal staff page, `noindex`, not in the sitemap, not linked. Intended |
 | `/404` | full | | | One page |
 
@@ -29,7 +29,7 @@ All 20 page types exist in all 8 languages (160 pages) plus `/404` and `/review-
 
 ## Known gaps (to improve)
 
-1. `/agent`, `/guide`, `/plan`, `/surabaya` and the headings of `/facts` in zh, ru, ko, fr, ja, hi show English. Reason: B2B pages, agents write to us in Indonesian or English, and the terms (commission, driver meal, minimum group, online down payment) are not decided yet. Translate after the owner fixes the terms, and only for languages whose agents write to us. Needs a pair-to-locale lookup like `tr()` or a `partner` block per locale file. Listed in `BACKLOG.md` §G.
+1. ~~`/agent`, `/guide`, `/plan`, `/surabaya`, `/facts` show English in zh, ru, ko, fr, ja, hi~~ **Done 2026-12-16:** all five pages are translated, text in `src/data/b2b/<code>.ts` (one file per language, same shape, checked by the types). Still open: the partner terms (commission, driver meal, minimum group) are not on the pages in any language until the owner decides; when added, they must be added to all eight languages.
 2. The "online down payment" wording exists only on `/agent` and `/guide`. `/group`, `/packages`, `/reserve` and `facilities.ts` still say "50% when you book" (in all 8 languages). Change the English string and the six locale files together.
 3. Native proofreading of zh, ru, ko, fr, ja, hi (`TODO.md` §3).
 4. `/zh` WhatsApp buttons open the WeChat dialog; other languages send an English WhatsApp message.
@@ -42,7 +42,7 @@ npm run build          # watch for "[i18n] missing <lang>" lines
 python scripts/check-i18n.py   # pages x languages, untranslated pages, stray Indonesian
 ```
 
-`scripts/check-i18n.py` reads `dist/`. Expected result today: findings only for `/agent` and `/guide` in the six added languages (the known gap 1). Anything else is new and should be fixed or added to this file with a reason. Keep its `SLUGS` list in step with `src/pages`.
+`scripts/check-i18n.py` reads `dist/`. Expected result today (2026-12-16): 0 findings. Anything else is new and should be fixed or added to this file with a reason. Keep its `SLUGS` list in step with `src/pages`.
 
 ## Rules for a new page or text
 

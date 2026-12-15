@@ -1,34 +1,24 @@
 // Answer pages in the words guests ask: /plan (sunset time, getting here, group evening) and /surabaya (group from Surabaya).
-// Indonesian and English only; other languages show the English text (see docs/I18N_COVERAGE.md).
+// Indonesian and English are written here; zh, ru, ko, fr, ja and hi are in src/data/b2b/<code>.ts (docs/I18N_COVERAGE.md).
 // Sources: sunset times calculated for Jimbaran (NOAA formula, 15th of each month, WITA, +/- 2 minutes);
 // drive times read on Google Maps on 2026-12-16 ("usual traffic", car). Times at sunset hour are slower. Dance 19:00 and
 // kitchen 23:00 are owner-confirmed (business-facts.md section F). Never add a fact that is not in those sources.
 import type { Locale } from "./i18n"
+import { b2b } from "./b2b"
+import { SUNSET, type Section, type VisitPage } from "./b2b/shared"
+
+export type { Section, VisitPage }
 
 export type VisitKey = "plan" | "surabaya"
 type Pair<T> = { id: T; en: T }
 const pick = <T>(p: Pair<T>, l: Locale): T => (l === "id" ? p.id : p.en)
-
-export type Section = { title: string; note?: string; kind: "table" | "steps" | "price"; rows?: [string, string][]; steps?: string[] }
-export type VisitPage = {
-  seo: { title: string; description: string }
-  label: string
-  title: string
-  sub: string
-  cta: string
-  wa: string
-  sections: Section[]
-  price: (min: string, max: string) => string
-  priceCta: string
-  faq: [string, string][]
-}
 
 export const SUNSET_CHECKED = "2026-12-16"
 const months = {
   id: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 }
-const sunset = ["18:45", "18:45", "18:34", "18:17", "18:07", "18:08", "18:15", "18:19", "18:16", "18:13", "18:19", "18:33"]
+const sunset = SUNSET
 const sunsetRows = (l: "id" | "en"): [string, string][] => months[l].map((m, i) => [m, sunset[i]])
 
 const drive = {
@@ -165,4 +155,8 @@ const pages: Record<VisitKey, Pair<VisitPage>> = {
   },
 }
 
-export const visitPage = (key: VisitKey, locale: Locale) => pick(pages[key], locale)
+export const visitPage = (key: VisitKey, locale: Locale): VisitPage => {
+  if (locale === "id" || locale === "en") return pick(pages[key], locale)
+  // Added languages: their own text, with the WhatsApp prefill in English (the team reads Indonesian and English).
+  return { ...b2b[locale][key], wa: pages[key].en.wa }
+}

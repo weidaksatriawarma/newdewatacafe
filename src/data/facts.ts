@@ -1,7 +1,9 @@
 // Text of the fact sheet page /facts: one plain page with every confirmed fact, so people and AI assistants can quote it.
-// Indonesian and English only; the other languages show the English headings (the facts themselves come from
+// Indonesian and English are written here; zh, ru, ko, fr, ja and hi are in src/data/b2b/<code>.ts (the facts themselves come from
 // facilities.ts and site.ts, which are translated). Update FACTS_UPDATED whenever a fact changes. See docs/I18N_COVERAGE.md.
 import type { Locale } from "./i18n"
+import { b2b } from "./b2b"
+import type { FactsText } from "./b2b/shared"
 
 /** Date the facts were last checked against docs/reference/business-facts.md. */
 export const FACTS_UPDATED = "2026-12-16"
@@ -74,4 +76,4 @@ const text: Pair<{
 /** Footer link label, translated for every language. */
 export const factsLabel: Record<Locale, string> = { id: "Fakta singkat", en: "Fact sheet", zh: "基本信息", ru: "Основные факты", ko: "기본 정보", fr: "Infos pratiques", ja: "基本情報", hi: "मुख्य जानकारी" }
 
-export const factsText = (locale: Locale) => pick(text, locale)
+export const factsText = (locale: Locale): FactsText => (locale === "id" || locale === "en" ? pick(text, locale) : b2b[locale].facts)

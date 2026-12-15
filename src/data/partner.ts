@@ -1,35 +1,16 @@
 // Text for the two partner pages: /agent (travel agents and organisers) and /guide (tour guides and drivers).
-// Indonesian and English only. The other languages show the English text (these pages are for the trade, who write to us in ID or EN).
+// Indonesian and English are written here; zh, ru, ko, fr, ja and hi are in src/data/b2b/<code>.ts.
 // Facts come from src/data/facilities.ts (confirmed by the owner 2026-12-06). Commission, free meals for drivers and guides,
 // group minimums and rate sheets are NOT decided by the owner yet: never state them here. See docs/CONTENT_MANIFEST.md §5.
 import { whatsappLink } from "./site"
 import { localeInfo, type Locale } from "./i18n"
+import { b2b } from "./b2b"
+import type { PartnerPage } from "./b2b/shared"
+
+export type { PartnerPage }
 
 type Pair<T> = { id: T; en: T }
 const pick = <T>(p: Pair<T>, l: Locale): T => (l === "id" ? p.id : p.en)
-
-export type PartnerPage = {
-  seo: { title: string; description: string }
-  title: string
-  sub: string
-  cta: string
-  factsTitle: string
-  facts: [string, string][]
-  stepsTitle: string
-  steps: string[]
-  sendTitle: string
-  send: string[]
-  sendNote: string
-  promiseTitle: string
-  promise: string[]
-  termsTitle: string
-  termsText: string
-  priceCta: string
-  faqTitle: string
-  faq: [string, string][]
-  otherTitle: string
-  otherCta: string
-}
 
 const agent: Pair<PartnerPage> = {
   id: {
@@ -237,7 +218,7 @@ const guide: Pair<PartnerPage> = {
 
 export const partner = { agent, guide }
 export type PartnerKey = keyof typeof partner
-export const partnerPage = (key: PartnerKey, locale: Locale) => pick(partner[key], locale)
+export const partnerPage = (key: PartnerKey, locale: Locale): PartnerPage => (locale === "id" || locale === "en" ? pick(partner[key], locale) : b2b[locale][key])
 
 /** WhatsApp message with a fill-in checklist, in Indonesian or English so the team can read it. */
 export function partnerMessage(key: PartnerKey, locale: Locale) {

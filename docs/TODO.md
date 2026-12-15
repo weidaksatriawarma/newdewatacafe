@@ -143,7 +143,8 @@ Items already in `PRIORITIES.md`, `LEAD_PLAN.md` or `BACKLOG.md` are only refere
 - [x] Grok tested 2026-12-16: we are not named (see `EVALUATION_LOG.md` §6.1)
 - [ ] Tests not run: Copilot (no consumer chat found), Claude (site blocked in the extension), DeepSeek, Qwen, Doubao, Dola
 - [ ] Google Trends and Search Console queries not read
-- [ ] `/plan`, `/surabaya`, `/agent`, `/guide`, `/facts` text in zh, ru, ko, fr, ja, hi (English now; see `I18N_COVERAGE.md`)
+- [x] `/plan`, `/surabaya`, `/agent`, `/guide`, `/facts` translated into zh, ru, ko, fr, ja, hi (2026-12-16, `src/data/b2b/`); keywords from `keywords-master.csv` and a new Autocomplete check per language
+- [ ] Native proofreading of those six languages (new pages included); Keyword Planner volume bands for fr, ja, hi and for the sunset and airport phrases (Autocomplete shows demand exists but gives no volume)
 - [ ] More origin-city pages (Jakarta, Bandung, Semarang, Jogja): only after `/surabaya` shows impressions or WhatsApp taps
 - [ ] `sameAs` TripAdvisor: after the listing is claimed (`site.social.tripadvisor`)
 - [ ] Owner tasks: more Google reviews, complete Google Business Profile, 10:00 vs 11:00 hours, find the 2.3 rating source, TripAdvisor, Bing Places, Apple Business Connect, listicle mentions, fix the recurring complaints
