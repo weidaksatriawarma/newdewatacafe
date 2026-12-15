@@ -138,7 +138,8 @@ Items already in `PRIORITIES.md`, `LEAD_PLAN.md` or `BACKLOG.md` are only refere
 **Not done, and why**
 - [ ] Partner terms on `/agent` and `/guide` (commission, free meal, minimum group): **owner decision, Weida asks the owner on WhatsApp** (draft in the chat 2026-12-16; row 1 above)
 - [ ] Online DP wording on `/group`, `/packages`, `/reserve`, `facilities.ts`: needs the English string and 6 locale files changed together
-- [ ] Ask Google and Bing to index `/facts`, `/plan`, `/surabaya`, `/agent`, `/guide` (Search Console URL inspection, Bing URL submission), run `node scripts/indexnow.mjs` after the deploy is live
+- [x] Deployed 2026-12-16 (commit `314293c`, all new pages return 200 on dewatacafe.com); `node scripts/indexnow.mjs` run: 160 URLs sent, HTTP 200
+- [ ] Ask Google to index `/facts`, `/plan`, `/surabaya`, `/agent`, `/guide`: Search Console URL inspection, "Request indexing" for each. **Blocked:** the `dewatacafe.com` property is not in the Google account active in Brave "Main" (that account lists agungweida.com and others). Weida opens the account that owns it (Brave profile "Hosting 2 Main"), or tells Claude when that profile is connected. Bing: IndexNow already sent; manual URL submission in Bing Webmaster Tools is optional
 - [ ] Tests not run: Copilot (no consumer chat found), Grok (needs Weida to click the Terms gate), Claude (site blocked in the extension), DeepSeek, Qwen, Doubao, Dola
 - [ ] Google Trends and Search Console queries not read
 - [ ] `/plan`, `/surabaya`, `/agent`, `/guide`, `/facts` text in zh, ru, ko, fr, ja, hi (English now; see `I18N_COVERAGE.md`)
