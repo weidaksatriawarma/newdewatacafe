@@ -85,7 +85,7 @@ Research methods used on 2026-12-16 and their limits: Google Autocomplete from t
 
 | Meta AI (logged in) | same Indonesian question | **No** | New Furama Seafood (5.0), Kampoeng Seafood (4.0), Bawang Merah, Jimbaran Bay Seafood (4.1), Menega Cafe (4.2), Pandan Sari Cafe (3.8) | Answer is a map list with local results; advice "book 2 to 3 days ahead" |
 | Copilot | not tested | n/a | | The logged-in Copilot opened the Microsoft 365 file-search product, no consumer chat found. Try bing.com or copilot.microsoft.com chat in a normal tab |
-| Grok | not tested | n/a | | Shows a Terms of Service update gate: Weida must click "Got it" himself (Claude does not accept terms) |
+| Grok (logged in, Fast mode, 2026-12-16) | same Indonesian question | **No** | Bawang Merah (top pick, 250-300 guests), Jukung Bali Seafood, Lia Cafe, Menega, Hatiku, Teba Cafe | Cited 25 sources; quoted group set prices Rp 125.000-350.000 per person and "arrive before 17:30, December sunset about 18:30-18:40" (matches our /plan). Offered to find WhatsApp contacts |
 | Claude (claude.ai) | not tested | n/a | | Site is blocked by the browser extension settings |
 
 Reading: when an assistant finds our site it uses our facts well. It does not find us on Gemini and Perplexity, where competitors have thousands of Google reviews (we have 73) and are in listicles and TripAdvisor. This matches the two-doors study (`GEO_AI_RECOMMENDATION.md` §1). Re-run the same four tests monthly; add a column per date.
