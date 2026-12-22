@@ -4,7 +4,7 @@ export {}
 
 type Row = Record<string, string | number | boolean | undefined>
 declare global {
-  interface Window { dataLayer: Row[]; ndcTrack: (event: string, params?: Row) => void }
+  interface Window { dataLayer: Row[]; ndcTrack: (event: string, params?: Row) => void; ndcTag: (url: string) => string }
 }
 
 const AI_HOSTS: Record<string, string> = {
@@ -28,6 +28,8 @@ function classify(): { entry: string; ai: string; refHost: string } {
   const refHost = host(ref)
   // Google Ads auto-tagging adds gclid (or gbraid/wbraid): without this a paid click counts as organic Google.
   if (["gclid", "gbraid", "wbraid"].some((k) => q.has(k))) return { entry: "ads:google", ai: "", refHost }
+  // Other paid links (Meta, TikTok) say so in utm_medium.
+  if (/cpc|ppc|paid|ads/i.test(q.get("utm_medium") ?? "")) return { entry: `ads:${utm || "lain"}`, ai: "", refHost }
   if (refHost === location.hostname) return { entry: "", ai: "", refHost: "" }
   const aiFromHost = AI_HOSTS[refHost] ?? ""
   const aiFromUtm = AI_UTM.find((a) => utm.includes(a)) ?? ""
@@ -66,6 +68,35 @@ window.ndcTrack = (event, params = {}) => {
 
 // Once per visit: tell GA which AI assistant (or other source) sent the visitor, as an event-scoped dimension.
 if (announce) window.ndcTrack("traffic_entry", { ai_assistant: first.ai || undefined, referrer_host: first.refHost || undefined })
+
+// Every WhatsApp message ends with where the visitor came from, so staff can tell paid ("Iklan") from unpaid ("Website").
+function sourceLines() {
+  let click = ""
+  try { // stored by ads.ts only after consent, valid 90 days
+    const [id, at] = JSON.parse(localStorage.getItem("ndc-gclid") ?? "[]") as [string?, number?]
+    if (id && Date.now() - (at ?? 0) < 90 * 864e5) click = id
+  } catch { /* storage blocked */ }
+  const [kind, name = ""] = (click ? "ads:google" : entry).split(":")
+  const label =
+    kind === "ads" ? `Iklan ${name === "google" ? "Google" : name}`
+    : kind === "direct" ? "Website (langsung)"
+    : kind === "maps" ? "Website (Google Maps)"
+    : `Website (${kind === "organic" ? "pencarian " : kind === "ai" ? "AI " : kind === "campaign" ? "link " : ""}${name})`
+  return `Sumber: ${label}` + (click ? `\nKode iklan: ${click}` : "")
+}
+
+window.ndcTag = (url) => {
+  const u = new URL(url, location.href)
+  const text = u.searchParams.get("text") ?? ""
+  if (u.hostname !== "wa.me" || text.includes("Sumber: ")) return url
+  u.searchParams.set("text", `${text}\n\n${sourceLines()}`.trim())
+  return u.href
+}
+// Capture phase: runs before the browser follows the link, after any page script has rewritten it.
+document.addEventListener("click", (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="wa.me/"]')
+  if (a) a.href = window.ndcTag(a.href)
+}, true)
 
 const social = (h: string) => ["instagram", "youtube", "tiktok", "facebook", "tripadvisor"].find((n) => h.includes(n))
 

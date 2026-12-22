@@ -134,3 +134,7 @@ In reports: `generate_lead` by `cta` (`links-whatsapp`, `links-group`, `links-ro
 - After Allow on an ad visit, `gclid` is kept 90 days in the browser (`ndc-gclid`) and written into the WhatsApp message as `Kode iklan: ...` (`src/scripts/ads.ts`). Declined or no answer: nothing is stored or added. Disclosed on the privacy page in all languages.
 - Staff copy the code into the lead sheet. For each paid deposit, add a row to the upload file: `Google Click ID, Conversion Name, Conversion Time (yyyy-MM-dd HH:mm:ss, +0800), Conversion Value, IDR`. Upload weekly in Google Ads > Goals > Conversions > Uploads. Never put names or phone numbers in the file.
 - Keep the deposit conversion action Secondary until there is enough data.
+
+### Source line in every WhatsApp message, added 2026-12-23
+
+`src/scripts/track.ts` appends `Sumber: ...` to every website WhatsApp link and to the booking form. `Iklan Google` / `Iklan <utm_source>` = paid; `Website (...)` = unpaid. It reads the visit's source (kept for the browser tab); with ad consent the stored click ID keeps it `Iklan Google` for 90 days and adds `Kode iklan`. Not covered: WeChat QR, phone calls, chats that do not start on the website. Declined visitors who come back later show as unpaid.
