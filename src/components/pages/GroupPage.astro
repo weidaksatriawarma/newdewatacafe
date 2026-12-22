@@ -27,10 +27,10 @@ const vids = videos.filter((v) => v.status === "ok" || import.meta.env.PUBLIC_SH
 <PageHero title={c.gr.title} sub={c.gr.sub} />
 
 <section class="mx-auto max-w-7xl px-5">
-  <div class="reveal overflow-hidden rounded-4xl">
+  <div class="overflow-hidden rounded-4xl">
     <Picture src={images.heroGroup.src} alt={tr(images.heroGroup.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1080, 1440]} sizes="(min-width: 1280px) 1240px, 100vw" loading="eager" fetchpriority="high" quality="mid" class="aspect-[4/3] w-full object-cover object-[50%_55%] md:aspect-[16/8]" />
   </div>
-  <div class="reveal mt-8"><CtaButton full href={pagePath(locale, "reserve") + "?type=group"} label={c.gr.cta} variant="dark" cta="group-form" /></div>
+  <div class="mt-8"><CtaButton full href={pagePath(locale, "reserve") + "?type=group"} label={c.gr.cta} variant="dark" cta="group-form" /></div>
 </section>
 
 <!-- Answer-first block: plain facts that search and AI assistants can quote. Confirmed facts only. -->

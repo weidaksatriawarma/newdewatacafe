@@ -327,3 +327,4 @@ Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; ac
 - `/agent/` (ID) now links to `/mitra/`.
 - `/group/` hero image: 480/1080 px sizes and high fetch priority (ads landing page; mobile LCP was 3.7 s in a throttled headless test).
 - Videos load their poster only near the screen (`AutoVideo.astro`); on `/group/` five posters competed with the first photo.
+- No fade-in on the page title and the `/group/` top photo: they stayed invisible until the script ran (PageSpeed mobile LCP 3.2 s).
