@@ -325,3 +325,4 @@ Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; ac
 - Every WhatsApp message now ends with `Sumber:` (paid vs unpaid); tested in headless Chrome for direct, Google, Maps, Instagram, ChatGPT, Google ad and Meta ad. Lead sheet got a `Sumber` column.
 - New `docs/GOOGLE_ADS.md` (campaign, keywords, research, rules) and `docs/ads/weekly-log.csv`. Account (approved by Weida): +3 keywords, +12 negatives, +6 sitelinks, +5 callouts.
 - `/agent/` (ID) now links to `/mitra/`.
+- `/group/` hero image: 480/1080 px sizes and high fetch priority (ads landing page; mobile LCP was 3.7 s in a throttled headless test).
