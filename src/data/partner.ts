@@ -237,3 +237,33 @@ export function partnerMessage(key: PartnerKey, locale: Locale) {
 }
 
 export const partnerWhatsapp = (key: PartnerKey, locale: Locale) => whatsappLink(partnerMessage(key, locale))
+
+// /mitra: Indonesian only, for travel agents and bus operators in Java. A shareable page; the other languages use /agent.
+export const mitra: PartnerPage = {
+  seo: {
+    title: "Kerja Sama Travel Agent & PO Bus Jawa | New Dewata Cafe Jimbaran",
+    description: "Untuk travel agent dan PO bus dari Jawa yang membawa rombongan ke Bali: makan malam di pantai Jimbaran, sampai 800 tamu, parkir 20 bus besar, halal, musala. Hubungi lewat WhatsApp.",
+  },
+  title: "Mitra dari Jawa.",
+  sub: "Travel agent dan PO bus: titipkan makan malam rombongan Anda di pantai Jimbaran.",
+  cta: "Hubungi via WhatsApp",
+  factsTitle: "Siap untuk rombongan",
+  facts: agent.id.facts,
+  stepsTitle: "Caranya",
+  steps: agent.id.steps,
+  sendTitle: "Kirim ini lewat WhatsApp",
+  send: ["Nama travel atau PO bus dan kota asal", "Tanggal dan jam tiba di Bali", "Jumlah tamu dan jumlah bus", "Budget per orang", "Rencana rombongan per bulan atau musim"],
+  sendNote: agent.id.sendNote,
+  promiseTitle: agent.id.promiseTitle,
+  promise: agent.id.promise,
+  termsTitle: "Kerja sama",
+  termsText: "Harga rombongan dan skema kerja sama dibahas langsung lewat WhatsApp.",
+  priceCta: agent.id.priceCta,
+  faqTitle: "Pertanyaan mitra",
+  faq: agent.id.faq,
+  otherTitle: "Agen dari luar Jawa?",
+  otherCta: "Lihat halaman agen",
+}
+export const mitraWhatsapp = whatsappLink(
+  "Halo New Dewata Cafe, kami ingin bekerja sama untuk rombongan dari Jawa.\nNama travel / PO bus:\nKota asal:\nTanggal dan jam tiba:\nJumlah tamu:\nJumlah bus:\nBudget per orang:",
+)

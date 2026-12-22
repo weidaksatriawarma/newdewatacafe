@@ -9,7 +9,7 @@ import { site } from "@/data/site"
 import { links } from "@/data/links"
 import ConsentBar from "@/components/site/ConsentBar.astro"
 import WeChatDialog from "@/components/site/WeChatDialog.astro"
-import { adsOn, STATS_KEY } from "@/lib/ads"
+import { adsOn, ADS_KEY, STATS_KEY } from "@/lib/ads"
 import LanguageHint from "@/components/site/LanguageHint.astro"
 import { facilities } from "@/data/facilities"
 import { perPersonPrices } from "@/lib/seo"
@@ -105,7 +105,7 @@ const schema = {
     <!-- Bing Webmaster Tools ownership (added 2026-12-08). Keep it, or Bing unverifies the site. -->
     <meta name="msvalidate.01" content="48AA1412CED8A0F730A914F38494CF5E" />
     {gtmId && (
-      <script is:inline define:vars={{ gtmId, eea, statsKey: STATS_KEY }}>
+      <script is:inline define:vars={{ gtmId, eea, statsKey: STATS_KEY, adsKey: ADS_KEY, adsOn }}>
         window.dataLayer = window.dataLayer || []
         function gtag() { dataLayer.push(arguments) }
         // Visitor switched statistics off on the privacy page: load no Google tag at all.
@@ -114,6 +114,8 @@ const schema = {
         // Consent Mode v2: analytics on, ads off. Visitors in the EEA, UK and Switzerland start denied (cookieless pings only).
         gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", region: eea })
         gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" })
+        // A visitor who already pressed Allow: say so before gtm.js is queued, or the first tags of every page run as denied.
+        try { if (adsOn && localStorage.getItem(adsKey) === "yes") gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" }) } catch (e) {}
         ;if (!off) {
           // Events queue in dataLayer from the start. The Google scripts (300 KB) wait until the page has
           // finished loading, or the first touch or key press, whichever comes first (phone speed).

@@ -1,13 +1,13 @@
 ---
-// Paid-search landing page: one offer, one action (WhatsApp), no site navigation. Offer order: outcome, price,
-// proof, what you get, how little you have to do, objections, action.
+// Paid-search landing page: one action (WhatsApp), no site navigation. The booking block does the work for the guest:
+// pick a set, guests and date, see the total, send a complete message.
 import { Picture } from "astro:assets"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Tick02Icon, StarIcon, Clock01Icon, Sun03Icon } from "@hugeicons/core-free-icons"
+import { Tick02Icon, StarIcon, Clock01Icon, Sun03Icon, Money03Icon } from "@hugeicons/core-free-icons"
 import CtaButton from "@/components/site/CtaButton.astro"
 import FaqList from "@/components/site/FaqList.astro"
 import StickyBar from "@/components/site/StickyBar.astro"
-import { adsLanding, adsLandingSets } from "@/data/ads-landing"
+import { adsLanding, adsLandingSets, adsCoupleSet, taxFactor } from "@/data/ads-landing"
 import { t, pagePath } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 import { images, setImages } from "@/data/gallery"
@@ -18,11 +18,18 @@ import { tr } from "@/data/tr"
 const { locale } = Astro.props as { locale: "id" | "en" }
 const c = t[locale]
 const p = adsLanding[locale]
-const offers = adsLandingSets.flatMap((id) => packageSets.filter((s) => s.id === id))
-const perPax = offers.filter((s) => s.basis?.en === "/pax").map((s) => s.priceIdr)
-const from = perPax.length ? p.from(formatIdr(Math.min(...perPax))) : null
+const sets = adsLandingSets.flatMap((id) => packageSets.filter((s) => s.id === id))
+const couple = packageSets.find((s) => s.id === adsCoupleSet)
+const from = sets.length ? p.from(formatIdr(Math.min(...sets.map((s) => s.priceIdr)))) : null
+const moments = [images.hero, images.heroLobster, images.heroCouple]
+const proof = [
+  { icon: Clock01Icon, text: c.footer.hours },
+  { icon: Sun03Icon, text: c.h.proof.dance },
+  { icon: Money03Icon, text: site.payments.join(", ") },
+]
 const wrap = "mx-auto max-w-7xl px-5"
 const h2 = "text-balance text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter"
+const round = "grid size-14 shrink-0 place-items-center rounded-full border text-2xl transition-colors hover:bg-muted active:scale-95"
 ---
 
 <header class={`${wrap} flex h-16 items-center justify-between gap-4`}>
@@ -30,83 +37,120 @@ const h2 = "text-balance text-[clamp(2rem,5vw,4rem)] font-semibold leading-none 
   <a href={site.phone.tel} data-cta="ads-header-call" class="inline-flex min-h-11 items-center text-base underline underline-offset-4">{p.call}<span class="max-sm:hidden">&nbsp;{c.phoneDisplay}</span></a>
 </header>
 
-<section data-hero class="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-black text-white">
-  <Picture src={images.hero.src} alt={tr(images.hero.alt, locale)} formats={["avif", "webp"]} widths={[640, 828, 1080, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
-  <div class={`${wrap} w-full py-14`}>
-    <h1 class="max-w-5xl text-balance text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-[.95] tracking-tighter">{p.title}</h1>
-    {from && <p class="mt-5 text-xl font-medium md:text-2xl">{from}</p>}
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <CtaButton full href={whatsappLink(p.wa)} label={p.cta} variant="photo" cta="ads-hero" large />
-      <CtaButton full href="#sets" label={p.see} variant="ghost" large />
+<section data-hero class="bg-black text-white">
+  <div class="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+    <div class="relative h-[34svh] min-h-56 lg:order-2 lg:h-auto">
+      <Picture src={images.heroTable23.src} alt={tr(images.heroTable23.alt, locale)} formats={["avif", "webp"]} widths={[640, 828, 1080, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="absolute inset-0 size-full object-cover" />
     </div>
-    <ul class="mt-8 flex flex-col gap-3 text-base sm:flex-row sm:flex-wrap sm:gap-x-8">
-      <li class="flex items-center gap-2"><HugeiconsIcon icon={StarIcon} size={20} strokeWidth={1.6} /><a href={site.mapsUrl} target="_blank" rel="noopener" data-cta="ads-rating" class="underline underline-offset-4">{site.google.rating} / 5 · {p.rating(site.google.count)}</a></li>
-      <li class="flex items-center gap-2"><HugeiconsIcon icon={Clock01Icon} size={20} strokeWidth={1.6} />{c.footer.hours}</li>
-      <li class="flex items-center gap-2"><HugeiconsIcon icon={Sun03Icon} size={20} strokeWidth={1.6} />{c.h.proof.dance}</li>
-    </ul>
+    <div class="flex flex-col justify-center px-5 py-10 lg:px-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))] lg:pr-12">
+      <h1 class="text-balance text-[clamp(2.4rem,5.2vw,5rem)] font-semibold leading-[.95] tracking-tighter">{p.title}</h1>
+      {from && <p class="mt-5 text-lg text-white/80 md:text-xl">{from}</p>}
+      <div class="mt-7"><CtaButton full href={whatsappLink(p.wa)} label={p.cta} variant="photo" cta="ads-hero" large /></div>
+      <a href="#pesan" class="mt-3 inline-flex min-h-11 items-center self-start text-base underline underline-offset-4">{p.calc}</a>
+    </div>
   </div>
 </section>
 
-<section id="sets" class={`${wrap} scroll-mt-4 py-20 md:py-32`}>
-  <h2 class={h2}>{p.offerTitle}</h2>
-  <p class="mt-4 text-lg text-muted-foreground">{p.offerSub}</p>
-  <ul class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    {offers.map((s) => (
-      <li class="flex flex-col overflow-hidden rounded-4xl border">
-        {setImages[s.id] && <Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[360, 640]} sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />}
-        <div class="flex grow flex-col p-6">
-          <h3 class="text-xl font-semibold tracking-tight">{s.name}</h3>
-          <p class="mt-2 text-3xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}<span class="text-base font-normal text-muted-foreground">{s.basis && tr(s.basis, locale)}</span></p>
-          <p class="text-sm text-muted-foreground">{c.packages.tax}</p>
-          <ul class="mt-5 grid gap-2">
+<section class="border-b">
+  <ul class={`${wrap} flex flex-col gap-4 py-8 text-base md:flex-row md:flex-wrap md:justify-between md:gap-8`}>
+    <li class="flex items-center gap-3"><HugeiconsIcon icon={StarIcon} size={22} strokeWidth={1.6} /><a href={site.mapsUrl} target="_blank" rel="noopener" data-cta="ads-rating" class="underline underline-offset-4">{site.google.rating} / 5 · {p.rating(site.google.count)}</a></li>
+    {proof.map((x) => <li class="flex items-center gap-3"><HugeiconsIcon icon={x.icon} size={22} strokeWidth={1.6} />{x.text}</li>)}
+  </ul>
+</section>
+
+<section id="pesan" class={`${wrap} scroll-mt-4 py-20 md:py-32`} data-book data-message={p.waBook} data-number={site.whatsappNumber} data-tax={taxFactor}>
+  <h2 class={h2}>{p.bookTitle}</h2>
+  <div class="mt-10 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-12">
+    <div class="grid gap-8">
+      <fieldset>
+        <legend class="mb-3 text-base text-muted-foreground">{p.pickSet}</legend>
+        <div class="grid gap-2">
+          {sets.map((s, i) => (
+            <label class="flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-2xl border px-5 py-3 transition-colors has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50">
+              <input type="radio" name="set" value={s.id} data-name={s.name} data-price={s.priceIdr} checked={i === 0} class="sr-only" />
+              <span class="text-lg font-medium">{s.name}</span>
+              <span class="text-lg font-semibold whitespace-nowrap">{formatIdr(s.priceIdr)}<span class="text-base font-normal opacity-70">{s.basis && tr(s.basis, locale)}</span></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label for="ads-guests" class="mb-3 block text-base text-muted-foreground">{p.guests}</label>
+          <div class="flex items-center gap-2">
+            <button type="button" data-step="-1" aria-label={p.less} class={round}>−</button>
+            <input id="ads-guests" type="number" inputmode="numeric" min="1" max="800" value="2" class="h-14 w-full min-w-0 rounded-full border bg-transparent text-center text-2xl font-semibold tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+            <button type="button" data-step="1" aria-label={p.more} class={round}>+</button>
+          </div>
+        </div>
+        <div>
+          <label for="ads-date" class="mb-3 block text-base text-muted-foreground">{p.date}</label>
+          <input id="ads-date" type="date" class="h-14 w-full rounded-full border bg-transparent px-5 text-base" />
+        </div>
+      </div>
+      <div class="border-t pt-6">
+        <p class="text-base text-muted-foreground">{p.total}</p>
+        <output data-total aria-live="polite" class="block text-[clamp(2.4rem,7vw,4rem)] font-semibold leading-tight tracking-tighter tabular-nums">{sets[0] && formatIdr(Math.round(sets[0].priceIdr * 2 * taxFactor))}</output>
+        <p class="text-base text-muted-foreground">{p.totalNote}</p>
+        <div class="mt-6"><CtaButton href={whatsappLink(p.wa)} label={p.send} variant="dark" cta="ads-book" class="w-full justify-between" large /></div>
+        <p class="mt-4 text-base text-muted-foreground">{p.terms}</p>
+      </div>
+    </div>
+    <div class="lg:sticky lg:top-8">
+      {sets.map((s, i) => (
+        <div data-panel={s.id} hidden={i !== 0} class="overflow-hidden rounded-4xl border">
+          {setImages[s.id] && <Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1080]} sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />}
+          <ul class="grid gap-2 p-6">
             {[...s.lines.map((l) => setLine(l, locale)), tr(s.includes, locale)].map((line) => (
-              <li class="flex gap-2"><HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} className="mt-1 shrink-0" /><span>{line}</span></li>
+              <li class="flex gap-2 text-lg"><HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} className="mt-1.5 shrink-0" /><span>{line}</span></li>
             ))}
           </ul>
-          <div class="mt-auto pt-6"><CtaButton href={whatsappLink(p.waSet(s.name))} label={p.pick} variant="dark" cta="ads-set" class="w-full justify-between" /></div>
         </div>
+      ))}
+    </div>
+  </div>
+  {couple && (
+    <p class="mt-10 border-t pt-6 text-lg">
+      <a href={whatsappLink(p.waSet(couple.name))} data-cta="ads-couple" class="inline-flex min-h-11 items-center underline underline-offset-4">{p.couple} · {formatIdr(couple.priceIdr)}{couple.basis && tr(couple.basis, locale)}</a>
+    </p>
+  )}
+</section>
+
+<section class={`${wrap} pb-20 md:pb-32`}>
+  <h2 class={h2}>{p.momentsTitle}</h2>
+  <ul class="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:px-0">
+    {moments.map((img) => (
+      <li class="relative aspect-[3/4] w-[78vw] shrink-0 snap-center overflow-hidden rounded-4xl md:w-auto">
+        <Picture src={img.src} alt={tr(img.alt, locale)} formats={["avif", "webp"]} widths={[480, 768, 1024]} sizes="(min-width: 768px) 33vw, 78vw" class="absolute inset-0 size-full object-cover" />
       </li>
     ))}
   </ul>
-  <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-xl font-medium">{p.other}</p>
-    <CtaButton full href={whatsappLink(p.wa)} label={p.otherCta} variant="light" class="border" cta="ads-other" />
-  </div>
 </section>
 
 <section class="border-y bg-muted/40">
   <div class={`${wrap} py-20 md:py-28`}>
-    <h2 class={h2}>{c.h.howTitle}</h2>
-    <ol class="mt-10 grid gap-4 md:grid-cols-4">
-      {c.h.how.map((step, i) => (
-        <li class="rounded-4xl border bg-background p-6"><span class="text-base text-muted-foreground">{i + 1}</span><p class="mt-2 text-xl font-semibold tracking-tight">{step}</p></li>
-      ))}
-    </ol>
-    <p class="mt-8 text-muted-foreground">{c.h.season}</p>
+    <h2 class={h2}>{c.h.revTitle}</h2>
+    <ul class="mt-10 grid gap-4 md:grid-cols-3">
+      {homeReviews.slice(0, 3).map((r) => {
+        const v = localizeReview(r, locale)
+        return (
+          <li class="rounded-4xl border bg-background p-7">
+            <figure class="flex h-full flex-col">
+              <blockquote class="text-xl font-medium leading-snug">“{v.text}”</blockquote>
+              {v.original && <p lang={v.original.lang} class="mt-4 text-base text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
+              <figcaption class="mt-auto pt-6 text-base text-muted-foreground">{tr(r.source, locale)}</figcaption>
+            </figure>
+          </li>
+        )
+      })}
+    </ul>
   </div>
 </section>
 
 <section class={`${wrap} py-20 md:py-32`}>
-  <h2 class={h2}>{c.h.revTitle}</h2>
-  <ul class="mt-10 grid gap-4 md:grid-cols-3">
-    {homeReviews.slice(0, 3).map((r) => {
-      const v = localizeReview(r, locale)
-      return (
-        <li class="rounded-4xl border p-7">
-          <figure class="flex h-full flex-col">
-            <blockquote class="text-xl font-medium leading-snug">“{v.text}”</blockquote>
-            {v.original && <p lang={v.original.lang} class="mt-4 text-base text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
-            <figcaption class="mt-auto pt-6 text-base text-muted-foreground">{tr(r.source, locale)}</figcaption>
-          </figure>
-        </li>
-      )
-    })}
-  </ul>
-</section>
-
-<section class={`${wrap} pb-20 md:pb-32`}>
   <h2 class={h2}>{c.h.faqTitle}</h2>
   <div class="mt-8 max-w-3xl"><FaqList items={[...c.h.faq, c.faqAll[11]]} /></div>
+  <p class="mt-6 text-muted-foreground">{c.h.season}</p>
 </section>
 
 <section class="bg-foreground text-background">
@@ -128,3 +172,40 @@ const h2 = "text-balance text-[clamp(2rem,5vw,4rem)] font-semibold leading-none 
 </footer>
 
 <StickyBar locale={locale} hideOnHero message={p.wa} />
+
+<script>
+  // Booking block: estimate and WhatsApp message, built in the browser. Without JavaScript the button sends the plain message.
+  import { formatIdr } from "@/data/menu"
+
+  const box = document.querySelector<HTMLElement>("[data-book]")
+  if (box) {
+    const guests = box.querySelector<HTMLInputElement>("#ads-guests")!
+    const date = box.querySelector<HTMLInputElement>("#ads-date")!
+    const link = box.querySelector<HTMLAnchorElement>('[data-cta="ads-book"]')!
+    const total = box.querySelector<HTMLOutputElement>("[data-total]")!
+    date.min = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date())
+    // Once the guest has touched the block, the floating WhatsApp button sends the same filled message.
+    let touched = false
+    const update = () => {
+      const set = box.querySelector<HTMLInputElement>('input[name="set"]:checked')
+      if (!set) return
+      const n = Math.min(800, Math.max(1, Math.round(Number(guests.value)) || 1))
+      const sum = formatIdr(Math.round(Number(set.dataset.price) * n * Number(box.dataset.tax)))
+      total.value = sum
+      const day = date.value ? date.value.split("-").reverse().join("/") : ""
+      const text = (box.dataset.message ?? "").replace("{set}", set.dataset.name ?? "").replace("{date}", day).replace("{guests}", String(n)).replace("{total}", sum)
+      link.href = `https://wa.me/${box.dataset.number}?text=${encodeURIComponent(text)}`
+      const sticky = document.querySelector<HTMLAnchorElement>('[data-cta="sticky-whatsapp"]')
+      if (touched && sticky) sticky.href = link.href
+      box.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== set.value })
+    }
+    const act = () => { touched = true; update() }
+    box.addEventListener("input", act)
+    box.addEventListener("change", act)
+    box.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
+      b.addEventListener("click", () => { guests.value = String(Math.min(800, Math.max(1, (Number(guests.value) || 1) + Number(b.dataset.step)))); act() }),
+    )
+    guests.addEventListener("blur", () => { guests.value = String(Math.min(800, Math.max(1, Math.round(Number(guests.value)) || 1))); update() })
+    update()
+  }
+</script>

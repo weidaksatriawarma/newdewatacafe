@@ -1,0 +1,8 @@
+---
+import Layout from "@/layouts/main.astro"
+import Page from "@/components/pages/PartnerPage.astro"
+import { mitra } from "@/data/partner"
+import { faqSchema } from "@/lib/seo"
+---
+
+<Layout locale="id" path="/mitra/" landing="mitra" title={mitra.seo.title} description={mitra.seo.description} schema={[faqSchema(mitra.faq.map(([q, a]) => [q, a, true] as const))]}><Page locale="id" kind="mitra" /></Layout>

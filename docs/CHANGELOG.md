@@ -305,3 +305,19 @@ Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; ac
 - Home hero GoFood button hidden (`site.gofood.showInHero`). It stays on Menu, Contact, Links and in the footer.
 - `gclid`/`gbraid`/`wbraid` now counts as `ads:google` instead of organic Google.
 - Still needed before spending: Google Ads ID and conversion label (`docs/ANALYTICS.md` §7). Pushed to `main` 2026-12-23.
+
+## 2026-12-23. Google Ads conversion tracking on; landing page rebuilt
+
+- Conversion action `WhatsApp chat - website` (Contact, count one) in Ads account 512-138-3752; `PUBLIC_GOOGLE_ADS_ID` and `PUBLIC_GOOGLE_ADS_LEAD_LABEL` set in Workers Builds and deployed. The consent bar now shows. Not yet verified with a real conversion.
+- Landing page: booking block (set, guests, date, estimated total incl. 17%) that writes the WhatsApp message. Built and checked locally, not pushed.
+
+## 2026-12-23. Consent order fix and lead tracking test (not pushed)
+
+- Returning visitors who had pressed Allow: the consent update is now queued before `gtm.js` (`src/layouts/main.astro`), so the first tags of a page no longer run as denied.
+- Click test on all 164 built pages: 1,138 WhatsApp links and 69 WeChat buttons each pushed exactly one `generate_lead`.
+- Clean headless Chrome: one click = one GA4 `generate_lead` and one Ads conversion, `gcs=G111` after Allow. GA4 Realtime showed the 3 test leads (localhost test traffic, 2026-12-23).
+- Google Ads (approved by Weida): `WhatsApp chat - website` set to Secondary, so `generate_lead` (GA4) is the only primary lead action for a WhatsApp click.
+- `Contact Us` (page load of /contact) was Primary; now Secondary (see below).
+
+- New `/mitra/` (Indonesian only): partner page for Java travel agents and bus operators, one WhatsApp action, no commission claims. Not pushed.
+- Deposit tracking: ad click ID added to the WhatsApp message after consent (tested in headless Chrome). Google Ads (approved by Weida): upload conversion `DP masuk` created as Secondary (customer data policy box ticked), `Contact Us` set to Secondary.

@@ -55,13 +55,49 @@ function googleAds(id: string) {
   gtag("config", id)
 }
 
+// Offline conversions (docs/ANALYTICS.md §7): the Google click ID travels in the WhatsApp message, so the restaurant can
+// report a paid deposit to Google Ads later. No backend. Runs only after the visitor allowed ad cookies.
+const CLICK_KEY = "ndc-gclid"
+const KEEP = 90 * 864e5 // Google accepts a click ID for 90 days
+function clickId() {
+  const fresh = new URLSearchParams(location.search).get("gclid")
+  try {
+    if (fresh) localStorage.setItem(CLICK_KEY, JSON.stringify([fresh, Date.now()]))
+    const [id, at] = JSON.parse(localStorage.getItem(CLICK_KEY) ?? "[]") as [string?, number?]
+    return id && Date.now() - (at ?? 0) < KEEP ? id : ""
+  } catch {
+    return fresh ?? ""
+  }
+}
+
+function tagWhatsapp() {
+  const id = clickId()
+  if (!id) return
+  const tag = (url: string) => {
+    const u = new URL(url)
+    const text = u.searchParams.get("text")
+    if (u.hostname !== "wa.me" || !text || text.includes(id)) return url
+    u.searchParams.set("text", `${text}\n\nKode iklan: ${id}`)
+    return u.href
+  }
+  ;(window as unknown as { ndcTag: (url: string) => string }).ndcTag = tag // the booking form opens WhatsApp from script
+  // Capture phase: runs before the browser follows the link, after any page script has rewritten it.
+  document.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="wa.me/"]')
+    if (a) a.href = tag(a.href)
+  }, true)
+}
+
 let started = false
 export function startAds() {
   if (started) return
   started = true
   if (ads.meta) meta(ads.meta)
   if (ads.tiktok) tiktok(ads.tiktok)
-  if (ads.google) googleAds(ads.google)
+  if (ads.google) {
+    googleAds(ads.google)
+    tagWhatsapp()
+  }
 
   // track.ts announces every event. A WhatsApp tap is "Contact"; a sent booking form is a lead.
   window.addEventListener("ndc:track", (e) => {

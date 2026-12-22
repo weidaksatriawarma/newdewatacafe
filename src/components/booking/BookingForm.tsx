@@ -75,7 +75,10 @@ export default function BookingForm({ locale, sets, text: c, message: out, intl 
         setTouched(true)
         if (!valid) return
         // Only the booking type and guest count are reported, never the name, notes or message.
-        const go = () => { window.location.href = bookingLink(preview) }
+        const go = () => {
+          const url = bookingLink(preview)
+          window.location.href = (window as unknown as { ndcTag?: (u: string) => string }).ndcTag?.(url) ?? url
+        }
         const w = window as unknown as { ndcTrack?: (e: string, p?: Record<string, string | number | boolean>) => void }
         if (w.ndcTrack) {
           w.ndcTrack("generate_lead", { method: "whatsapp_form", cta: "booking-form", booking_type: type || "none", guests, has_package: pack !== "" })

@@ -128,3 +128,9 @@ Page: `/links/` (Indonesian, also `/en/links/` and the other languages). Use **t
 | Printed card or table QR | `https://dewatacafe.com/links/?utm_source=qr&utm_medium=offline&utm_campaign=table` |
 
 In reports: `generate_lead` by `cta` (`links-whatsapp`, `links-group`, `links-romantic`) and `entry_source` (`campaign:instagram`...). The Google Business Profile should keep the plain home page address, not this one.
+
+### Deposit (offline) conversions, added 2026-12-23
+
+- After Allow on an ad visit, `gclid` is kept 90 days in the browser (`ndc-gclid`) and written into the WhatsApp message as `Kode iklan: ...` (`src/scripts/ads.ts`). Declined or no answer: nothing is stored or added. Disclosed on the privacy page in all languages.
+- Staff copy the code into the lead sheet. For each paid deposit, add a row to the upload file: `Google Click ID, Conversion Name, Conversion Time (yyyy-MM-dd HH:mm:ss, +0800), Conversion Value, IDR`. Upload weekly in Google Ads > Goals > Conversions > Uploads. Never put names or phone numbers in the file.
+- Keep the deposit conversion action Secondary until there is enough data.
