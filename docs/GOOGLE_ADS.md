@@ -88,3 +88,21 @@ The lead sheet with guest names stays with the owner, outside this repository.
 | 2026-12-23 | Conversion roles set; `DP masuk` created | Avoid double counting; measure money |
 | 2026-12-23 | `Nama Restoran` enabled; Java +20% | Brand searchers are close to booking; owner market data |
 | 2026-12-23 | +3 keywords, +12 negatives, +11 assets | Planner volume; block competitor and non-dinner searches; larger ads |
+
+## 8. Before launch: checked 2026-12-23
+
+Hypothesis to test in week 1: with a faster `/group/`, more ad visitors stay long enough to open WhatsApp (compare `generate_lead` per click across pages).
+
+- All sitelink URLs and ad landing pages return 200.
+- Ad claims (800 guests, 20 buses, musala, halal, daily Balinese dance) match `reference/business-facts.md`.
+- Mobile load of the main photo, one headless test run each (390 px, slowed CPU and network), not field data:
+
+| Page | Before | After |
+|---|---|---|
+| `/` | 2,17 s | 1,70 s (no change made; run-to-run variation) |
+| `/packages/` | 2,55 s | 2,57 s |
+| `/group/` | 3,97 s | 1,28–1,66 s (video posters now load later) |
+
+- Assets were "Under review". Ad review status could not be read (table did not load).
+
+**Still open before enabling:** ads show Eligible; test one WhatsApp button on a real phone; check `generate_lead` in GA4 Realtime; name who answers chats; finish advertiser verification tasks in Admin; then enable only `NDC | Search | Indonesia | Rombongan`.
