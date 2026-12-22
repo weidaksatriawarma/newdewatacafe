@@ -3,9 +3,23 @@
 const { src, poster, label, class: cls = "" } = Astro.props as { src: string; poster: string; label: string; class?: string }
 ---
 
-<video data-autovideo muted loop playsinline controls preload="metadata" poster={poster} aria-label={label} class={cls}><source src={src} type="video/mp4" /></video>
+<video data-autovideo muted loop playsinline controls preload="none" data-poster={poster} aria-label={label} class={cls}><source src={src} type="video/mp4" /></video>
 
 <script>
+  // Posters load only near the screen, so they do not slow the first photo on the page.
+  const posters = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const v = e.target as HTMLVideoElement
+        v.poster = v.dataset.poster ?? ""
+        posters.unobserve(v)
+      }
+    },
+    { rootMargin: "300px" },
+  )
+  document.querySelectorAll<HTMLVideoElement>("video[data-autovideo]").forEach((v) => posters.observe(v))
+
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const io = new IntersectionObserver(
       (entries) => {
