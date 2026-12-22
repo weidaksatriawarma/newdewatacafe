@@ -1,0 +1,90 @@
+# Google Ads: setup, keywords, decisions, learning log
+
+Account `512-138-3752`. State as of **2026-12-23**. Update this file whenever something changes in the account. Tracking setup: `ANALYTICS.md` §7.
+
+## 1. Campaign
+
+| Setting | Value |
+|---|---|
+| Name | `NDC \| Search \| Indonesia \| Rombongan` (**paused**, not started yet) |
+| Type, network | Search, Google Search only |
+| Budget, bidding | Rp 100.000/day, Maximize clicks, max CPC Rp 6.000 |
+| Locations | Indonesia, plus +20% bid on Banten, Jakarta, West Java, Central Java, Yogyakarta, East Java |
+| Auto-tagging | On |
+| Old Smart campaign `New Dewata Cafe` | Paused. Do not enable |
+| Prepaid balance | Rp 3.153.153 after 11% VAT (top-up Rp 3.500.000) |
+
+Why Java: owner data says the main market is domestic, especially from Java. Visitors from Java who are already in Bali are usually located in Bali, so they get no +20%.
+
+## 2. Ad groups, keywords, ads
+
+Final URLs match the ad message. Match types: `[exact]`, `"phrase"`.
+
+**Seafood Jimbaran** → `/packages/`
+`[jimbaran seafood]` `[seafood jimbaran bali]` `"seafood jimbaran"` `"restoran seafood jimbaran"` `"paket seafood jimbaran"` `"harga seafood jimbaran"` `"seafood kedonganan"` `"dinner jimbaran"` `"dinner di jimbaran"`* `"makan malam di jimbaran"` `"makan seafood di jimbaran"` `"makan di jimbaran"` `"tempat makan di jimbaran"` `"tempat makan jimbaran"` `"tempat makan seafood di bali"` `"restoran jimbaran"` `"restaurant jimbaran"` `"resto jimbaran"`* `"kuliner jimbaran"`*
+
+**Rombongan dan Gathering** → `/group/`
+`[tempat makan rombongan bali]` `"tempat makan rombongan di bali"` `"tempat makan rombongan jimbaran"` `"restoran untuk rombongan di bali"` `"restoran rombongan jimbaran"` `"makan malam rombongan bali"` `"paket makan rombongan bali"` `"tempat gathering di bali"` `"tempat gathering di jimbaran"` `"tempat gala dinner jimbaran"` `"restoran study tour bali"`
+
+**Nama Restoran** → `/`
+`[new dewata cafe]` `"new dewata cafe"` `"dewata cafe jimbaran"` `"dewata cafe kedonganan"`
+
+\* added 2026-12-23.
+
+**Campaign negative keywords (26):** `dijual franchise frozen gaji gratis grosir hotel kerja loker lowongan "pasar ikan" resep supplier villa` and, added 2026-12-23: `menega bendesa ganesha teba sundara kisik kampoeng "bebek bengil" "bawang merah" "lia cafe" kopi spa`
+
+**Account assets (added 2026-12-23, under review):**
+- Sitelinks: Paket & Harga, Menu Seafood, Makan Rombongan, Lokasi & Peta, Galeri Foto, Reservasi Meja
+- Callouts: Menu Halal, Ada Musala, Tari Bali Tiap Hari, Buka 10.00 - 23.00, Tepi Pantai Kedonganan
+- Not set up: images, call, location (needs the Business Profile link), message
+
+## 3. Keyword research (Keyword Planner, Indonesia, Indonesian, read 2026-12-23)
+
+Monthly searches and top-of-page bid range in IDR. Planner ranges are wide; real data will replace them.
+
+| Keyword | Searches | Bid | Decision |
+|---|---|---|---|
+| seafood jimbaran | 1K–10K | 2.117–5.872 | Core |
+| jimbaran bali seafood | 1K–10K | 1.899–5.447 | Covered |
+| dinner jimbaran | 100–1K | 2.633–7.597 | Keep; upper bid is above our cap |
+| tempat makan di jimbaran / makan di jimbaran | 100–1K | 1.585–6.205 | Keep |
+| dinner di jimbaran | 100–1K | 2.121–5.037 | Added |
+| resto jimbaran bali | 100–1K | 2.186–5.733 | Added as `"resto jimbaran"` |
+| sunset dinner bali | 100–1K | 5.556–25.087 | Skip: too expensive |
+| paket dinner bali, gala dinner bali | 10–100 | — | Too small to matter |
+| menega (competitor) | 10K–100K | 3.879–10.750 | Negative: do not buy competitor names |
+| cafe jimbaran bali | 1K–10K | 1.993–5.570 | Not added: mixed intent (coffee cafes) |
+
+Group searches have very little volume. Expect groups to come from agents and referrals (`/mitra/`), not from this campaign.
+
+## 4. Conversions
+
+| Action | Role |
+|---|---|
+| `generate_lead` (GA4) | **Primary**: WhatsApp click or booking form |
+| `DP masuk` (upload from clicks) | Secondary: paid deposits |
+| `Contact Us`, `WhatsApp chat - website` | Secondary |
+
+## 5. Decision rules (proposals; change them with data)
+
+- **Offer first (Hormozi):** clear price, what is included, one action. Reply to chats within minutes; a slow reply wastes the click.
+- **Own a niche (Thiel):** large groups with buses, especially from Java.
+- **Delete before adding (Musk):** one campaign until it shows cost per deposit. No Performance Max or second language yet.
+- **Protect capital (Buffett):** pause a keyword that spent Rp 150.000 with no `generate_lead`. Raise the budget only when cost per **deposit** is below the profit of one booking (owner must give the margin).
+
+## 6. Weekly routine
+
+1. Search terms report: add negatives, add good terms as keywords.
+2. Fill `ads/weekly-log.csv` (totals only, **no guest names or phone numbers** in the repo).
+3. Count leads by `Sumber:` in the lead sheet; upload paid deposits (`Goals > Conversions > Uploads`).
+4. Change one thing, write it in the log with the reason, judge it the following week.
+
+The lead sheet with guest names stays with the owner, outside this repository.
+
+## 7. Change log
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-23 | Conversion roles set; `DP masuk` created | Avoid double counting; measure money |
+| 2026-12-23 | `Nama Restoran` enabled; Java +20% | Brand searchers are close to booking; owner market data |
+| 2026-12-23 | +3 keywords, +12 negatives, +11 assets | Planner volume; block competitor and non-dinner searches; larger ads |
