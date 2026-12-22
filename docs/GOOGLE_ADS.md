@@ -106,3 +106,13 @@ Hypothesis to test in week 1: with a faster `/group/`, more ad visitors stay lon
 - Assets were "Under review". Ad review status could not be read (table did not load).
 
 **Still open before enabling:** ads show Eligible; test one WhatsApp button on a real phone; check `generate_lead` in GA4 Realtime; name who answers chats; finish advertiser verification tasks in Admin; then enable only `NDC | Search | Indonesia | Rombongan`.
+
+**PageSpeed Insights, mobile, 2026-12-23** (pagespeed.web.dev, lab data; no field data yet). Re-run after any change to these pages.
+
+| Page | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| `/` | 100 | 1,7 s | 40 ms | 0 |
+| `/packages/` | 99 | 1,7 s | 110 ms | 0,017 |
+| `/group/` | 92 then **100** | 3,2 s then **1,7 s** | 120 then 30 ms | 0,005 then 0 |
+
+The `/group/` fix: no fade-in on the title and top photo.
