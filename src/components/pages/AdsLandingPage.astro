@@ -1,0 +1,130 @@
+---
+// Paid-search landing page: one offer, one action (WhatsApp), no site navigation. Offer order: outcome, price,
+// proof, what you get, how little you have to do, objections, action.
+import { Picture } from "astro:assets"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { Tick02Icon, StarIcon, Clock01Icon, Sun03Icon } from "@hugeicons/core-free-icons"
+import CtaButton from "@/components/site/CtaButton.astro"
+import FaqList from "@/components/site/FaqList.astro"
+import StickyBar from "@/components/site/StickyBar.astro"
+import { adsLanding, adsLandingSets } from "@/data/ads-landing"
+import { t, pagePath } from "@/data/i18n"
+import { site, whatsappLink } from "@/data/site"
+import { images, setImages } from "@/data/gallery"
+import { packageSets, formatIdr, setLine } from "@/data/menu"
+import { homeReviews, localizeReview } from "@/data/reviews"
+import { tr } from "@/data/tr"
+
+const { locale } = Astro.props as { locale: "id" | "en" }
+const c = t[locale]
+const p = adsLanding[locale]
+const offers = adsLandingSets.flatMap((id) => packageSets.filter((s) => s.id === id))
+const perPax = offers.filter((s) => s.basis?.en === "/pax").map((s) => s.priceIdr)
+const from = perPax.length ? p.from(formatIdr(Math.min(...perPax))) : null
+const wrap = "mx-auto max-w-7xl px-5"
+const h2 = "text-balance text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-tighter"
+---
+
+<header class={`${wrap} flex h-16 items-center justify-between gap-4`}>
+  <p class="text-lg font-semibold tracking-tight">{site.name}</p>
+  <a href={site.phone.tel} data-cta="ads-header-call" class="inline-flex min-h-11 items-center text-base underline underline-offset-4">{p.call}<span class="max-sm:hidden">&nbsp;{c.phoneDisplay}</span></a>
+</header>
+
+<section data-hero class="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-black text-white">
+  <Picture src={images.hero.src} alt={tr(images.hero.alt, locale)} formats={["avif", "webp"]} widths={[640, 828, 1080, 1440]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 size-full object-cover opacity-55" />
+  <div class={`${wrap} w-full py-14`}>
+    <h1 class="max-w-5xl text-balance text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-[.95] tracking-tighter">{p.title}</h1>
+    {from && <p class="mt-5 text-xl font-medium md:text-2xl">{from}</p>}
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <CtaButton full href={whatsappLink(p.wa)} label={p.cta} variant="photo" cta="ads-hero" large />
+      <CtaButton full href="#sets" label={p.see} variant="ghost" large />
+    </div>
+    <ul class="mt-8 flex flex-col gap-3 text-base sm:flex-row sm:flex-wrap sm:gap-x-8">
+      <li class="flex items-center gap-2"><HugeiconsIcon icon={StarIcon} size={20} strokeWidth={1.6} /><a href={site.mapsUrl} target="_blank" rel="noopener" data-cta="ads-rating" class="underline underline-offset-4">{site.google.rating} / 5 · {p.rating(site.google.count)}</a></li>
+      <li class="flex items-center gap-2"><HugeiconsIcon icon={Clock01Icon} size={20} strokeWidth={1.6} />{c.footer.hours}</li>
+      <li class="flex items-center gap-2"><HugeiconsIcon icon={Sun03Icon} size={20} strokeWidth={1.6} />{c.h.proof.dance}</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sets" class={`${wrap} scroll-mt-4 py-20 md:py-32`}>
+  <h2 class={h2}>{p.offerTitle}</h2>
+  <p class="mt-4 text-lg text-muted-foreground">{p.offerSub}</p>
+  <ul class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    {offers.map((s) => (
+      <li class="flex flex-col overflow-hidden rounded-4xl border">
+        {setImages[s.id] && <Picture src={setImages[s.id].src} alt={tr(setImages[s.id].alt, locale)} formats={["avif", "webp"]} widths={[360, 640]} sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />}
+        <div class="flex grow flex-col p-6">
+          <h3 class="text-xl font-semibold tracking-tight">{s.name}</h3>
+          <p class="mt-2 text-3xl font-semibold tracking-tighter">{formatIdr(s.priceIdr)}<span class="text-base font-normal text-muted-foreground">{s.basis && tr(s.basis, locale)}</span></p>
+          <p class="text-sm text-muted-foreground">{c.packages.tax}</p>
+          <ul class="mt-5 grid gap-2">
+            {[...s.lines.map((l) => setLine(l, locale)), tr(s.includes, locale)].map((line) => (
+              <li class="flex gap-2"><HugeiconsIcon icon={Tick02Icon} size={18} strokeWidth={1.8} className="mt-1 shrink-0" /><span>{line}</span></li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-6"><CtaButton href={whatsappLink(p.waSet(s.name))} label={p.pick} variant="dark" cta="ads-set" class="w-full justify-between" /></div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-xl font-medium">{p.other}</p>
+    <CtaButton full href={whatsappLink(p.wa)} label={p.otherCta} variant="light" class="border" cta="ads-other" />
+  </div>
+</section>
+
+<section class="border-y bg-muted/40">
+  <div class={`${wrap} py-20 md:py-28`}>
+    <h2 class={h2}>{c.h.howTitle}</h2>
+    <ol class="mt-10 grid gap-4 md:grid-cols-4">
+      {c.h.how.map((step, i) => (
+        <li class="rounded-4xl border bg-background p-6"><span class="text-base text-muted-foreground">{i + 1}</span><p class="mt-2 text-xl font-semibold tracking-tight">{step}</p></li>
+      ))}
+    </ol>
+    <p class="mt-8 text-muted-foreground">{c.h.season}</p>
+  </div>
+</section>
+
+<section class={`${wrap} py-20 md:py-32`}>
+  <h2 class={h2}>{c.h.revTitle}</h2>
+  <ul class="mt-10 grid gap-4 md:grid-cols-3">
+    {homeReviews.slice(0, 3).map((r) => {
+      const v = localizeReview(r, locale)
+      return (
+        <li class="rounded-4xl border p-7">
+          <figure class="flex h-full flex-col">
+            <blockquote class="text-xl font-medium leading-snug">“{v.text}”</blockquote>
+            {v.original && <p lang={v.original.lang} class="mt-4 text-base text-muted-foreground">{c.rv.orig} ({c.rv.langs[v.original.lang]}): “{v.original.text}”</p>}
+            <figcaption class="mt-auto pt-6 text-base text-muted-foreground">{tr(r.source, locale)}</figcaption>
+          </figure>
+        </li>
+      )
+    })}
+  </ul>
+</section>
+
+<section class={`${wrap} pb-20 md:pb-32`}>
+  <h2 class={h2}>{c.h.faqTitle}</h2>
+  <div class="mt-8 max-w-3xl"><FaqList items={[...c.h.faq, c.faqAll[11]]} /></div>
+</section>
+
+<section class="bg-foreground text-background">
+  <div class={`${wrap} py-20 text-center md:py-32`}>
+    <h2 class={h2}>{c.final.title}</h2>
+    {from && <p class="mt-4 text-lg">{from}</p>}
+    <div class="mt-8"><CtaButton full href={whatsappLink(p.wa)} label={p.cta} variant="light" cta="ads-final" large /></div>
+  </div>
+</section>
+
+<footer class={`${wrap} py-10 text-base text-muted-foreground`}>
+  <p class="font-medium text-foreground">{site.name} · {site.descriptor}</p>
+  <p class="mt-2">{site.address}</p>
+  <p class="mt-1">{c.footer.hours} · WhatsApp {c.phoneDisplay}</p>
+  <p class="mt-3 flex gap-6">
+    <a href={site.mapsUrl} target="_blank" rel="noopener" data-cta="ads-footer-map" class="inline-flex min-h-11 items-center underline underline-offset-4">{c.footer.directions}</a>
+    <a href={pagePath(locale, "privacy")} class="inline-flex min-h-11 items-center underline underline-offset-4">{c.footer.privacy}</a>
+  </p>
+</footer>
+
+<StickyBar locale={locale} hideOnHero message={p.wa} />

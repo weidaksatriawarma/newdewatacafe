@@ -1,6 +1,8 @@
 ---
 import Layout from "@/layouts/main.astro"
 import Page from "@/components/pages/ContactPage.astro"
+import { contactFaq } from "@/data/contact"
+import { faqSchema } from "@/lib/seo"
 ---
 
-<Layout locale="id" slug="contact"><Page locale="id" /></Layout>
+<Layout locale="id" slug="contact" schema={[faqSchema(contactFaq("id").items)]}><Page locale="id" /></Layout>

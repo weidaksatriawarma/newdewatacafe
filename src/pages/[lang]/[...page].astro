@@ -24,6 +24,7 @@ import ReviewsPage from "@/components/pages/ReviewsPage.astro"
 import RomanticPage from "@/components/pages/RomanticPage.astro"
 import { t, locales, pagePath, type Locale, type Slug } from "@/data/i18n"
 import { partnerPage } from "@/data/partner"
+import { contactFaq } from "@/data/contact"
 import { visitPage } from "@/data/visit"
 import { faqList, faqSchema, menuSchema, packagesFaq, priceFaq } from "@/lib/seo"
 
@@ -49,6 +50,7 @@ const faq =
   slug === "menu" ? priceFaq(locale)
   : slug === "packages" ? packagesFaq(locale)
   : slug === "faq" ? faqList(locale)
+  : slug === "contact" ? contactFaq(locale).items
   : slug === "agent" || slug === "guide" ? partnerPage(slug, locale).faq.map(([q, a]) => [q, a, true] as const)
   : slug === "plan" || slug === "surabaya" ? visitPage(slug, locale).faq.map(([q, a]) => [q, a, true] as const)
   : slug === "group" ? c.faqAll.filter((x) => x[2])

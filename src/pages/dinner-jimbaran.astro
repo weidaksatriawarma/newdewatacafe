@@ -1,0 +1,8 @@
+---
+// Google Ads destination. Not indexed, not in the sitemap, not linked from the site.
+import Layout from "@/layouts/main.astro"
+import AdsLandingPage from "@/components/pages/AdsLandingPage.astro"
+import { adsLanding, adsLandingSlug } from "@/data/ads-landing"
+---
+
+<Layout locale="id" {...adsLanding.id.seo} path="/dinner-jimbaran/" landing={adsLandingSlug} noindex bare><AdsLandingPage locale="id" /></Layout>

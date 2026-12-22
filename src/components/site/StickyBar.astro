@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 import { wechat } from "@/data/wechat"
-const { locale, hideOnHero = false } = Astro.props as { locale: Locale; hideOnHero?: boolean }
+const { locale, hideOnHero = false, message } = Astro.props as { locale: Locale; hideOnHero?: boolean; message?: string }
 const c = t[locale]
 ---
 
@@ -15,7 +15,7 @@ const c = t[locale]
     ? <button type="button" data-wechat-open data-cta="sticky-wechat" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
         <HugeiconsIcon icon={WechatIcon} size={18} strokeWidth={1.8} />{wechat.zh.short}
       </button>
-    : <a href={whatsappLink(c.wa.general)} data-cta="sticky-whatsapp" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
+    : <a href={whatsappLink(message ?? c.wa.general)} data-cta="sticky-whatsapp" class={cn(buttonVariants({ size: "lg" }), "h-12 flex-1 gap-2 bg-foreground text-background hover:bg-foreground/90")}>
         <HugeiconsIcon icon={Chat01Icon} size={18} strokeWidth={1.8} />{c.bar.wa}
       </a>}
   <a href={site.phone.tel} data-cta="sticky-call" aria-label={c.bar.call} class={buttonVariants({ variant: "outline", size: "icon-lg" }) + " size-12"}>

@@ -109,6 +109,12 @@ Rules: no name, number, date or message text; no Meta advanced matching; do not 
 
 Tested 2026-12-08 with dummy IDs and external requests blocked: nothing loads before Allow or after Decline; after Allow the events above are queued. **Not yet tested against real ad accounts.** The TikTok loader follows TikTok's standard snippet; compare it with the snippet Events Manager gives when the account exists. Server-side Conversions API is not set up (it needs a server).
 
+### Google Ads landing page (2026-12-22)
+
+- Final URL: `https://dewatacafe.com/dinner-jimbaran/` (Indonesian), `https://dewatacafe.com/en/dinner-jimbaran/` (English).
+- WhatsApp messages from it end with `(Kode: iklan-dinner)` or `(Code: ads-dinner)`. Count these chats and how many book: cost per booking = ad spend / bookings. This works without any cookie.
+- The Ads conversion fires only for visitors who accept the consent bar, so Google Ads will report fewer leads than WhatsApp receives.
+
 ## 8. Link page for social bios (added 2026-12-08)
 
 Page: `/links/` (Indonesian, also `/en/links/` and the other languages). Use **these tagged addresses**, so GA4 shows which account brings the WhatsApp taps:

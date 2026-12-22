@@ -73,6 +73,8 @@ Research methods used on 2026-12-16 and their limits: Google Autocomplete from t
 | Date | Metric | Value | Compared with | Note |
 |---|---|---|---|---|
 | 2026-12-16 | Baseline | see §1 | | |
+| 2026-12-17 | Web search for our phone or WhatsApp number (2 queries, ID and EN) | Only +62 361 704050 found (Vymaps, user-added 2013); official 0819-9911-7551 not returned | | Before the contact Q&A and llms.txt contact section. Re-ask the same questions in ChatGPT, Gemini, Perplexity 2 to 4 weeks after deploy |
+| 2026-12-22 | Google Ads landing page built (`/dinner-jimbaran/`), deployed 2026-12-23, no ad spend yet | No ads data yet | | Hypothesis: a one-action page with prices visible brings cheaper bookings than the homepage. After 2 weeks of ads: cost per WhatsApp chat (code `iklan-dinner`) and chats that book |
 | | | | | |
 
 ### 6.1 AI test baseline, 2026-12-16 (Weida's logged-in accounts, Brave "Main"; one run each, answers vary)

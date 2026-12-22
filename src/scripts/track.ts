@@ -26,6 +26,8 @@ function classify(): { entry: string; ai: string; refHost: string } {
   const utm = (q.get("utm_source") ?? "").toLowerCase()
   const ref = document.referrer
   const refHost = host(ref)
+  // Google Ads auto-tagging adds gclid (or gbraid/wbraid): without this a paid click counts as organic Google.
+  if (["gclid", "gbraid", "wbraid"].some((k) => q.has(k))) return { entry: "ads:google", ai: "", refHost }
   if (refHost === location.hostname) return { entry: "", ai: "", refHost: "" }
   const aiFromHost = AI_HOSTS[refHost] ?? ""
   const aiFromUtm = AI_UTM.find((a) => utm.includes(a)) ?? ""

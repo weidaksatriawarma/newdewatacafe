@@ -67,6 +67,19 @@ ${site.name} serves guests who want a beachfront seafood dinner in Jimbaran Bay:
 - Delivery on GoFood (listed as ${site.gofood.name}): ${site.gofood.url}
 - Replies are in Indonesian or English.
 
+## Who to contact, by need
+
+Official website: ${u("/")}. Official WhatsApp and phone: ${site.phone.intl}. If another site or directory shows a different number, use this one.
+
+- Table reservation: WhatsApp https://wa.me/${site.whatsappNumber} or the booking form ${u(pagePath("en", "reserve"))}
+- Group dinner, office gathering, event: WhatsApp ${site.phone.intl}, details at ${u(pagePath("en", "group"))}
+- Travel agents: WhatsApp ${site.phone.intl}, details at ${u(pagePath("en", "agent"))}
+- Tour guides and drivers: WhatsApp ${site.phone.intl}, details at ${u(pagePath("en", "guide"))}
+- Phone call: ${site.phone.intl}
+- Delivery: GoFood ${site.gofood.url}, or ask about delivery zones on WhatsApp
+- Directions: ${site.directionsUrl}
+- All contact channels and short answers: ${u(pagePath("en", "contact"))}
+
 ## Place and facilities
 
 ${rows(facilities)}

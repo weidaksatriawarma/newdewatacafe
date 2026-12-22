@@ -18,8 +18,8 @@ import { partnerPage } from "@/data/partner"
 import { factsText } from "@/data/facts"
 import { visitPage } from "@/data/visit"
 
-interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string; bare?: boolean }
-const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path, bare = false } = Astro.props // bare: no header, footer or sticky bar (/links/)
+interface Props { locale: Locale; slug?: Slug; title?: string; description?: string; schema?: object[]; noindex?: boolean; path?: string; bare?: boolean; landing?: string }
+const { locale, slug = "", title, description, schema: extraSchema = [], noindex = false, path, bare = false, landing } = Astro.props // bare: no header, footer or sticky bar (/links/). landing: ads page name, no language alternates
 const c = t[locale]
 const origin = Astro.site?.origin ?? ""
 // Previews and the dev server must not be indexed (the old site still owns the brand queries). Set PUBLIC_INDEXABLE=true only at launch.
@@ -79,8 +79,9 @@ const schema = {
   url: origin + pagePath(locale),
   image: `${origin}/og/${ogLocale}-home.jpg?v=2`,
   logo: `${origin}/apple-touch-icon.png`,
-  telephone: "+62 819 9911 7551",
-  contactPoint: { "@type": "ContactPoint", contactType: "reservations", telephone: "+62 819 9911 7551", availableLanguage: ["id", "en"] },
+  telephone: site.phone.intl,
+  // One entry per need, so an assistant asked "who do I contact for a group?" finds the channel and the page.
+  contactPoint: ([["reservations", "reserve"], ["group and event bookings", "group"], ["travel agents and tour guides", "agent"], ["customer service", "contact"]] as const).map(([contactType, page]) => ({ "@type": "ContactPoint", contactType, telephone: site.phone.intl, url: origin + pagePath(locale, page), availableLanguage: ["id", "en"], areaServed: "ID" })),
   servesCuisine: "Seafood",
   // Owner side, 2026-12-08: guests from almost all of Bali, mostly around Jimbaran.
   areaServed: ["Jimbaran", "Kedonganan", "Bali"],
@@ -162,13 +163,13 @@ const schema = {
     {webSite && <script type="application/ld+json" set:html={JSON.stringify(webSite)} />}
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
     {extraSchema.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
-    {locales.map((x) => <link rel="alternate" hreflang={x.hreflang} href={origin + pagePath(x.code, slug)} />)}
-    <link rel="alternate" hreflang="x-default" href={origin + pagePath("id", slug)} />
+    {!landing && locales.map((x) => <link rel="alternate" hreflang={x.hreflang} href={origin + pagePath(x.code, slug)} />)}
+    {!landing && <link rel="alternate" hreflang="x-default" href={origin + pagePath("id", slug)} />}
   </head>
-  <body id="top" class:list={[!bare && "pb-20 md:pb-0"]} data-slug={slug || "home"}>
+  <body id="top" class:list={[!bare && "pb-20 md:pb-0"]} data-slug={landing ?? (slug || "home")}>
     {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="gtm"></iframe></noscript>}
     {!bare && <Header locale={locale} slug={slug} />}
-    <LanguageHint locale={locale} slug={slug} />
+    {!landing && <LanguageHint locale={locale} slug={slug} />}
     <main><slot /></main>
     {!bare && <Footer locale={locale} slug={slug} />}
     {!bare && <StickyBar locale={locale} hideOnHero={slug === ""} />}

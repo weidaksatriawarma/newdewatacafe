@@ -6,6 +6,12 @@ Format: **Date. Title.** What changed. *Why.* Follow-ups.
 
 ---
 
+## 2026-12-17: contact answers for AI assistants
+
+- **Why:** a web search for the restaurant's phone or WhatsApp number returned only +62 361 704050, from a user-added Vymaps listing dated 2013. Our official number did not appear.
+- **Built:** six short contact questions by need (number, table, group and event, agents and drivers, delivery, which contact is official) on `/contact` in all 8 languages with matching FAQPage JSON-LD (`src/data/contact.ts`); four `contactPoint` entries in the Restaurant schema; "Who to contact, by need" section in `llms.txt`. No email in schema.
+- **Confirmed by Weida 2026-12-17:** +62 361 704050 is not the restaurant's number; the only official number is +62 819 9911 7551 (WhatsApp). Never publish 704050. Open: ask Vymaps to correct or remove https://vymaps.com/ID/DEWATA-CAFE-2049143/.
+
 
 ## 2026-12-16: agent and guide pages, B2B keyword check
 
@@ -292,3 +298,10 @@ Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; ac
 ## 2026-12-07. New share images
 
 - Redesigned `public/og/` (26) and `share-kit/` with the new logo and sharper photos (`scripts/make-og.py`). OG links carry `?v=2` so previews refresh. Not committed.
+
+## 2026-12-22. Google Ads landing page; GoFood hidden in the Home hero
+
+- New `/dinner-jimbaran/` and `/en/dinner-jimbaran/`: noindex, not in the sitemap, no site navigation, one action (WhatsApp). Data: `src/data/ads-landing.ts`.
+- Home hero GoFood button hidden (`site.gofood.showInHero`). It stays on Menu, Contact, Links and in the footer.
+- `gclid`/`gbraid`/`wbraid` now counts as `ads:google` instead of organic Google.
+- Still needed before spending: Google Ads ID and conversion label (`docs/ANALYTICS.md` §7). Pushed to `main` 2026-12-23.

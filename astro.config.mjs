@@ -14,7 +14,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [react(), sitemap({ filter: (page) => !page.includes("/review-qr"), i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US", zh: "zh-Hans", ru: "ru", ko: "ko", fr: "fr", ja: "ja", hi: "hi" } } })],
+  integrations: [react(), sitemap({ filter: (page) => !page.includes("/review-qr") && !page.includes("/dinner-jimbaran"), i18n: { defaultLocale: "id", locales: { id: "id-ID", en: "en-US", zh: "zh-Hans", ru: "ru", ko: "ko", fr: "fr", ja: "ja", hi: "hi" } } })],
   i18n: {
     locales: ["id", "en", "zh", "ru", "ko", "fr", "ja", "hi"],
     defaultLocale: "id",

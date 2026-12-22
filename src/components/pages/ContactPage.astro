@@ -5,10 +5,13 @@ import PageHero from "@/components/site/PageHero.astro"
 import CtaButton from "@/components/site/CtaButton.astro"
 import GofoodButton from "@/components/site/GofoodButton.astro"
 import WeChatCard from "@/components/site/WeChatCard.astro"
+import FaqList from "@/components/site/FaqList.astro"
+import { contactFaq } from "@/data/contact"
 import { t, type Locale } from "@/data/i18n"
 import { site, whatsappLink } from "@/data/site"
 const { locale } = Astro.props as { locale: Locale }
 const c = t[locale]
+const faq = contactFaq(locale)
 const bezel = "rounded-[2rem] bg-foreground/[.04] p-1.5 ring-1 ring-foreground/10"
 const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1px_rgb(255_255_255/.6)]"
 ---
@@ -45,4 +48,9 @@ const core = "rounded-[calc(2rem-0.375rem)] bg-background shadow-[inset_0_1px_1p
     <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={Mail01Icon} size={18} strokeWidth={1.6} />Email</dt><dd class="mt-3 text-lg"><a class="flex min-h-11 items-center [overflow-wrap:anywhere] underline underline-offset-4" href={`mailto:${site.email}`} data-cta="contact-email"><span>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</span></a></dd></div></div>
     <div class:list={["reveal", bezel]}><div class={`${core} h-full p-7`}><dt class="flex items-center gap-2 text-sm text-muted-foreground"><HugeiconsIcon icon={DeliveryTruck01Icon} size={18} strokeWidth={1.6} />GoFood</dt><dd class="mt-3 text-lg">{site.gofood.name}<div class="mt-3"><GofoodButton locale={locale} cta="contact-gofood" /></div></dd></div></div>
   </dl>
+
+  <div class="mx-auto mt-20 max-w-3xl md:mt-28">
+    <h2 class="mb-8 text-3xl font-semibold tracking-tighter md:text-5xl">{faq.title}</h2>
+    <FaqList items={faq.items} />
+  </div>
 </section>

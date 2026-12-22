@@ -3,7 +3,7 @@ import { t, localeInfo, type Locale } from "@/data/i18n"
 import { visibleSets, visibleMenuCategories, setLine, formatIdr } from "@/data/menu"
 
 // FAQPage structured data. Answers must be the same text shown on the page (src/data/i18n.ts faqAll).
-export function faqSchema(items: readonly (readonly [string, string, boolean])[]) {
+export function faqSchema(items: readonly (readonly [string, string, ...unknown[]])[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
