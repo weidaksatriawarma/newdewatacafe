@@ -32,7 +32,7 @@ You are building a **lead-generation website for a beachfront seafood restaurant
 | 14 | `docs/ANALYTICS.md` | Event dictionary, GA4/GTM/Search Console setup, lead reconciliation |
 | 15 | `docs/I18N_COVERAGE.md` | **Which pages and texts are translated, known language gaps, how to check (`scripts/check-i18n.py`)** |
 | 16 | `docs/EVALUATION_LOG.md`, `docs/GEO_AI_RECOMMENDATION.md` | **Baseline, hypotheses and re-evaluation routine; how AI assistants pick a restaurant. Add a dated row to the evaluation log each session** |
-| 17 | `docs/GOOGLE_ADS.md`, `docs/ads/weekly-log.csv` | **Google Ads keywords, settings, decisions and weekly results (read before any ads change)** |
+| 17 | `docs/MEASUREMENT.md` (organic and paid funnel, baseline, gaps), `docs/GOOGLE_ADS.md`, `docs/ads/weekly-log.csv` | **Google Ads keywords, settings, decisions and weekly results (read before any ads change)** |
 | — | `docs/PRIORITIES.md`, `docs/IMPROVEMENT_MENU.md`, `docs/SEO_KEYWORDS.md`, `docs/BACKLOG.md`, `docs/CHANGELOG.md` | Prioritisation, full idea list, keyword hypotheses, later work, decisions log |
 
 **Work order:** display first (design, UI, copy, images, WhatsApp flow), **SEO and GEO afterwards**. Do not start SEO or GEO work during the display phase beyond cheap basics (clean HTML, titles, canonical, correct NAP, fast loading).
