@@ -1,4 +1,4 @@
-// Consent wording per language. The `ads*` texts are used only when a paid-ads ID is set (src/lib/ads.ts):
+// Consent wording per language. `{ads}` in `bar` becomes the platforms that are switched on (ConsentBar.astro). The `ads*` texts are used only when a paid-ads ID is set (src/lib/ads.ts):
 // they replace the "no advertising" sentences of the privacy page. Legal basis: docs/PRIVACY_PDP.md.
 // Not yet proofread by native speakers and not reviewed by a lawyer.
 import type { Locale } from "./i18n"
@@ -21,7 +21,7 @@ export type ConsentText = {
 
 export const consent: Record<Locale, ConsentText> = {
   id: {
-    bar: "Boleh kami pakai cookie iklan (Meta, TikTok, Google) untuk mengukur hasil iklan?",
+    bar: "Boleh kami pakai cookie iklan {ads} untuk mengukur hasil iklan?",
     accept: "Setuju",
     decline: "Tolak",
     more: "Privasi",
@@ -36,7 +36,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta, TikTok dan Google Ads: pengukuran iklan, hanya setelah Anda setuju. Yang dikirim hanya halaman yang dibuka dan bahwa tombol kontak dipakai, bukan nama, nomor atau isi pesan. Kalau Anda datang dari iklan Google dan menekan Setuju, kode klik iklan ikut tertulis di pesan WhatsApp Anda. Kalau Anda membayar uang muka, restoran dapat melaporkan kode itu, waktu, dan nilainya ke Google Ads. Anda boleh menghapus kode itu sebelum mengirim.",
   },
   en: {
-    bar: "May we use ad cookies (Meta, TikTok, Google) to measure our adverts?",
+    bar: "May we use {ads} ad cookies to measure our adverts?",
     accept: "Allow",
     decline: "Decline",
     more: "Privacy",
@@ -51,7 +51,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta, TikTok and Google Ads: ad measurement, only after you allow it. We send only the pages opened and that a contact button was used, never your name, number or message. If you came from a Google ad and pressed Allow, an ad click code is written into your WhatsApp message. If you pay a down payment, the restaurant may report that code, the time and the amount to Google Ads. You may delete the code before sending.",
   },
   zh: {
-    bar: "是否允许我们使用广告 Cookie（Meta、TikTok、Google）来衡量广告效果？",
+    bar: "是否允许我们使用 {ads} 广告 Cookie 来衡量广告效果？",
     accept: "允许",
     decline: "拒绝",
     more: "隐私",
@@ -66,7 +66,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta、TikTok 和 Google Ads：广告效果衡量，仅在您允许后启用。只发送打开的页面以及使用了联系按钮这一事实，绝不发送姓名、号码或消息内容。如果您通过 Google 广告访问并点击了“允许”，您的 WhatsApp 消息中会附带广告点击代码。如果您支付订金，餐厅可能会将该代码、时间和金额回传给 Google Ads。发送前您可以删除该代码。",
   },
   ru: {
-    bar: "Разрешить рекламные cookie (Meta, TikTok, Google), чтобы мы измеряли эффект рекламы?",
+    bar: "Разрешить рекламные cookie {ads}, чтобы мы измеряли эффект рекламы?",
     accept: "Разрешить",
     decline: "Отклонить",
     more: "Конфиденциальность",
@@ -81,7 +81,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta, TikTok и Google Ads: измерение рекламы только с вашего разрешения. Передаются лишь открытые страницы и факт нажатия кнопки связи, но не имя, номер или текст сообщения. Если вы пришли по рекламе Google и нажали «Разрешить», в ваше сообщение WhatsApp добавляется код рекламного клика. Если вы внесёте предоплату, ресторан может передать этот код, время и сумму в Google Ads. Код можно удалить перед отправкой.",
   },
   ko: {
-    bar: "광고 효과 측정을 위해 광고 쿠키(Meta, TikTok, Google) 사용을 허용하시겠습니까?",
+    bar: "광고 효과 측정을 위해 {ads} 광고 쿠키 사용을 허용하시겠습니까?",
     accept: "허용",
     decline: "거부",
     more: "개인정보",
@@ -96,7 +96,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta, TikTok, Google Ads: 허용하신 경우에만 광고를 측정합니다. 열어 본 페이지와 연락 버튼 사용 사실만 전송하며, 이름·번호·메시지는 보내지 않습니다. Google 광고를 통해 방문하여 허용을 누르면 WhatsApp 메시지에 광고 클릭 코드가 포함됩니다. 예약금을 결제하시면 식당이 해당 코드, 시간, 금액을 Google Ads에 전달할 수 있습니다. 보내기 전에 코드를 지우셔도 됩니다.",
   },
   fr: {
-    bar: "Autorisez-vous les cookies publicitaires (Meta, TikTok, Google) pour mesurer nos annonces ?",
+    bar: "Autorisez-vous les cookies publicitaires {ads} pour mesurer nos annonces ?",
     accept: "Autoriser",
     decline: "Refuser",
     more: "Confidentialité",
@@ -111,7 +111,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta, TikTok et Google Ads : mesure publicitaire, uniquement après votre accord. Seules les pages ouvertes et l’usage d’un bouton de contact sont transmis, jamais votre nom, numéro ou message. Si vous venez d'une annonce Google et avez accepté, un code de clic publicitaire est ajouté à votre message WhatsApp. Si vous versez un acompte, le restaurant peut transmettre ce code, l'heure et le montant à Google Ads. Vous pouvez supprimer le code avant l'envoi.",
   },
   ja: {
-    bar: "広告の効果測定のため、広告Cookie（Meta・TikTok・Google）の使用を許可しますか？",
+    bar: "広告の効果測定のため、{ads}の広告Cookieの使用を許可しますか？",
     accept: "許可する",
     decline: "拒否する",
     more: "プライバシー",
@@ -126,7 +126,7 @@ export const consent: Record<Locale, ConsentText> = {
     adsThird: "Meta・TikTok・Google広告：許可された場合のみ広告を測定します。送信するのは閲覧ページと連絡ボタンを使った事実だけで、お名前・番号・メッセージは送りません。Google広告からアクセスして「許可」を押した場合、WhatsAppメッセージに広告クリックコードが追加されます。前金をお支払いいただいた場合、当店はそのコード、日時、金額をGoogle広告に報告することがあります。送信前にコードを削除できます。",
   },
   hi: {
-    bar: "क्या हम विज्ञापनों का असर मापने के लिए विज्ञापन कुकी (Meta, TikTok, Google) इस्तेमाल कर सकते हैं?",
+    bar: "क्या हम विज्ञापनों का असर मापने के लिए {ads} विज्ञापन कुकी इस्तेमाल कर सकते हैं?",
     accept: "अनुमति दें",
     decline: "मना करें",
     more: "गोपनीयता",

@@ -330,3 +330,4 @@ Deployed `580f2b1`. PageSpeed mobile: home 99 (3 runs), packages 98, menu 96; ac
 - No fade-in on the page title and the `/group/` top photo: they stayed invisible until the script ran (PageSpeed mobile LCP 3.2 s).
 
 - 2026-12-24: documented budget advice, improvement order, paid vs organic reading and first-day ad numbers (docs only).
+- 2026-12-25: cookie banner names only the ad platforms that are switched on (today: Google), approved by Weida. Decline button unchanged.
