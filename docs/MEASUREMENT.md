@@ -58,3 +58,13 @@ Leads (hypotheses, not yet tested): the brand name is not first in Google, so ch
 ## 5. Review rhythm
 
 Weekly: search terms, organic queries, `weekly-log.csv`. Day 14 (2027-01-07) and day 30 (2027-01-23) for ads. Monthly: add a row to §3 style tables and to `EVALUATION_LOG.md`. Ask: "review iklan minggu ini".
+
+## 6. Telling paid from organic
+
+| Where | Paid | Organic |
+|---|---|---|
+| WhatsApp message | `Sumber: Iklan Google` | `Sumber: Website (pencarian google)`; other sources named the same way |
+| GA4 > Generate leads > Traffic acquisition, Key events = `generate_lead` | row Paid Search | row Organic Search |
+| Google Ads > Campaigns, column Conversions | ad clicks only | never counted |
+
+GA4 reports lag 24–48 hours. On 2026-12-24 there was no Paid Search row yet: check on 2026-12-26; if Ads shows clicks and GA4 still has no Paid Search, investigate. Guests can delete the `Sumber:` line before sending.

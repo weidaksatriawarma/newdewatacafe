@@ -148,3 +148,16 @@ Open at launch: phone test of a WhatsApp button and a named chat responder (not 
 **Tracking check 2026-12-24 (Goals > Summary):** all actions "Awaiting conversions" (no ad-click conversion yet). "Converted lead: Misconfigured" is expected because `DP masuk` is Secondary (0 primary). Not yet proven end to end: a conversion from a real ad click, and a `DP masuk` upload. Re-check on 2026-12-31.
 
 **First day, read 2026-12-24 (partial, data lags):** Seafood ad 323 impressions, 15 clicks, avg CPC Rp 4.979, cost Rp 74.689, 0 conversions; Nama Restoran 2 and Rombongan 1 impression, 0 clicks. Location asset 327 impressions, 16 clicks. No group-ad change needed; second ad per group on 2026-12-31, Seafood Jimbaran first.
+
+## 11. Budget recommendation (2026-12-24)
+
+Keep **Rp 100.000/day for 30 days**; practical floor Rp 50.000/day (our judgement, no official minimum found). At about Rp 5.300 per click that is roughly 19 clicks a day (9 at Rp 50.000); monthly with 11% VAT about Rp 3,4 juta (1,7 juta). Google may spend up to 2x the daily budget in a day, at most 30,4x in a month. Raise by about 20% only after day 30 if ad cost per booking is below profit per booking (owner still has to give it).
+
+## 12. Improvement list, in order (2026-12-24)
+
+**A. Now (low effort, high impact):** reply to chats within 5 minutes; saved quick replies; end each reply with a question (date, time, guests); one follow-up the next day; record source and deposit; ask happy guests for a Google review (no reward).
+**B. From 2026-12-31:** negative keywords from Search terms (obviously wrong searches can be blocked at once); a second ad per ad group, Seafood Jimbaran first, to reach "Good". Business Profile location is already linked.
+**C. 2–6 weeks:** new photos and image assets; partnerships with Java tour agents and bus operators (`/mitra/`); a page for "gala dinner jimbaran"; upload deposits.
+**D. Later, only if profitable:** more budget and Maximize conversions; Meta ads to WhatsApp; English campaign.
+
+Do not change budget, bid, main keywords or landing pages in week 1. Quick-reply drafts were offered, not written yet.
