@@ -6,7 +6,7 @@ Account `512-138-3752`. State as of **2026-12-23**. Update this file whenever so
 
 | Setting | Value |
 |---|---|
-| Name | `NDC \| Search \| Indonesia \| Rombongan` (**paused**, not started yet) |
+| Name | `NDC \| Search \| Indonesia \| Rombongan` (**enabled 2026-12-24**) |
 | Type, network | Search, Google Search only |
 | Budget, bidding | Rp 100.000/day, Maximize clicks, max CPC Rp 6.000 |
 | Locations | Indonesia, plus +20% bid on Banten, Jakarta, West Java, Central Java, Yogyakarta, East Java |
@@ -137,3 +137,9 @@ At Rp 100.000/day: about Rp 1,4 juta by day 14, Rp 3 juta by day 30. Promo seen 
 **Needed from the owner:** average profit per booking; target reply time (suggested: under 5 minutes in opening hours); who answers chats.
 
 To run a review, ask: "review iklan minggu ini".
+
+## 10. Launched 2026-12-24
+
+Enabled at Weida's request: only `NDC | Search` (status Eligible, learning; 3 ads Eligible; assets Eligible). Smart campaign stays paused. Balance at launch Rp 3.153.153. Review dates: **day 7 = 2026-12-31** (negatives only), **day 14 = 2027-01-07**, **day 30 = 2027-01-23**. Week 1 falls in the year-end holiday, so do not treat it as a normal week.
+
+Open at launch: phone test of a WhatsApp button and a named chat responder (not confirmed); Indonesia tax info (NIK) notice in Ads, for the owner; advertiser verification tasks; photos to be replaced later; ad strength "Average" (add a second ad per group). Only part of the keyword list was rechecked at launch: no disapprovals seen, 8 group keywords show "Low search volume".
