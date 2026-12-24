@@ -48,7 +48,7 @@ Leads (hypotheses, not yet tested): the brand name is not first in Google, so ch
 
 | Gap | Effect | Fix | Who |
 |---|---|---|---|
-| GA4 has **no custom dimensions** | Cannot report by `cta` (which button) or `entry_source`; data is not filled backwards | Register the list in `ANALYTICS.md` §3 step 4 | Needs Weida's OK |
+| ~~No GA4 custom dimensions~~ Done 2026-12-24: `cta`, `method`, `entry_source`, `ai_assistant`, `page_slug`, `booking_type`, `has_package`, `video_title`, metric `guests` (the GTM event tag sends all of them) | Breakdown works for data **from 2026-12-24 on**, usually after a day or two | Check in a report on 2026-12-31 | Claude on request |
 | Visitors who refuse cookies are only partly measured | GA4 and Ads show fewer than WhatsApp receives | Count chats in the lead sheet | Whoever answers chats |
 | Lead sheet not started | No cost per deposit | Start it now | Owner |
 | Our test visits are in GA4 | Inflated baseline | Note test dates; consider an internal traffic filter | Weida |
