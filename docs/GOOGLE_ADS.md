@@ -116,3 +116,24 @@ Hypothesis to test in week 1: with a faster `/group/`, more ad visitors stay lon
 | `/group/` | 92 then **100** | 3,2 s then **1,7 s** | 120 then 30 ms | 0,005 then 0 |
 
 The `/group/` fix: no fade-in on the title and top photo.
+
+**Lead test 2026-12-24 (live site, no ad click):** one tap each on `/packages/`, `/group/` and `/` gave one `generate_lead` each plus the Ads conversion; GA4 Realtime showed 3. These 3 are **test data**: exclude them when counting real leads. Photos will be replaced later (owner).
+
+## 9. Test length and lead tracking (decided 2026-12-24)
+
+First evaluation on **day 14**, big decision on **day 30** (not day 7). Google: Smart Bidding "Learning" shows for up to 7 days (we start on Maximize clicks); judge over 2 weeks or 2 conversion cycles, whichever is longer ([answer 13020501](https://support.google.com/google-ads/answer/13020501)).
+
+| When | Do | Allowed changes |
+|---|---|---|
+| Day 1–3 | Ads showing, spend normal, chats arriving | Only fix what is broken |
+| Day 7 | Search terms report | Negative keywords only |
+| Day 14 | First evaluation: keywords, pages, ads | Pause wasteful items, improve one thing |
+| Day 30 | Cost per chat and per deposit | Continue, change, raise budget or stop |
+
+At Rp 100.000/day: about Rp 1,4 juta by day 14, Rp 3 juta by day 30. Promo seen in the account: spend Rp 3 juta by 2027-02-21 to get Rp 3 juta credit (check terms in Billing). Stop early if search terms are clearly irrelevant, the WhatsApp button breaks, or nobody answers chats.
+
+**Closing happens in WhatsApp**, so `generate_lead` alone is not enough. Whoever answers chats records at least **date, source (`Sumber:`), deposit**, plus `Kode iklan` and origin city when available. Upload paid deposits weekly. Files are outside the repo (`Downloads/dewatacafe-google-ads/`).
+
+**Needed from the owner:** average profit per booking; target reply time (suggested: under 5 minutes in opening hours); who answers chats.
+
+To run a review, ask: "review iklan minggu ini".
