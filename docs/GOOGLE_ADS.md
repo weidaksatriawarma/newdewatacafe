@@ -36,7 +36,8 @@ Final URLs match the ad message. Match types: `[exact]`, `"phrase"`.
 **Account assets (added 2026-12-23, under review):**
 - Sitelinks: Paket & Harga, Menu Seafood, Makan Rombongan, Lokasi & Peta, Galeri Foto, Reservasi Meja
 - Callouts: Menu Halal, Ada Musala, Tari Bali Tiap Hari, Buka 10.00 - 23.00, Tepi Pantai Kedonganan
-- Not set up: images, call, location (needs the Business Profile link), message
+- Location: **already on** (Business Profile `newdewatacafebali@gmail.com`, account level; corrected 2026-12-24)
+- Not set up: images, call, message
 
 ## 3. Keyword research (Keyword Planner, Indonesia, Indonesian, read 2026-12-23)
 
@@ -145,3 +146,5 @@ Enabled at Weida's request: only `NDC | Search` (status Eligible, learning; 3 ad
 Open at launch: phone test of a WhatsApp button and a named chat responder (not confirmed); Indonesia tax info (NIK) notice in Ads, for the owner; advertiser verification tasks; photos to be replaced later; ad strength "Average" (add a second ad per group). Only part of the keyword list was rechecked at launch: no disapprovals seen, 8 group keywords show "Low search volume".
 
 **Tracking check 2026-12-24 (Goals > Summary):** all actions "Awaiting conversions" (no ad-click conversion yet). "Converted lead: Misconfigured" is expected because `DP masuk` is Secondary (0 primary). Not yet proven end to end: a conversion from a real ad click, and a `DP masuk` upload. Re-check on 2026-12-31.
+
+**First day, read 2026-12-24 (partial, data lags):** Seafood ad 323 impressions, 15 clicks, avg CPC Rp 4.979, cost Rp 74.689, 0 conversions; Nama Restoran 2 and Rombongan 1 impression, 0 clicks. Location asset 327 impressions, 16 clicks. No group-ad change needed; second ad per group on 2026-12-31, Seafood Jimbaran first.
